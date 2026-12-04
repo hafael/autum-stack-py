@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2563eb;
+  --color-secondary: #3b82f6;
+}
+
+@layer base {
+  :root {
+    --bg-color: #f9fafb; /* gray-50 */
+    --surface-color: #ffffff;
+    --border-color: #e5e7eb; /* gray-200 */
+    --text-color: #111827; /* gray-900 */
+    --text-muted: #6b7280; /* gray-500 */
+    --input-bg: #ffffff;
+    --card-bg: #ffffff;
+    --header-bg: #ffffff;
+    --sidebar-bg: #ffffff;
+    --nav-active-bg: #eff6ff; /* blue-50 */
+  }
+
+  .dark {
+    --bg-color: #0f172a; /* slate-900 */
+    --surface-color: #1e293b; /* slate-800 */
+    --border-color: #334155; /* slate-700 */
+    --text-color: #f1f5f9; /* slate-100 */
+    --text-muted: #94a3b8; /* slate-400 */
+    --input-bg: #1e293b; /* slate-800 */
+    --card-bg: #1e293b; /* slate-800 */
+    --header-bg: #1e293b; /* slate-800 */
+    --sidebar-bg: #1e293b; /* slate-800 */
+    --nav-active-bg: #1e3a8a; /* blue-900/30 */
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  html, body, #app {
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+      Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+/* Utilitários globais de tema */
+.bg-theme-surface { background-color: var(--surface-color); }
+.bg-theme-bg { background-color: var(--bg-color); }
+.border-theme { border-color: var(--border-color); }
+.text-theme { color: var(--text-color); }
+.text-theme-muted { color: var(--text-muted); }
+
+.text-white {
+  color: #ffffff !important;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  font-family: inherit;
+}

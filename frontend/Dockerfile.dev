@@ -1,0 +1,14 @@
+FROM node:20
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install --legacy-peer-deps
+
+COPY . .
+
+# Expõe a porta do Vite
+EXPOSE 5173
+
+# O comando real é sobrescrito no docker-compose, mas deixamos aqui como padrão
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

@@ -1,0 +1,64 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.ssh/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Vite/Vue Build output
+dist/
+dist-ssr/
+*.local
+
+# Docker
+.docker-sync/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor/IDE folders
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# Project specific uploads
+backend/uploads/avatars/*
+!backend/uploads/avatars/.gitkeep
+
+# Database local files (if any)
+*.sqlite3
+pg_data/
+local_data/
+
+# Backups
+backups/
+local_backups/
+*.tar.gz
+
+# Logs
+logs
+*.log
