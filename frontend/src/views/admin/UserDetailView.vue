@@ -4,12 +4,14 @@ import { useRoute, useRouter } from 'vue-router'
 import api from '../../services/api'
 import toastService from '../../services/toastService'
 import { useAuthStore } from '../../stores/auth'
+import { useI18n } from '../../i18n'
 import DeleteConfirmModal from '../../components/ui/DeleteConfirmModal.vue'
 import BaseButton from '../../components/ui/BaseButton.vue'
 
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const { t, locale } = useI18n()
 const user = ref<any>(null)
 const isLoading = ref(true)
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
@@ -26,7 +28,7 @@ const fetchUser = async () => {
         const res = await api.get(`/admin/users/${route.params.id}`)
         user.value = res.data
     } catch (e) {
-        toastService.error('Erro ao carregar detalhes do usuário')
+        toastService.error(t('admin.userDetail.loadError'))
         router.push('/admin/users')
     } finally {
         isLoading.value = false
@@ -36,10 +38,10 @@ const fetchUser = async () => {
 const confirmToggleRole = () => {
     if (!user.value) return
     const isRevoking = user.value.role === 'admin'
-    modalTitle.value = isRevoking ? 'Revogar Acesso' : 'Conceder Acesso'
+    modalTitle.value = isRevoking ? t('admin.userDetail.revokeAccessTitle') : t('admin.userDetail.grantAccessTitle')
     modalMessage.value = isRevoking 
-        ? `Tem certeza que deseja remover os privilégios administrativos de ${user.value.username}?` 
-        : `Deseja tornar ${user.value.username} um administrador? Ele terá acesso ao painel de gestão.`
+        ? t('admin.userDetail.revokeAccessMsg', { username: user.value.username }) 
+        : t('admin.userDetail.grantAccessMsg', { username: user.value.username })
     modalVariant.value = isRevoking ? 'danger' : 'primary'
     showConfirmModal.value = true
 }
@@ -52,16 +54,16 @@ const handleToggleRole = async () => {
     
     try {
         await api.post(`/admin/users/${user.value.id}/role`, { role: newRole })
-        toastService.success('Papel atualizado com sucesso!')
+        toastService.success(t('admin.userDetail.roleUpdated'))
         await fetchUser()
     } catch (e) {
-        toastService.error('Erro ao atualizar papel')
+        toastService.error(t('admin.userDetail.roleUpdateError'))
     }
 }
 
 const formatDate = (dateStr: string) => {
-    if (!dateStr) return 'N/A'
-    return new Date(dateStr).toLocaleDateString('pt-BR', {
+    if (!dateStr) return t('common.na')
+    return new Date(dateStr).toLocaleDateString(locale.value, {
         day: '2-digit',
         month: '2-digit',
         year: 'numeric',
@@ -81,8 +83,8 @@ onMounted(fetchUser)
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
       </BaseButton>
       <div>
-        <h1 class="text-3xl font-extrabold text-[var(--text-color)] tracking-tight">Detalhes do Usuário</h1>
-        <p class="text-[var(--text-muted)] font-medium text-sm">Perfil completo e métricas de processamento.</p>
+        <h1 class="text-3xl font-extrabold text-[var(--text-color)] tracking-tight">{{ t('admin.userDetail.title') }}</h1>
+        <p class="text-[var(--text-muted)] font-medium text-sm">{{ t('admin.userDetail.subtitle') }}</p>
       </div>
     </header>
 
@@ -123,22 +125,22 @@ onMounted(fetchUser)
                     :variant="user.role === 'admin' ? 'danger' : 'primary'"
                     size="sm"
                 >
-                    {{ user.role === 'admin' ? 'Revogar Admin' : 'Tornar Admin' }}
+                    {{ user.role === 'admin' ? t('admin.userDetail.revokeAdmin') : t('admin.userDetail.makeAdmin') }}
                 </BaseButton>
             </div>
         </div>
         
         <div class="pt-16 pb-8 px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div class="space-y-1">
-                <p class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest">Nome Completo</p>
-                <p class="font-bold text-[var(--text-color)] uppercase">{{ user.full_name || 'Não informado' }}</p>
+                <p class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest">{{ t('admin.userDetail.fullName') }}</p>
+                <p class="font-bold text-[var(--text-color)] uppercase">{{ user.full_name || t('common.notProvided') }}</p>
             </div>
             <div class="space-y-1">
-                <p class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest">Localização</p>
+                <p class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest">{{ t('admin.userDetail.location') }}</p>
                 <p class="font-bold text-[var(--text-color)] uppercase">{{ user.city || '?' }} / {{ user.state || '?' }}</p>
             </div>
             <div class="space-y-1">
-                <p class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest">Membro desde</p>
+                <p class="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest">{{ t('admin.userDetail.memberSince') }}</p>
                 <p class="font-bold text-[var(--text-color)] uppercase">{{ formatDate(user.created_at) }}</p>
             </div>
         </div>
@@ -147,15 +149,15 @@ onMounted(fetchUser)
       <!-- Stats Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div class="bg-[var(--card-bg)] p-8 rounded-3xl border border-[var(--border-color)] shadow-sm relative overflow-hidden group">
-            <p class="text-[10px] font-black uppercase text-[var(--text-muted)] tracking-widest mb-4">Chaves de API</p>
+            <p class="text-[10px] font-black uppercase text-[var(--text-muted)] tracking-widest mb-4">{{ t('admin.userDetail.apiKeys') }}</p>
             <h4 class="text-4xl font-black text-[var(--text-color)] tracking-tighter">{{ user.api_key_count || 0 }}</h4>
-            <p class="text-[10px] font-bold text-blue-600 uppercase mt-2">Chaves cadastradas</p>
+            <p class="text-[10px] font-bold text-blue-600 uppercase mt-2">{{ t('admin.userDetail.registeredKeys') }}</p>
         </div>
 
         <div class="bg-[var(--card-bg)] p-8 rounded-3xl border border-[var(--border-color)] shadow-sm relative overflow-hidden group">
-            <p class="text-[10px] font-black uppercase text-[var(--text-muted)] tracking-widest mb-4">Status</p>
-            <h4 class="text-3xl font-black text-blue-600 uppercase italic">Ativo</h4>
-            <p class="text-[10px] font-bold text-[var(--text-muted)] uppercase mt-2">Conta Verificada</p>
+            <p class="text-[10px] font-black uppercase text-[var(--text-muted)] tracking-widest mb-4">{{ t('admin.userDetail.status') }}</p>
+            <h4 class="text-3xl font-black text-blue-600 uppercase italic">{{ t('admin.userDetail.active') }}</h4>
+            <p class="text-[10px] font-bold text-[var(--text-muted)] uppercase mt-2">{{ t('admin.userDetail.verifiedAccount') }}</p>
         </div>
       </div>
 
@@ -164,19 +166,19 @@ onMounted(fetchUser)
           <div class="bg-[var(--card-bg)] rounded-3xl border border-[var(--border-color)] p-8 shadow-sm">
               <h4 class="text-xs font-black uppercase tracking-widest text-[var(--text-muted)] mb-8 flex items-center gap-2">
                 <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                Atividade do Sistema
+                {{ t('admin.userDetail.systemActivity') }}
               </h4>
               <div class="space-y-4">
                   <div class="flex justify-between items-center p-5 bg-[var(--bg-color)] rounded-2xl border border-[var(--border-color)]">
                       <div class="flex flex-col">
-                          <span class="text-[10px] font-black uppercase text-[var(--text-muted)] tracking-widest">Último Acesso</span>
+                          <span class="text-[10px] font-black uppercase text-[var(--text-muted)] tracking-widest">{{ t('admin.userDetail.lastLogin') }}</span>
                           <span class="font-bold text-[var(--text-color)] text-sm uppercase">{{ formatDate(user.last_login) }}</span>
                       </div>
-                      <span class="px-2.5 py-1 bg-green-500/10 text-green-600 text-[10px] font-black rounded-lg uppercase">Ativo</span>
+                      <span class="px-2.5 py-1 bg-green-500/10 text-green-600 text-[10px] font-black rounded-lg uppercase">{{ t('admin.userDetail.active') }}</span>
                   </div>
                   <div class="flex justify-between items-center p-5 bg-[var(--bg-color)] rounded-2xl border border-[var(--border-color)]">
                       <div class="flex flex-col">
-                          <span class="text-[10px] font-black uppercase text-[var(--text-muted)] tracking-widest">Papel no Sistema</span>
+                          <span class="text-[10px] font-black uppercase text-[var(--text-muted)] tracking-widest">{{ t('admin.userDetail.systemRole') }}</span>
                           <span class="font-bold text-[var(--text-color)] text-sm uppercase">{{ user.role }}</span>
                       </div>
                       <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
@@ -191,7 +193,7 @@ onMounted(fetchUser)
       :show="showConfirmModal"
       :title="modalTitle"
       :message="modalMessage"
-      confirmText="Confirmar Alteração"
+      :confirmText="t('admin.userDetail.confirmChange')"
       @confirm="handleToggleRole"
       @cancel="showConfirmModal = false"
     />

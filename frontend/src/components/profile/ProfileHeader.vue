@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useI18n } from '../../i18n'
+
+const { t } = useI18n()
+
 defineProps<{
   profile: any;
   apiUrl: string;
@@ -9,7 +13,7 @@ defineEmits(['avatar-upload'])
 
 <template>
   <header class="flex flex-col sm:flex-row items-center gap-6 bg-[var(--card-bg)] p-8 rounded-3xl border border-[var(--border-color)] shadow-sm transition-colors duration-200">
-    <div class="relative group cursor-pointer" title="Clique para trocar sua foto">
+    <div class="relative group cursor-pointer" :title="t('profile.header.changePhotoTitle')">
       <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-blue-50 dark:bg-blue-900/20 border-2 border-blue-200 dark:border-blue-900/40 overflow-hidden group-hover:border-blue-500 transition-colors">
         <img v-if="profile?.avatar_url" :src="profile.avatar_url.startsWith('http') ? profile.avatar_url : `${apiUrl}${profile.avatar_url}`" class="w-full h-full object-cover" />
         <div v-else class="w-full h-full flex items-center justify-center text-3xl font-bold uppercase text-blue-600 dark:text-blue-400">
@@ -30,7 +34,7 @@ defineEmits(['avatar-upload'])
     
     <div class="text-center sm:text-left">
       <h2 class="text-3xl font-extrabold text-[var(--text-color)] tracking-tight">{{ profile?.username }}</h2>
-      <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-widest mt-1">{{ profile?.full_name || 'Membro da Plataforma' }}</p>
+      <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-widest mt-1">{{ profile?.full_name || t('profile.header.platformMember') }}</p>
       <div class="flex items-center gap-4 mt-4 justify-center sm:justify-start">
         <div class="flex items-center gap-1.5 text-[var(--text-muted)]">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>

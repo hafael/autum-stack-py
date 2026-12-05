@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from ..database import SessionLocal
 from .. import models, schemas
 from ..core.config import settings
+from ..core.i18n import t
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
@@ -25,7 +26,7 @@ async def get_current_user(
 ) -> models.User:
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="Não foi possível validar as credenciais",
+        detail=t("auth.credentials_invalid"),
         headers={"WWW-Authenticate": "Bearer"},
     )
     try:
@@ -47,7 +48,7 @@ async def get_current_admin(
     if current_user.role not in ["admin", "superadmin"]:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Apenas administradores podem realizar esta ação"
+            detail=t("auth.admin_only")
         )
     return current_user
 
@@ -57,7 +58,7 @@ async def get_current_superadmin(
     if current_user.role != "superadmin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Apenas super-administradores podem realizar esta ação"
+            detail=t("auth.superadmin_only")
         )
     return current_user
 
@@ -68,7 +69,7 @@ async def get_user_by_api_key(
     if not api_key:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Chave de API ausente",
+            detail=t("auth.api_key_missing"),
             headers={"WWW-Authenticate": "X-API-Key"}
         )
         
@@ -76,7 +77,7 @@ async def get_user_by_api_key(
     try:
         prefix = security.get_api_key_prefix(api_key)
     except Exception:
-        raise HTTPException(status_code=401, detail="Formato de chave de API inválido")
+        raise HTTPException(status_code=401, detail=t("auth.api_key_invalid_format"))
     
     # Efficiently find candidate keys by prefix
     db_keys = db.query(models.APIKey).filter(models.APIKey.prefix == prefix).all()
@@ -90,6 +91,6 @@ async def get_user_by_api_key(
             
     raise HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="Chave de API inválida",
+        detail=t("auth.api_key_invalid"),
         headers={"WWW-Authenticate": "X-API-Key"}
     )

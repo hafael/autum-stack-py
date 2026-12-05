@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useI18n } from '../../i18n'
+
+const { t } = useI18n()
 const projectName = import.meta.env.VITE_PROJECT_NAME || 'App Boilerplate'
 const currentYear = new Date().getFullYear()
 </script>
@@ -15,31 +18,31 @@ const currentYear = new Date().getFullYear()
             <span class="text-xl font-bold text-[var(--text-color)] tracking-tight">{{ projectName }}</span>
           </div>
           <p class="text-sm text-[var(--text-muted)] leading-relaxed font-medium">
-            Boilerplate full-stack moderno com FastAPI, Vue.js 3, Tailwind CSS, PostgreSQL, Docker e CI/CD.
+            {{ t('home.footer.description') }}
           </p>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-12">
           <div class="flex flex-col gap-3">
-            <h6 class="text-xs font-bold uppercase tracking-widest text-[var(--text-color)]">Aplicação</h6>
-            <RouterLink to="/dashboard" class="text-sm text-[var(--text-muted)] hover:text-blue-600 transition-colors font-medium">Dashboard</RouterLink>
-            <RouterLink to="/profile" class="text-sm text-[var(--text-muted)] hover:text-blue-600 transition-colors font-medium">Perfil</RouterLink>
+            <h6 class="text-xs font-bold uppercase tracking-widest text-[var(--text-color)]">{{ t('home.footer.application') }}</h6>
+            <RouterLink to="/dashboard" class="text-sm text-[var(--text-muted)] hover:text-blue-600 transition-colors font-medium">{{ t('nav.dashboard') }}</RouterLink>
+            <RouterLink to="/profile" class="text-sm text-[var(--text-muted)] hover:text-blue-600 transition-colors font-medium">{{ t('nav.profile') }}</RouterLink>
           </div>
           <div class="flex flex-col gap-3">
-            <h6 class="text-xs font-bold uppercase tracking-widest text-[var(--text-color)]">Suporte</h6>
-            <RouterLink to="/help" class="text-sm text-[var(--text-muted)] hover:text-blue-600 transition-colors font-medium">Ajuda</RouterLink>
-            <RouterLink to="/about" class="text-sm text-[var(--text-muted)] hover:text-blue-600 transition-colors font-medium">Sobre</RouterLink>
+            <h6 class="text-xs font-bold uppercase tracking-widest text-[var(--text-color)]">{{ t('home.footer.support') }}</h6>
+            <RouterLink to="/help" class="text-sm text-[var(--text-muted)] hover:text-blue-600 transition-colors font-medium">{{ t('home.footer.help') }}</RouterLink>
+            <RouterLink to="/about" class="text-sm text-[var(--text-muted)] hover:text-blue-600 transition-colors font-medium">{{ t('home.footer.about') }}</RouterLink>
           </div>
           <div class="flex flex-col gap-3">
-            <h6 class="text-xs font-bold uppercase tracking-widest text-[var(--text-color)]">Legal</h6>
-            <RouterLink to="/privacy" class="text-sm text-[var(--text-muted)] hover:text-blue-600 transition-colors font-medium">Privacidade</RouterLink>
+            <h6 class="text-xs font-bold uppercase tracking-widest text-[var(--text-color)]">{{ t('home.footer.legal') }}</h6>
+            <RouterLink to="/privacy" class="text-sm text-[var(--text-muted)] hover:text-blue-600 transition-colors font-medium">{{ t('home.footer.privacy') }}</RouterLink>
           </div>
         </div>
       </div>
 
       <div class="flex flex-col sm:flex-row justify-between items-center pt-8 border-t border-[var(--border-color)] gap-4">
         <p class="text-sm text-[var(--text-muted)] font-medium">
-          &copy; {{ currentYear }} {{ projectName }}. Todos os direitos reservados.
+          {{ t('home.footer.copyright', { year: currentYear, projectName }) }}
         </p>
         <span class="text-xs text-[var(--text-muted)] font-bold uppercase tracking-widest">v1.0.0</span>
       </div>

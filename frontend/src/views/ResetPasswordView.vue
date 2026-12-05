@@ -2,11 +2,13 @@
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { authApi } from '../services/api'
+import { useI18n } from '../i18n'
 import BaseButton from '../components/ui/BaseButton.vue'
 import BaseInput from '../components/ui/BaseInput.vue'
 
 const route = useRoute()
 const router = useRouter()
+const { t } = useI18n()
 
 const token = ref('')
 const newPassword = ref('')
@@ -19,14 +21,14 @@ const isSuccess = ref(false)
 onMounted(() => {
   token.value = route.query.token as string || ''
   if (!token.value) {
-    message.value = 'Token de recuperação ausente ou inválido.'
+    message.value = t('auth.resetPassword.missingToken')
     isError.value = true
   }
 })
 
 const handleResetPassword = async () => {
   if (newPassword.value !== confirmPassword.value) {
-    message.value = 'As senhas não coincidem.'
+    message.value = t('auth.resetPassword.passwordMismatch')
     isError.value = true
     return
   }
@@ -40,7 +42,7 @@ const handleResetPassword = async () => {
       token: token.value,
       new_password: newPassword.value
     })
-    message.value = 'Senha redefinida com sucesso! Você já pode entrar.'
+    message.value = t('auth.resetPassword.success')
     isSuccess.value = true
     
     // Redirecionar após 3 segundos
@@ -48,7 +50,7 @@ const handleResetPassword = async () => {
       router.push('/login')
     }, 3000)
   } catch (error: any) {
-    message.value = error.response?.data?.detail || 'Erro ao redefinir senha. O link pode ter expirado.'
+    message.value = error.response?.data?.detail || t('auth.resetPassword.errorFallback')
     isError.value = true
   } finally {
     isLoading.value = false
@@ -63,8 +65,8 @@ const handleResetPassword = async () => {
         <div class="bg-white p-3 rounded-2xl mb-4 shadow-xl shadow-gray-100 border border-gray-100">
           <img src="@/assets/images/autum-logo-color.png" alt="Autum Logo" class="w-8 h-8 object-contain" />
         </div>
-        <h2 class="text-3xl font-extrabold text-[var(--text-color)] tracking-tight">Nova Senha</h2>
-        <p class="text-[var(--text-muted)] mt-2">Escolha sua nova senha de acesso</p>
+        <h2 class="text-3xl font-extrabold text-[var(--text-color)] tracking-tight">{{ t('auth.resetPassword.title') }}</h2>
+        <p class="text-[var(--text-muted)] mt-2">{{ t('auth.resetPassword.subtitle') }}</p>
       </div>
 
       
@@ -75,29 +77,29 @@ const handleResetPassword = async () => {
 
       <form v-if="!isSuccess && !(!token && isError)" @submit.prevent="handleResetPassword" class="space-y-6">
         <BaseInput 
-          label="Nova Senha"
+          :label="t('auth.resetPassword.newPasswordLabel')"
           type="password"
           v-model="newPassword"
-          placeholder="Mínimo 8 caracteres"
+          :placeholder="t('auth.resetPassword.newPasswordPlaceholder')"
           required
         />
 
         <BaseInput 
-          label="Confirmar Senha"
+          :label="t('auth.resetPassword.confirmPasswordLabel')"
           type="password"
           v-model="confirmPassword"
-          placeholder="Repita a nova senha"
+          :placeholder="t('auth.resetPassword.confirmPasswordPlaceholder')"
           required
         />
 
         <BaseButton type="submit" block size="lg" :loading="isLoading" :disabled="!token">
-          Atualizar Senha
+          {{ t('auth.resetPassword.submit') }}
         </BaseButton>
       </form>
 
       <div class="mt-10 pt-10 border-t border-[var(--border-color)] text-center">
         <RouterLink to="/login" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">
-          Voltar para Login
+          {{ t('auth.resetPassword.backToLogin') }}
         </RouterLink>
       </div>
     </div>

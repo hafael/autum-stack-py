@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { getLocale } from '../i18n'
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000',
@@ -7,12 +8,13 @@ const api = axios.create({
   }
 })
 
-// Interceptor para adicionar o token JWT em cada requisição
+// Interceptor para adicionar o token JWT e o idioma em cada requisição
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
+  config.headers['Accept-Language'] = getLocale()
   return config
 })
 

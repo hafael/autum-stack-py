@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useI18n } from '../../i18n'
+
+const { t } = useI18n()
+
 defineProps<{
   show: boolean
   title: string
@@ -42,7 +46,7 @@ const emit = defineEmits(['confirm', 'cancel'])
                 @click="emit('cancel')"
                 class="p-4 rounded-2xl border border-white/10 text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-white hover:bg-white/5 active:scale-95 transition-all"
               >
-                {{ cancelText || 'Cancelar' }}
+                {{ cancelText || t('common.cancel') }}
               </button>
               <button 
                 @click="emit('confirm')"
@@ -51,7 +55,7 @@ const emit = defineEmits(['confirm', 'cancel'])
                   variant === 'danger' ? 'bg-red-600 text-white shadow-red-900/20' : 'bg-primary text-white shadow-primary/20'
                 ]"
               >
-                {{ confirmText || 'Confirmar' }}
+                {{ confirmText || t('common.confirm') }}
               </button>
             </div>
           </div>

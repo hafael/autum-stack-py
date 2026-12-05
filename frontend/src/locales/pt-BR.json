@@ -1,0 +1,311 @@
+{
+  "_meta": {
+    "code": "pt-BR",
+    "name": "Português (BR)"
+  },
+  "common": {
+    "delete": "Excluir",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "selectOption": "Selecione uma opção",
+    "loading": "Carregando...",
+    "notProvided": "Não informado",
+    "na": "N/A",
+    "language": "Idioma",
+    "selectLanguage": "Selecionar idioma",
+    "toggleTheme": "Alternar Tema (Claro/Escuro/Sistema)",
+    "toggleThemeShort": "Alternar Tema",
+    "backToHome": "← Voltar para a Home"
+  },
+  "nav": {
+    "home": "Início",
+    "dashboard": "Dashboard",
+    "profile": "Perfil",
+    "adminPanel": "Admin Panel",
+    "admin": "Admin",
+    "login": "Entrar",
+    "createAccount": "Criar Conta",
+    "logout": "Sair"
+  },
+  "home": {
+    "hero": {
+      "badge": "🚀 {projectName} • Full-Stack Boilerplate",
+      "titleLine1": "Comece seu próximo projeto",
+      "titleHighlight": "em minutos.",
+      "subtitle": "Arquitetura pronta para produção com FastAPI, SQLAlchemy, PostgreSQL, Vue.js 3, TypeScript, Tailwind CSS, Docker e CI/CD no GCP.",
+      "createAccount": "Criar Conta",
+      "accessAccount": "Acessar Minha Conta",
+      "goToDashboard": "Ir para o Dashboard",
+      "techStack": "Stack Tecnológica"
+    },
+    "features": {
+      "backendTitle": "API FastAPI & SQLAlchemy",
+      "backendDesc": "Backend assíncrono em Python com migrações Alembic, PostgreSQL e documentação automática OpenAPI.",
+      "frontendTitle": "Vue 3 + TypeScript + Pinia",
+      "frontendDesc": "Frontend reativo com Tailwind CSS, gerenciamento de estado com Pinia e suporte a tema claro/escuro.",
+      "infraTitle": "JWT, API Keys & Docker",
+      "infraDesc": "Autenticação completa, painel administrativo, Nginx com SSL (Certbot) e CI/CD pronto para GCP."
+    },
+    "footer": {
+      "description": "Boilerplate full-stack moderno com FastAPI, Vue.js 3, Tailwind CSS, PostgreSQL, Docker e CI/CD.",
+      "application": "Aplicação",
+      "support": "Suporte",
+      "help": "Ajuda",
+      "about": "Sobre",
+      "legal": "Legal",
+      "privacy": "Privacidade",
+      "copyright": "© {year} {projectName}. Todos os direitos reservados."
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Bem-vindo",
+      "subtitle": "Entre na sua conta {projectName}",
+      "usernameLabel": "Usuário",
+      "usernamePlaceholder": "Digite seu usuário",
+      "passwordLabel": "Senha",
+      "rememberMe": "Manter conectado",
+      "forgotPassword": "Esqueci a senha",
+      "submit": "Entrar",
+      "noAccount": "Ainda não tem uma conta?",
+      "createNow": "Crie uma agora",
+      "errorFallback": "Erro ao realizar login. Verifique suas credenciais."
+    },
+    "register": {
+      "title": "Criar Conta",
+      "subtitle": "Junte-se a nós hoje mesmo",
+      "usernameLabel": "Usuário",
+      "usernamePlaceholder": "Escolha um usuário",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "seu@email.com",
+      "passwordLabel": "Senha",
+      "passwordPlaceholder": "Mínimo 8 caracteres",
+      "rememberMe": "Manter conectado",
+      "submit": "Criar Conta",
+      "hasAccount": "Já tem uma conta?",
+      "signIn": "Fazer Login",
+      "usernameMinLength": "O nome de usuário deve ter no mínimo 4 caracteres.",
+      "usernameMaxLength": "O nome de usuário deve ter no máximo 20 caracteres.",
+      "usernameChars": "O usuário só pode conter letras, números e _ (underscore).",
+      "errorFallback": "Erro ao realizar cadastro. Verifique os dados informados."
+    },
+    "forgotPassword": {
+      "title": "Recuperar Senha",
+      "subtitle": "Insira seu e-mail para receber as instruções de recuperação.",
+      "emailLabel": "E-mail Cadastrado",
+      "emailPlaceholder": "seu@email.com",
+      "submit": "Enviar Instruções",
+      "backToLogin": "Voltar para Login",
+      "errorFallback": "Erro ao processar solicitação. Tente novamente mais tarde."
+    },
+    "resetPassword": {
+      "title": "Nova Senha",
+      "subtitle": "Escolha sua nova senha de acesso",
+      "newPasswordLabel": "Nova Senha",
+      "newPasswordPlaceholder": "Mínimo 8 caracteres",
+      "confirmPasswordLabel": "Confirmar Senha",
+      "confirmPasswordPlaceholder": "Repita a nova senha",
+      "submit": "Atualizar Senha",
+      "backToLogin": "Voltar para Login",
+      "missingToken": "Token de recuperação ausente ou inválido.",
+      "passwordMismatch": "As senhas não coincidem.",
+      "success": "Senha redefinida com sucesso! Você já pode entrar.",
+      "errorFallback": "Erro ao redefinir senha. O link pode ter expirado."
+    }
+  },
+  "dashboard": {
+    "greeting": "Olá, {name}!",
+    "subtitle": "Bem-vindo ao painel principal do {projectName}.",
+    "manageProfile": "Gerenciar Perfil & Chaves de API",
+    "accountCard": "Conta",
+    "permissionCard": "Permissão",
+    "jwtActive": "Autenticação JWT ativa",
+    "externalApiCard": "API Externa",
+    "externalApiDesc": "Pronto para integrações via /api/v1",
+    "startingPointTitle": "Ponto de Partida",
+    "startingPointDesc": "Esta página é o seu dashboard inicial. Adicione aqui os módulos, listagens, gráficos ou fluxos específicos do seu novo projeto utilizando a estrutura já configurada com FastAPI, SQLAlchemy, PostgreSQL, Vue 3, Pinia e Tailwind CSS."
+  },
+  "profile": {
+    "title": "Perfil e Configurações",
+    "subtitle": "Gerencie seus dados pessoais e chaves da API.",
+    "loading": "Carregando Perfil...",
+    "loadError": "Não foi possível carregar as informações do perfil.",
+    "retry": "Tentar Novamente",
+    "tabs": {
+      "account": "Dados da Conta",
+      "api": "Integrações (API)"
+    },
+    "accountTitle": "Dados da Conta",
+    "apiTitle": "Gerenciamento de API",
+    "apiDescription": "Crie chaves de acesso para integrar nossa plataforma em seus próprios aplicativos, bots e automações. Use as chaves com cautela e nunca as compartilhe.",
+    "summary": {
+      "title": "Resumo da Conta",
+      "username": "Usuário",
+      "location": "Localização",
+      "roleBadge": "Perfil {role}"
+    },
+    "securityTip": {
+      "title": "Dica de Segurança",
+      "body": "Lembre-se de utilizar senhas fortes e não as compartilhar com terceiros. Nossa plataforma nunca solicita sua senha por e-mail."
+    },
+    "header": {
+      "changePhotoTitle": "Clique para trocar sua foto",
+      "platformMember": "Membro da Plataforma"
+    },
+    "form": {
+      "fullName": "Nome Completo",
+      "fullNamePlaceholder": "Seu nome real",
+      "username": "Nickname",
+      "email": "E-mail",
+      "language": "Idioma",
+      "languagePlaceholder": "Selecione o Idioma",
+      "state": "Estado (UF)",
+      "statePlaceholder": "Selecione o Estado",
+      "city": "Cidade",
+      "cityPlaceholder": "Selecione a Cidade",
+      "securitySection": "Segurança",
+      "newPassword": "Nova Senha",
+      "confirmPassword": "Confirmar Senha",
+      "saveChanges": "Salvar Alterações"
+    },
+    "toast": {
+      "passwordMismatch": "As senhas não coincidem",
+      "updated": "Perfil atualizado com sucesso! ✨",
+      "updateError": "Erro ao atualizar perfil",
+      "avatarUpdated": "Avatar atualizado! 📷",
+      "uploadError": "Erro no upload"
+    }
+  },
+  "apiKeys": {
+    "createTitle": "Gerar Nova Chave",
+    "namePlaceholder": "Ex: Integração Zapier, Script Python...",
+    "generateButton": "Gerar Chave",
+    "helperText": "* Use nomes descritivos para identificar onde cada chave está sendo utilizada.",
+    "empty": "Você ainda não possui chaves de API ativas.",
+    "createdAt": "Criada em {date}",
+    "lastUsed": "Último Uso",
+    "neverUsed": "Nunca usada",
+    "revokeTitle": "Revogar Chave de API",
+    "revokeMessage": "Tem certeza que deseja revogar esta chave? Qualquer integração utilizando-a parará de funcionar imediatamente.",
+    "createdModalTitle": "Chave Gerada com Sucesso!",
+    "createdModalDesc": "Copie sua chave agora. Por segurança, ela não será exibida novamente.",
+    "copyTitle": "Copiar Chave",
+    "createdModalConfirm": "Entendido, já salvei!",
+    "docsTitle": "Guia de Integração Rápida",
+    "step1Title": "Testar Autenticação (Ping)",
+    "step1Desc": "Envie sua chave no cabeçalho X-API-Key para autenticar requisições externas.",
+    "step2Title": "Consultar Dados do Usuário",
+    "step2Desc": "Recupere o perfil associado à chave de API.",
+    "toast": {
+      "loadError": "Erro ao carregar chaves de API",
+      "createError": "Erro ao gerar chave de API",
+      "revoked": "Chave revogada com sucesso",
+      "revokeError": "Erro ao revogar chave",
+      "copied": "Chave copiada para a área de transferência!"
+    }
+  },
+  "pages": {
+    "about": {
+      "title": "Sobre o {projectName}",
+      "description": "O {projectName} foi construído sobre uma arquitetura full-stack moderna e desacoplada, projetada para acelerar o desenvolvimento de aplicações web escaláveis e seguras.",
+      "backendTitle": "Backend",
+      "backendDesc": "Python, FastAPI, SQLAlchemy, Alembic e PostgreSQL com autenticação JWT e API Keys.",
+      "frontendTitle": "Frontend",
+      "frontendDesc": "Vue.js 3, TypeScript, Pinia, Vue Router e Tailwind CSS com suporte a tema claro/escuro."
+    },
+    "help": {
+      "title": "Central de Ajuda",
+      "description": "Precisa de suporte para configurar ou utilizar o {projectName}? Confira os recursos disponíveis abaixo.",
+      "authTitle": "Autenticação e Perfil",
+      "authDesc": "Gerencie seus dados, foto de perfil, senha e chaves de API diretamente na aba Perfil.",
+      "apiDocsTitle": "Documentação da API",
+      "apiDocsDesc": "Acesse /docs no servidor da API para visualizar o Swagger interativo gerado pelo FastAPI."
+    },
+    "privacy": {
+      "title": "Política de Privacidade",
+      "intro": "Esta Política de Privacidade descreve como o {projectName} coleta, utiliza e protege os dados pessoais fornecidos pelos usuários em conformidade com a legislação aplicável (incluindo a LGPD - Lei nº 13.709/2018).",
+      "item1Label": "1. Dados Coletados:",
+      "item1Text": "Nome de usuário, e-mail, senha criptografada e informações opcionais de perfil.",
+      "item2Label": "2. Finalidade:",
+      "item2Text": "Autenticação, segurança da conta, recuperação de acesso e comunicação essencial do sistema.",
+      "item3Label": "3. Segurança:",
+      "item3Text": "Senhas são armazenadas com hash seguro (bcrypt) e comunicações são protegidas via HTTPS/TLS."
+    }
+  },
+  "admin": {
+    "layout": {
+      "navigation": "Navegação",
+      "dashboard": "Dashboard",
+      "users": "Usuários",
+      "shortcuts": "Atalhos",
+      "goToApp": "Ir para o App",
+      "logout": "Sair da Conta"
+    },
+    "dashboard": {
+      "title": "Dashboard Administrativo",
+      "subtitle": "Visão geral da plataforma",
+      "totalUsers": "Total de Usuários",
+      "active7d": "Ativos (7 dias)",
+      "apiKeys": "Chaves de API",
+      "shortcutsTitle": "Atalhos de Gestão",
+      "manageUsers": "Gerenciar Usuários",
+      "backToApp": "Voltar para Aplicação"
+    },
+    "usersList": {
+      "title": "Gestão de Usuários",
+      "subtitle": "Controle de acesso e indicadores da plataforma.",
+      "totalLabel": "Total",
+      "registeredUsers": "Usuários registrados",
+      "active7dLabel": "Ativos (7d)",
+      "activityPercent": "{percent}% de atividade",
+      "apiKeysLabel": "Chaves de API",
+      "activeKeys": "Chaves ativas",
+      "topCities": "Top Cidades",
+      "noData": "Nenhum dado disponível",
+      "listTitle": "Listagem Geral",
+      "searchPlaceholder": "Nickname, nome ou e-mail...",
+      "recordsCount": "{count} registros",
+      "columns": {
+        "user": "Usuário",
+        "role": "Papel",
+        "location": "Cidade / UF",
+        "apiKeys": "Chaves API",
+        "lastLogin": "Último Acesso",
+        "actions": "Ações"
+      },
+      "empty": "Nenhum usuário encontrado",
+      "pageOf": "Página",
+      "of": "de",
+      "show": "Exibir:",
+      "previous": "Anterior",
+      "next": "Próxima",
+      "loadMetricsError": "Erro ao carregar indicadores",
+      "loadUsersError": "Erro ao carregar lista de usuários"
+    },
+    "userDetail": {
+      "title": "Detalhes do Usuário",
+      "subtitle": "Perfil completo e métricas de processamento.",
+      "revokeAdmin": "Revogar Admin",
+      "makeAdmin": "Tornar Admin",
+      "fullName": "Nome Completo",
+      "location": "Localização",
+      "memberSince": "Membro desde",
+      "apiKeys": "Chaves de API",
+      "registeredKeys": "Chaves cadastradas",
+      "status": "Status",
+      "active": "Ativo",
+      "verifiedAccount": "Conta Verificada",
+      "systemActivity": "Atividade do Sistema",
+      "lastLogin": "Último Acesso",
+      "systemRole": "Papel no Sistema",
+      "confirmChange": "Confirmar Alteração",
+      "revokeAccessTitle": "Revogar Acesso",
+      "grantAccessTitle": "Conceder Acesso",
+      "revokeAccessMsg": "Tem certeza que deseja remover os privilégios administrativos de {username}?",
+      "grantAccessMsg": "Deseja tornar {username} um administrador? Ele terá acesso ao painel de gestão.",
+      "loadError": "Erro ao carregar detalhes do usuário",
+      "roleUpdated": "Papel atualizado com sucesso!",
+      "roleUpdateError": "Erro ao atualizar papel"
+    }
+  }
+}

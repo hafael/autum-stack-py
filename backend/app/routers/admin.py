@@ -7,6 +7,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from .. import models, schemas
+from ..core.i18n import t
 from ..deps import get_db, get_current_superadmin
 
 router = APIRouter(prefix="/admin", tags=["Admin"])
@@ -114,7 +115,7 @@ def get_user_detail(
 ):
     u = db.query(models.User).filter(models.User.id == user_id).first()
     if not u:
-        raise HTTPException(status_code=404, detail="Usuário não encontrado")
+        raise HTTPException(status_code=404, detail=t("admin.user_not_found"))
 
     api_key_count = (
         db.query(models.APIKey).filter(models.APIKey.user_id == u.id).count()
@@ -136,17 +137,17 @@ def update_user_role(
 ):
     user = db.query(models.User).filter(models.User.id == user_id).first()
     if not user:
-        raise HTTPException(status_code=404, detail="Usuário não encontrado")
+        raise HTTPException(status_code=404, detail=t("admin.user_not_found"))
 
     if user.role == "superadmin":
         raise HTTPException(
             status_code=400,
-            detail="Não é possível alterar o papel de um super-administrador",
+            detail=t("admin.cannot_change_superadmin_role"),
         )
 
     if role_update.role not in ["user", "admin"]:
         raise HTTPException(
-            status_code=400, detail="Papel inválido. Use 'user' ou 'admin'"
+            status_code=400, detail=t("admin.invalid_role")
         )
 
     user.role = role_update.role

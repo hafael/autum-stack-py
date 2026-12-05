@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import api from '../services/api'
+import { getLocale, isSupportedLocale, setLocale } from '../i18n'
 
 export const useAuthStore = defineStore('auth', () => {
   const user = ref(null)
@@ -36,7 +37,8 @@ export const useAuthStore = defineStore('auth', () => {
       username: userData.username,
       email: userData.email,
       password: userData.password,
-      invite_code: userData.invite_code
+      invite_code: userData.invite_code,
+      language: userData.language || getLocale()
     })
   }
 
@@ -45,6 +47,9 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       const response = await api.get('/auth/me')
       user.value = response.data
+      if (isSupportedLocale(response.data?.language)) {
+        setLocale(response.data.language)
+      }
     } catch (error) {
       logout()
     }

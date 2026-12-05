@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import BaseButton from './BaseButton.vue'
+import { useI18n } from '../../i18n'
+
+const { t } = useI18n()
 
 interface Props {
   show: boolean
@@ -11,8 +14,6 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
-  confirmText: 'Excluir',
-  cancelText: 'Cancelar',
   loading: false
 })
 
@@ -39,14 +40,14 @@ const emit = defineEmits(['confirm', 'cancel'])
               :loading="loading"
               @click="emit('confirm')"
             >
-              {{ confirmText }}
+              {{ confirmText || t('common.delete') }}
             </BaseButton>
             <BaseButton 
               variant="ghost" 
               block 
               @click="emit('cancel')"
             >
-              {{ cancelText }}
+              {{ cancelText || t('common.cancel') }}
             </BaseButton>
           </div>
 

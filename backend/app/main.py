@@ -1,6 +1,6 @@
 import os
 import sqlalchemy as sa
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI, Depends, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
@@ -8,6 +8,14 @@ from sqlalchemy.orm import Session
 from .deps import get_db
 from .routers import auth, admin, api_v1
 from .core.config import settings
+from .core.i18n import (
+    DEFAULT_LOCALE,
+    get_supported_locales,
+    normalize_locale,
+    reset_current_locale,
+    set_current_locale,
+    t,
+)
 
 app = FastAPI(title=settings.PROJECT_NAME)
 
@@ -35,6 +43,19 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.middleware("http")
+async def i18n_middleware(request: Request, call_next):
+    accept_language = request.headers.get("Accept-Language")
+    locale = normalize_locale(accept_language)
+    token = set_current_locale(locale)
+    try:
+        response = await call_next(request)
+        response.headers["Content-Language"] = locale
+        return response
+    finally:
+        reset_current_locale(token)
+
 # Incluir Roteadores
 app.include_router(auth.router)
 app.include_router(admin.router)
@@ -50,6 +71,14 @@ def healthcheck(db: Session = Depends(get_db)):
         return {"status": "error", "db": str(e)}
 
 
+@app.get("/locales", tags=["System"])
+def list_locales():
+    return {
+        "default": DEFAULT_LOCALE,
+        "locales": get_supported_locales(),
+    }
+
+
 @app.get("/", tags=["System"])
 def read_root():
-    return {"message": f"Bem-vindo à API do {settings.PROJECT_NAME}!"}
+    return {"message": t("system.welcome", project_name=settings.PROJECT_NAME)}

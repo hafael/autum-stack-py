@@ -2,8 +2,11 @@
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { authApi } from '../services/api'
+import { useI18n } from '../i18n'
 import BaseButton from '../components/ui/BaseButton.vue'
 import BaseInput from '../components/ui/BaseInput.vue'
+
+const { t } = useI18n()
 
 const email = ref('')
 const message = ref('')
@@ -20,7 +23,7 @@ const handleForgotPassword = async () => {
     message.value = response.data.message
     isError.value = false
   } catch (error: any) {
-    message.value = error.response?.data?.detail || 'Erro ao processar solicitação. Tente novamente mais tarde.'
+    message.value = error.response?.data?.detail || t('auth.forgotPassword.errorFallback')
     isError.value = true
   } finally {
     isLoading.value = false
@@ -35,8 +38,8 @@ const handleForgotPassword = async () => {
         <div class="bg-white p-3 rounded-2xl mb-4 shadow-xl shadow-gray-100 border border-gray-100">
           <img src="@/assets/images/autum-logo-color.png" alt="Autum Logo" class="w-8 h-8 object-contain" />
         </div>
-        <h2 class="text-3xl font-extrabold text-[var(--text-color)] tracking-tight">Recuperar Senha</h2>
-        <p class="text-[var(--text-muted)] mt-2 text-center">Insira seu e-mail para receber as instruções de recuperação.</p>
+        <h2 class="text-3xl font-extrabold text-[var(--text-color)] tracking-tight">{{ t('auth.forgotPassword.title') }}</h2>
+        <p class="text-[var(--text-muted)] mt-2 text-center">{{ t('auth.forgotPassword.subtitle') }}</p>
       </div>
       
       <div v-if="message" :class="['mb-6 p-4 border text-sm rounded-xl font-medium leading-relaxed', 
@@ -46,26 +49,26 @@ const handleForgotPassword = async () => {
 
       <form v-if="!message || isError" @submit.prevent="handleForgotPassword" class="space-y-6">
         <BaseInput 
-          label="E-mail Cadastrado"
+          :label="t('auth.forgotPassword.emailLabel')"
           type="email"
           v-model="email"
-          placeholder="seu@email.com"
+          :placeholder="t('auth.forgotPassword.emailPlaceholder')"
           required
         />
 
         <BaseButton type="submit" block size="lg" :loading="isLoading">
-          Enviar Instruções
+          {{ t('auth.forgotPassword.submit') }}
         </BaseButton>
       </form>
 
       <div class="mt-10 pt-10 border-t border-[var(--border-color)] text-center">
         <RouterLink to="/login" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">
-          Voltar para Login
+          {{ t('auth.forgotPassword.backToLogin') }}
         </RouterLink>
       </div>
 
       <RouterLink to="/" class="block mt-6 text-center text-[var(--text-muted)] text-xs hover:text-[var(--text-color)] font-medium transition-colors">
-        ← Voltar para a Home
+        {{ t('common.backToHome') }}
       </RouterLink>
     </div>
   </div>

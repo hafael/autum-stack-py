@@ -1,9 +1,16 @@
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import axios from 'axios'
+import { useI18n } from '../../i18n'
 import BaseInput from '../ui/BaseInput.vue'
 import BaseSelect from '../ui/BaseSelect.vue'
 import BaseButton from '../ui/BaseButton.vue'
+
+const { t, availableLocales } = useI18n()
+
+const languageOptions = computed(() =>
+  availableLocales.map((loc) => ({ label: loc.name, value: loc.code }))
+)
 
 const profile = defineModel<any>('profile', { required: true })
 const passwordForm = defineModel<any>('passwordForm', { required: true })
@@ -60,40 +67,49 @@ onMounted(() => {
      <form @submit.prevent="$emit('submit')" class="space-y-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
            <div class="md:col-span-2">
-              <BaseInput label="Nome Completo" v-model="profile.full_name" placeholder="Seu nome real" />
+              <BaseInput :label="t('profile.form.fullName')" v-model="profile.full_name" :placeholder="t('profile.form.fullNamePlaceholder')" />
            </div>
            
-           <BaseInput label="Nickname" v-model="profile.username" />
+           <BaseInput :label="t('profile.form.username')" v-model="profile.username" />
            
-           <BaseInput label="E-mail" v-model="profile.email" type="email" disabled />
+           <BaseInput :label="t('profile.form.email')" v-model="profile.email" type="email" disabled />
+
+           <div class="md:col-span-2">
+              <BaseSelect
+                :label="t('profile.form.language')"
+                v-model="profile.language"
+                :options="languageOptions"
+                :placeholder="t('profile.form.languagePlaceholder')"
+              />
+           </div>
 
            <BaseSelect 
-             label="Estado (UF)" 
+             :label="t('profile.form.state')" 
              v-model="profile.state" 
              :options="states" 
-             placeholder="Selecione o Estado" 
+             :placeholder="t('profile.form.statePlaceholder')" 
            />
            
            <BaseSelect 
-             label="Cidade" 
+             :label="t('profile.form.city')" 
              v-model="profile.city" 
              :options="cities" 
              :disabled="!profile.state || isLoadingCities"
-             :placeholder="isLoadingCities ? 'Carregando...' : 'Selecione a Cidade'" 
+             :placeholder="isLoadingCities ? t('common.loading') : t('profile.form.cityPlaceholder')" 
            />
         </div>
         
         <div class="pt-8 border-t border-[var(--border-color)]">
-          <h4 class="text-xs font-bold text-[var(--text-color)] uppercase tracking-widest mb-6 px-1 opacity-80">Segurança</h4>
+          <h4 class="text-xs font-bold text-[var(--text-color)] uppercase tracking-widest mb-6 px-1 opacity-80">{{ t('profile.form.securitySection') }}</h4>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-             <BaseInput label="Nova Senha" v-model="passwordForm.password" type="password" placeholder="••••••••" />
-             <BaseInput label="Confirmar Senha" v-model="passwordForm.confirmPassword" type="password" placeholder="••••••••" />
+             <BaseInput :label="t('profile.form.newPassword')" v-model="passwordForm.password" type="password" placeholder="••••••••" />
+             <BaseInput :label="t('profile.form.confirmPassword')" v-model="passwordForm.confirmPassword" type="password" placeholder="••••••••" />
           </div>
         </div>
 
         <div class="flex justify-end pt-4">
            <BaseButton type="submit" size="lg" :loading="isSaving">
-              Salvar Alterações
+              {{ t('profile.form.saveChanges') }}
            </BaseButton>
         </div>
      </form>

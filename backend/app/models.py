@@ -18,6 +18,7 @@ class User(Base):
 
     city = Column(String, nullable=True)
     state = Column(String, nullable=True)
+    language = Column(String, default="en", server_default="en", nullable=False)
     last_login = Column(DateTime, nullable=True)
 
     role = Column(String, default="user")  # "user", "admin", "superadmin"

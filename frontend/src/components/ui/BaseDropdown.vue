@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useI18n } from '../../i18n'
+
+const { t } = useI18n()
 
 interface Option {
   label: string
@@ -23,8 +26,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  align: 'left',
-  placeholder: 'Selecione uma opção'
+  align: 'left'
 })
 
 const emit = defineEmits(['update:modelValue', 'change'])
@@ -60,7 +62,7 @@ const currentLabel = () => {
     const found = props.options.find(opt => opt.value === props.modelValue)
     if (found) return found.label
   }
-  return props.placeholder
+  return props.placeholder || t('common.selectOption')
 }
 
 onMounted(() => {

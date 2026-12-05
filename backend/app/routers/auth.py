@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from .. import models, schemas
 from ..core import security
+from ..core.i18n import t
 from ..core.security_utils import validate_image_file, get_secure_filename
 from ..deps import get_db, get_current_user
 from ..repositories.user_repository import user_repository
@@ -39,7 +40,7 @@ def forgot_password(
 ):
     service.request_password_recovery(db, request.email, background_tasks)
     return {
-        "message": "Se este e-mail estiver cadastrado, um link de recuperação será enviado."
+        "message": t("auth.password_recovery_sent")
     }
 
 
@@ -50,7 +51,7 @@ def reset_password(
     service: AuthService = Depends(get_auth_service),
 ):
     service.reset_password(db, request.token, request.new_password)
-    return {"message": "Senha atualizada com sucesso!"}
+    return {"message": t("auth.password_updated")}
 
 
 @router.post("/login", response_model=schemas.Token)
@@ -64,7 +65,7 @@ async def login(
     if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Usuário ou senha incorretos",
+            detail=t("auth.invalid_credentials"),
             headers={"WWW-Authenticate": "Bearer"},
         )
 
@@ -94,7 +95,7 @@ async def update_user_profile(
         if user_repository.get_by_username(db, update_data["username"]):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Este nome de usuário já está em uso",
+                detail=t("auth.username_in_use"),
             )
 
     if "password" in update_data:
@@ -188,8 +189,8 @@ def delete_api_key(
     )
 
     if not db_key:
-        raise HTTPException(status_code=404, detail="Chave não encontrada")
+        raise HTTPException(status_code=404, detail=t("auth.api_key_not_found"))
 
     db.delete(db_key)
     db.commit()
-    return {"message": "Chave revogada com sucesso"}
+    return {"message": t("auth.api_key_revoked")}

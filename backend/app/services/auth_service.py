@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from .. import models, schemas
 from ..core import security
 from ..core.config import settings
+from ..core.i18n import get_current_locale, t
 from ..repositories.user_repository import UserRepository, user_repository
 from .email_service import EmailService
 
@@ -24,28 +25,33 @@ class AuthService:
         if self.user_repo.get_by_username(db, user_in.username):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Nome de usuário já cadastrado",
+                detail=t("auth.username_already_registered"),
             )
 
         if self.user_repo.get_by_email(db, user_in.email):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Email já cadastrado",
+                detail=t("auth.email_already_registered"),
             )
 
         hashed_password = security.get_password_hash(user_in.password)
+        user_language = user_in.language or get_current_locale()
 
         db_user = models.User(
             username=user_in.username,
             email=user_in.email,
             password_hash=hashed_password,
+            language=user_language,
         )
         db.add(db_user)
         db.commit()
         db.refresh(db_user)
 
         background_tasks.add_task(
-            EmailService.send_welcome_email, db_user.email, db_user.username
+            EmailService.send_welcome_email,
+            db_user.email,
+            db_user.username,
+            db_user.language,
         )
         return db_user
 
@@ -82,16 +88,17 @@ class AuthService:
             user.email,
             user.username,
             reset_link,
+            user.language,
         )
 
     def reset_password(self, db: Session, token: str, new_password: str):
         email = security.verify_token(token)
         if not email:
-            raise HTTPException(status_code=400, detail="Token inválido ou expirado")
+            raise HTTPException(status_code=400, detail=t("auth.invalid_or_expired_token"))
 
         user = self.user_repo.get_by_email(db, email)
         if not user:
-            raise HTTPException(status_code=404, detail="Usuário não encontrado")
+            raise HTTPException(status_code=404, detail=t("auth.user_not_found"))
 
         user.password_hash = security.get_password_hash(new_password)
         db.commit()

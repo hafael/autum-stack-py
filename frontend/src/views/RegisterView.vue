@@ -2,12 +2,14 @@
 import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
+import { useI18n } from '../i18n'
 import BaseButton from '../components/ui/BaseButton.vue'
 import BaseInput from '../components/ui/BaseInput.vue'
 
 const router = useRouter()
 const route = useRoute()
 const auth = useAuthStore()
+const { t } = useI18n()
 
 const username = ref('')
 const email = ref('')
@@ -26,15 +28,15 @@ onMounted(() => {
 const handleRegister = async () => {
   const usernameRegex = /^[a-zA-Z0-9_]+$/
   if (username.value.length < 4) {
-    errorMessage.value = 'O nome de usuário deve ter no mínimo 4 caracteres.'
+    errorMessage.value = t('auth.register.usernameMinLength')
     return
   }
   if (username.value.length > 20) {
-    errorMessage.value = 'O nome de usuário deve ter no máximo 20 caracteres.'
+    errorMessage.value = t('auth.register.usernameMaxLength')
     return
   }
   if (!usernameRegex.test(username.value)) {
-    errorMessage.value = 'O usuário só pode conter letras, números e _ (underscore).'
+    errorMessage.value = t('auth.register.usernameChars')
     return
   }
 
@@ -55,7 +57,7 @@ const handleRegister = async () => {
     })
     router.push('/dashboard')
   } catch (error: any) {
-    errorMessage.value = error.response?.data?.detail || 'Erro ao realizar cadastro. Verifique os dados informados.'
+    errorMessage.value = error.response?.data?.detail || t('auth.register.errorFallback')
   } finally {
     isLoading.value = false
   }
@@ -69,8 +71,8 @@ const handleRegister = async () => {
         <div class="bg-white p-3 rounded-2xl mb-4 shadow-xl shadow-gray-100 border border-gray-100">
           <img src="@/assets/images/autum-logo-color.png" alt="Autum Logo" class="w-8 h-8 object-contain" />
         </div>
-        <h2 class="text-3xl font-extrabold text-[var(--text-color)] tracking-tight">Criar Conta</h2>
-        <p class="text-[var(--text-muted)] mt-2">Junte-se a nós hoje mesmo</p>
+        <h2 class="text-3xl font-extrabold text-[var(--text-color)] tracking-tight">{{ t('auth.register.title') }}</h2>
+        <p class="text-[var(--text-muted)] mt-2">{{ t('auth.register.subtitle') }}</p>
       </div>
 
       
@@ -80,25 +82,25 @@ const handleRegister = async () => {
 
       <form @submit.prevent="handleRegister" class="space-y-6">
         <BaseInput 
-          label="Usuário"
+          :label="t('auth.register.usernameLabel')"
           v-model="username"
-          placeholder="Escolha um usuário"
+          :placeholder="t('auth.register.usernamePlaceholder')"
           required
         />
 
         <BaseInput 
-          label="E-mail"
+          :label="t('auth.register.emailLabel')"
           type="email"
           v-model="email"
-          placeholder="seu@email.com"
+          :placeholder="t('auth.register.emailPlaceholder')"
           required
         />
 
         <BaseInput 
-          label="Senha"
+          :label="t('auth.register.passwordLabel')"
           type="password"
           v-model="password"
-          placeholder="Mínimo 8 caracteres"
+          :placeholder="t('auth.register.passwordPlaceholder')"
           required
         />
 
@@ -107,18 +109,18 @@ const handleRegister = async () => {
                 rememberMe ? 'bg-blue-600 border-blue-600' : 'border-[var(--border-color)] group-hover:border-blue-400']">
             <svg v-if="rememberMe" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
-          <span class="text-sm font-medium text-[var(--text-muted)] group-hover:text-[var(--text-color)] transition-colors">Manter conectado</span>
+          <span class="text-sm font-medium text-[var(--text-muted)] group-hover:text-[var(--text-color)] transition-colors">{{ t('auth.register.rememberMe') }}</span>
         </div>
 
         <BaseButton type="submit" block size="lg" :loading="isLoading">
-          Criar Conta
+          {{ t('auth.register.submit') }}
         </BaseButton>
       </form>
 
       <div class="mt-10 pt-10 border-t border-[var(--border-color)] text-center">
         <p class="text-[var(--text-muted)] text-sm font-medium">
-          Já tem uma conta? 
-          <RouterLink to="/login" class="text-blue-600 dark:text-blue-400 font-bold hover:underline ml-1">Fazer Login</RouterLink>
+          {{ t('auth.register.hasAccount') }} 
+          <RouterLink to="/login" class="text-blue-600 dark:text-blue-400 font-bold hover:underline ml-1">{{ t('auth.register.signIn') }}</RouterLink>
         </p>
       </div>
     </div>
