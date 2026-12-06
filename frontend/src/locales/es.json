@@ -54,6 +54,7 @@
       "about": "Acerca de",
       "legal": "Legal",
       "privacy": "Privacidad",
+      "terms": "Términos de Uso",
       "copyright": "© {year} {projectName}. Todos los derechos reservados."
     }
   },
@@ -159,10 +160,12 @@
       "email": "Correo electrónico",
       "language": "Idioma",
       "languagePlaceholder": "Selecciona el Idioma",
-      "state": "Estado",
-      "statePlaceholder": "Selecciona el Estado",
+      "state": "Estado / Provincia",
+      "statePlaceholder": "Tu estado o provincia",
       "city": "Ciudad",
-      "cityPlaceholder": "Selecciona la Ciudad",
+      "cityPlaceholder": "Tu ciudad",
+      "stateSelectPlaceholder": "Selecciona el Estado",
+      "citySelectPlaceholder": "Selecciona la Ciudad",
       "securitySection": "Seguridad",
       "newPassword": "Nueva Contraseña",
       "confirmPassword": "Confirmar Contraseña",
@@ -223,13 +226,25 @@
     },
     "privacy": {
       "title": "Política de Privacidad",
-      "intro": "Esta Política de Privacidad describe cómo {projectName} recopila, utiliza y protege los datos personales proporcionados por los usuarios de conformidad con la legislación aplicable.",
+      "intro": "Esta plantilla de Política de Privacidad describe cómo {projectName} recopila, utiliza y protege los datos personales proporcionados por los usuarios de conformidad con las leyes de protección de datos aplicables.",
       "item1Label": "1. Datos Recopilados:",
       "item1Text": "Nombre de usuario, correo electrónico, contraseña cifrada e información opcional de perfil.",
       "item2Label": "2. Finalidad:",
       "item2Text": "Autenticación, seguridad de la cuenta, recuperación de acceso y comunicación esencial del sistema.",
       "item3Label": "3. Seguridad:",
       "item3Text": "Las contraseñas se almacenan con un hash seguro (bcrypt) y las comunicaciones están protegidas mediante HTTPS/TLS."
+    },
+    "terms": {
+      "title": "Términos de Uso",
+      "intro": "Al acceder o utilizar {projectName}, aceptas estar sujeto a estos Términos de Uso. Personaliza esta plantilla según los requisitos legales de tu producto.",
+      "item1Label": "1. Aceptación de los Términos:",
+      "item1Text": "El uso de esta plataforma implica la aceptación de estos términos y de nuestra Política de Privacidad.",
+      "item2Label": "2. Responsabilidad de la Cuenta:",
+      "item2Text": "Eres responsable de mantener la confidencialidad de tus credenciales y claves de API.",
+      "item3Label": "3. Uso Aceptable:",
+      "item3Text": "Aceptas no hacer un uso indebido del servicio, intentar accesos no autorizados o interrumpir la disponibilidad de la plataforma.",
+      "item4Label": "4. Limitación de Responsabilidad:",
+      "item4Text": "El servicio se proporciona \"tal cual\", sin garantías de ningún tipo, en la medida permitida por la ley aplicable."
     }
   },
   "admin": {

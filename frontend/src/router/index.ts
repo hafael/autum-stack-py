@@ -69,6 +69,12 @@ const router = createRouter({
       name: 'privacy',
       component: () => import('../views/PrivacyPolicyView.vue')
     },
+    {
+      path: '/terms',
+      name: 'terms',
+      component: () => import('../views/TermsOfServiceView.vue')
+    },
+    // [autum:routes]
     // Rotas de administração
     {
       path: '/admin',

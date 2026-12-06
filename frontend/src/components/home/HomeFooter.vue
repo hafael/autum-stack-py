@@ -36,6 +36,7 @@ const currentYear = new Date().getFullYear()
           <div class="flex flex-col gap-3">
             <h6 class="text-xs font-bold uppercase tracking-widest text-[var(--text-color)]">{{ t('home.footer.legal') }}</h6>
             <RouterLink to="/privacy" class="text-sm text-[var(--text-muted)] hover:text-blue-600 transition-colors font-medium">{{ t('home.footer.privacy') }}</RouterLink>
+            <RouterLink to="/terms" class="text-sm text-[var(--text-muted)] hover:text-blue-600 transition-colors font-medium">{{ t('home.footer.terms') }}</RouterLink>
           </div>
         </div>
       </div>

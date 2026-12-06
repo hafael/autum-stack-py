@@ -26,8 +26,12 @@ export const useAuthStore = defineStore('auth', () => {
     })
     
     const newToken = response.data.access_token
+    const newRefreshToken = response.data.refresh_token
     token.value = newToken
     localStorage.setItem('token', newToken)
+    if (newRefreshToken) {
+      localStorage.setItem('refresh_token', newRefreshToken)
+    }
     
     await fetchUser()
   }
@@ -63,9 +67,14 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   function logout() {
+    const refreshToken = localStorage.getItem('refresh_token')
+    if (refreshToken) {
+      api.post('/auth/logout', { refresh_token: refreshToken }).catch(() => {})
+    }
     user.value = null
     token.value = null
     localStorage.removeItem('token')
+    localStorage.removeItem('refresh_token')
   }
 
   return {

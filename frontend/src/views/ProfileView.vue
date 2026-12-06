@@ -76,7 +76,7 @@ const handleAvatarUpload = async (event: any) => {
   if (!file) return
 
   try {
-    const processedFile = await processImage(file, 500, 5)
+    const processedFile = await processImage(file, 500)
     const formData = new FormData()
     formData.append('file', processedFile)
     

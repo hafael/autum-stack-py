@@ -19,6 +19,12 @@ def validate_username_rules(v: str) -> str:
     return v
 
 
+def validate_password_rules(v: str) -> str:
+    if len(v) < 8:
+        raise ValueError(t("validation.password_min_length"))
+    return v
+
+
 def validate_language_rule(v: Optional[str]) -> Optional[str]:
     if v is None:
         return v
@@ -40,6 +46,11 @@ class UserCreate(UserBase):
     @classmethod
     def validate_username(cls, v: str) -> str:
         return validate_username_rules(v)
+
+    @field_validator("password")
+    @classmethod
+    def validate_password(cls, v: str) -> str:
+        return validate_password_rules(v)
 
     @field_validator("language")
     @classmethod
@@ -63,6 +74,13 @@ class UserUpdate(BaseModel):
             return v
         return validate_username_rules(v)
 
+    @field_validator("password")
+    @classmethod
+    def validate_password(cls, v: Optional[str]) -> Optional[str]:
+        if v is None or v == "":
+            return v
+        return validate_password_rules(v)
+
     @field_validator("language")
     @classmethod
     def validate_language(cls, v: Optional[str]) -> Optional[str]:
@@ -76,6 +94,8 @@ class UserResponse(UserBase):
     city: Optional[str] = None
     state: Optional[str] = None
     language: str = "en"
+    is_verified: bool = False
+    email_verified_at: Optional[datetime] = None
     last_login: Optional[datetime] = None
     role: str = "user"
     created_at: Optional[datetime] = None
@@ -87,6 +107,19 @@ class UserResponse(UserBase):
 class Token(BaseModel):
     access_token: str
     token_type: str
+    refresh_token: Optional[str] = None
+
+
+class RefreshTokenRequest(BaseModel):
+    refresh_token: str
+
+
+class LogoutRequest(BaseModel):
+    refresh_token: Optional[str] = None
+
+
+class ResendVerificationRequest(BaseModel):
+    email: EmailStr
 
 
 class TokenData(BaseModel):
@@ -100,6 +133,11 @@ class ForgotPasswordRequest(BaseModel):
 class ResetPasswordRequest(BaseModel):
     token: str
     new_password: str
+
+    @field_validator("new_password")
+    @classmethod
+    def validate_new_password(cls, v: str) -> str:
+        return validate_password_rules(v)
 
 
 # Admin User Management Schemas

@@ -2,6 +2,7 @@ services:
   db:
     image: postgres:15-alpine
     container_name: ${PROJECT_NAME:-app_boilerplate}_db
+    profiles: ["postgres"]
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-admin}
@@ -15,6 +16,50 @@ services:
       timeout: 5s
       retries: 5
 
+  db-mysql:
+    image: mysql:8.0
+    container_name: ${PROJECT_NAME:-app_boilerplate}_db
+    profiles: ["mysql"]
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-${POSTGRES_DB:-app_db}}
+      MYSQL_USER: ${MYSQL_USER:-${POSTGRES_USER:-admin}}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-${POSTGRES_PASSWORD:-secret}}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-secret}
+    volumes:
+      - ./local_data/mysql:/var/lib/mysql
+    networks:
+      default:
+        aliases:
+          - db
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-secret}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  db-mariadb:
+    image: mariadb:11
+    container_name: ${PROJECT_NAME:-app_boilerplate}_db
+    profiles: ["mariadb"]
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-${MYSQL_DATABASE:-app_db}}
+      MARIADB_USER: ${MARIADB_USER:-${MYSQL_USER:-admin}}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:-${MYSQL_PASSWORD:-secret}}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-secret}
+    volumes:
+      - ./local_data/mariadb:/var/lib/mysql
+    networks:
+      default:
+        aliases:
+          - db
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   api:
     build:
       context: ./backend
@@ -27,15 +72,14 @@ services:
       uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     volumes:
       - ./backend:/app
+      - ./logs:/app/logs
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-admin}:${POSTGRES_PASSWORD:-secret}@db:5432/${POSTGRES_DB:-app_db}
+      - DATABASE_URL=${DATABASE_URL:-postgresql://${POSTGRES_USER:-admin}:${POSTGRES_PASSWORD:-secret}@db:5432/${POSTGRES_DB:-app_db}}
+      - LOG_DIR=/app/logs
     env_file:
       - .env
-    depends_on:
-      db:
-        condition: service_healthy
 
   frontend:
     build:
@@ -54,3 +98,32 @@ services:
       - VITE_PROJECT_NAME=${VITE_PROJECT_NAME:-App Boilerplate}
     depends_on:
       - api
+
+  redis:
+    image: redis:7-alpine
+    container_name: ${PROJECT_NAME:-app_boilerplate}_redis
+    restart: unless-stopped
+    profiles: ["worker"]
+    ports:
+      - "6379:6379"
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ${PROJECT_NAME:-app_boilerplate}_worker
+    restart: unless-stopped
+    profiles: ["worker"]
+    command: arq app.worker.WorkerSettings
+    volumes:
+      - ./backend:/app
+      - ./logs:/app/logs
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-postgresql://${POSTGRES_USER:-admin}:${POSTGRES_PASSWORD:-secret}@db:5432/${POSTGRES_DB:-app_db}}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+      - LOG_DIR=/app/logs
+    env_file:
+      - .env
+    depends_on:
+      redis:
+        condition: service_started

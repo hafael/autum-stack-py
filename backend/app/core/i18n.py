@@ -103,7 +103,7 @@ def get_current_locale() -> str:
 
 def set_current_locale(locale: Optional[str]) -> Token[str]:
     """Set the active locale for the current request context."""
-    resolved = locale if is_supported_locale(locale) else normalize_locale(locale)
+    resolved = locale if (locale is not None and is_supported_locale(locale)) else normalize_locale(locale)
     return _request_locale.set(resolved)
 
 
@@ -123,7 +123,7 @@ def _resolve_key(data: Dict[str, Any], key: str) -> Optional[str]:
 
 def t(key: str, locale: Optional[str] = None, **kwargs: Any) -> str:
     """Translate a dot-separated key using the active or specified locale."""
-    target_locale = locale if is_supported_locale(locale) else get_current_locale()
+    target_locale = locale if (locale is not None and is_supported_locale(locale)) else get_current_locale()
 
     message = _resolve_key(_translations.get(target_locale, {}), key)
     if message is None and target_locale != DEFAULT_LOCALE:

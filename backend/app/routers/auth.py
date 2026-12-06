@@ -1,4 +1,3 @@
-import os
 from datetime import datetime
 from typing import List
 
@@ -8,11 +7,14 @@ from sqlalchemy.orm import Session
 
 from .. import models, schemas
 from ..core import security
+from ..core.config import settings
 from ..core.i18n import t
+from ..core.rate_limit import rate_limit_auth
 from ..core.security_utils import validate_image_file, get_secure_filename
 from ..deps import get_db, get_current_user
 from ..repositories.user_repository import user_repository
 from ..services.auth_service import AuthService
+from ..services.storage_service import get_storage_service
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -21,7 +23,11 @@ def get_auth_service(user_repo=Depends(lambda: user_repository)):
     return AuthService(user_repo)
 
 
-@router.post("/register", response_model=schemas.UserResponse)
+@router.post(
+    "/register",
+    response_model=schemas.UserResponse,
+    dependencies=[Depends(rate_limit_auth("register"))],
+)
 def register(
     user: schemas.UserCreate,
     background_tasks: BackgroundTasks,
@@ -31,7 +37,34 @@ def register(
     return service.register_user(db, user, background_tasks)
 
 
-@router.post("/forgot-password")
+@router.get("/verify-email")
+def verify_email(
+    token: str,
+    db: Session = Depends(get_db),
+    service: AuthService = Depends(get_auth_service),
+):
+    msg = service.verify_email(db, token)
+    return {"message": msg}
+
+
+@router.post(
+    "/resend-verification",
+    dependencies=[Depends(rate_limit_auth("resend_verification"))],
+)
+def resend_verification(
+    request: schemas.ResendVerificationRequest,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+    service: AuthService = Depends(get_auth_service),
+):
+    service.resend_verification(db, request.email, background_tasks)
+    return {"message": t("auth.verification_sent")}
+
+
+@router.post(
+    "/forgot-password",
+    dependencies=[Depends(rate_limit_auth("forgot_password"))],
+)
 def forgot_password(
     request: schemas.ForgotPasswordRequest,
     background_tasks: BackgroundTasks,
@@ -54,7 +87,11 @@ def reset_password(
     return {"message": t("auth.password_updated")}
 
 
-@router.post("/login", response_model=schemas.Token)
+@router.post(
+    "/login",
+    response_model=schemas.Token,
+    dependencies=[Depends(rate_limit_auth("login"))],
+)
 async def login(
     form_data: OAuth2PasswordRequestForm = Depends(),
     remember: bool = Form(False),
@@ -69,10 +106,35 @@ async def login(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    if settings.REQUIRE_EMAIL_VERIFICATION and not user.is_verified:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=t("auth.email_not_verified"),
+        )
+
     user.last_login = datetime.utcnow()
     db.commit()
 
-    return service.create_login_token(user, remember)
+    return service.issue_tokens(db, user, remember)
+
+
+@router.post("/refresh", response_model=schemas.Token)
+def refresh_token(
+    request: schemas.RefreshTokenRequest,
+    db: Session = Depends(get_db),
+    service: AuthService = Depends(get_auth_service),
+):
+    return service.refresh_tokens(db, request.refresh_token)
+
+
+@router.post("/logout")
+def logout(
+    request: schemas.LogoutRequest = schemas.LogoutRequest(),
+    db: Session = Depends(get_db),
+    service: AuthService = Depends(get_auth_service),
+):
+    service.revoke_refresh_token(db, request.refresh_token)
+    return {"message": t("auth.logged_out")}
 
 
 @router.get("/me", response_model=schemas.UserResponse)
@@ -115,14 +177,10 @@ async def upload_avatar(
 ):
     file_content = await validate_image_file(file, max_size_mb=5)
     ext = "png" if file.content_type == "image/png" else "jpg"
-    filename = get_secure_filename(file.filename, ext)
-    filepath = os.path.join("uploads", "avatars", filename)
+    filename = get_secure_filename(file.filename or "avatar", ext)
+    storage = get_storage_service()
+    url = storage.save(f"avatars/{filename}", file_content, content_type=file.content_type)
 
-    os.makedirs(os.path.dirname(filepath), exist_ok=True)
-    with open(filepath, "wb") as buffer:
-        buffer.write(file_content)
-
-    url = f"/static/avatars/{filename}"
     current_user.avatar_url = url
     db.commit()
     return {"url": url}

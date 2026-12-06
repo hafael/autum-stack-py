@@ -45,7 +45,8 @@ describe('AdminLayout.vue', () => {
       }
     })
     
-    expect(wrapper.text()).toContain('App Boilerplate')
+    const expectedProjectName = import.meta.env.VITE_PROJECT_NAME || 'App Boilerplate'
+    expect(wrapper.text()).toContain(expectedProjectName)
     expect(wrapper.text()).toContain('Admin Panel')
   })
 

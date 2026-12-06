@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Optional
 
 from fastapi import HTTPException, status, BackgroundTasks
@@ -53,6 +53,15 @@ class AuthService:
             db_user.username,
             db_user.language,
         )
+        verify_token = security.create_email_verification_token(db_user.email)
+        verify_link = f"{settings.FRONTEND_URL.rstrip('/')}/verify-email?token={verify_token}"
+        background_tasks.add_task(
+            EmailService.send_verification_email,
+            db_user.email,
+            db_user.username,
+            verify_link,
+            db_user.language,
+        )
         return db_user
 
     def authenticate(
@@ -65,12 +74,108 @@ class AuthService:
 
     def create_login_token(
         self, user: models.User, remember: bool = False
-    ) -> schemas.Token:
+    ) -> dict[str, str]:
         expires = timedelta(days=30) if remember else None
         access_token = security.create_access_token(
             subject=user.username, expires_delta=expires
         )
         return {"access_token": access_token, "token_type": "bearer"}
+
+    def issue_tokens(
+        self, db: Session, user: models.User, remember: bool = False
+    ) -> dict[str, str]:
+        access_token = security.create_access_token(subject=user.username)
+        raw_refresh = security.generate_refresh_token()
+        ttl_days = (
+            settings.REFRESH_TOKEN_REMEMBER_DAYS
+            if remember
+            else settings.REFRESH_TOKEN_EXPIRE_DAYS
+        )
+        db_refresh = models.RefreshToken(
+            user_id=user.id,
+            token_hash=security.hash_token(raw_refresh),
+            expires_at=datetime.utcnow() + timedelta(days=ttl_days),
+        )
+        db.add(db_refresh)
+        db.commit()
+        return {
+            "access_token": access_token,
+            "refresh_token": raw_refresh,
+            "token_type": "bearer",
+        }
+
+    def refresh_tokens(self, db: Session, raw_refresh_token: str) -> dict[str, str]:
+        token_hash = security.hash_token(raw_refresh_token)
+        db_token = (
+            db.query(models.RefreshToken)
+            .filter(models.RefreshToken.token_hash == token_hash)
+            .first()
+        )
+        if (
+            not db_token
+            or db_token.revoked_at is not None
+            or db_token.expires_at <= datetime.utcnow()
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail=t("auth.invalid_refresh_token"),
+            )
+
+        user = db_token.user
+        db_token.revoked_at = datetime.utcnow()
+        db.commit()
+
+        return self.issue_tokens(db, user, remember=False)
+
+    def revoke_refresh_token(self, db: Session, raw_refresh_token: Optional[str]) -> None:
+        if not raw_refresh_token:
+            return
+        token_hash = security.hash_token(raw_refresh_token)
+        db_token = (
+            db.query(models.RefreshToken)
+            .filter(
+                models.RefreshToken.token_hash == token_hash,
+                models.RefreshToken.revoked_at.is_(None),
+            )
+            .first()
+        )
+        if db_token:
+            db_token.revoked_at = datetime.utcnow()
+            db.commit()
+
+    def verify_email(self, db: Session, token: str) -> str:
+        email = security.verify_email_verification_token(token)
+        if not email:
+            raise HTTPException(status_code=400, detail=t("auth.invalid_or_expired_token"))
+
+        user = self.user_repo.get_by_email(db, email)
+        if not user:
+            raise HTTPException(status_code=404, detail=t("auth.user_not_found"))
+
+        if user.is_verified:
+            return t("auth.email_already_verified")
+
+        user.is_verified = True
+        user.email_verified_at = datetime.utcnow()
+        db.commit()
+        return t("auth.email_verified")
+
+    def resend_verification(
+        self, db: Session, email: str, background_tasks: BackgroundTasks
+    ) -> None:
+        user = self.user_repo.get_by_email(db, email)
+        if not user or user.is_verified:
+            return
+
+        verify_token = security.create_email_verification_token(user.email)
+        verify_link = f"{settings.FRONTEND_URL.rstrip('/')}/verify-email?token={verify_token}"
+        background_tasks.add_task(
+            EmailService.send_verification_email,
+            user.email,
+            user.username,
+            verify_link,
+            user.language,
+        )
 
     def request_password_recovery(
         self, db: Session, email: str, background_tasks: BackgroundTasks

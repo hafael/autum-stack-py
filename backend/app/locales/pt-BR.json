@@ -23,9 +23,17 @@
     "password_updated": "Senha atualizada com sucesso!",
     "api_key_not_found": "Chave não encontrada",
     "api_key_revoked": "Chave revogada com sucesso",
-    "invalid_language": "Idioma não suportado: {language}"
+    "invalid_language": "Idioma não suportado: {language}",
+    "rate_limit_exceeded": "Muitas tentativas. Por favor, tente novamente mais tarde.",
+    "email_not_verified": "Por favor, verifique seu e-mail antes de entrar.",
+    "email_verified": "E-mail verificado com sucesso!",
+    "email_already_verified": "E-mail já verificado.",
+    "verification_sent": "Se este e-mail estiver cadastrado, um link de verificação será enviado.",
+    "invalid_refresh_token": "Refresh token inválido ou expirado",
+    "logged_out": "Sessão encerrada com sucesso"
   },
   "validation": {
+    "password_min_length": "A senha deve ter no mínimo 8 caracteres",
     "username_min_length": "O nome de usuário deve ter no mínimo 4 caracteres",
     "username_max_length": "O nome de usuário deve ter no máximo 20 caracteres",
     "username_chars": "O nome de usuário só pode conter letras, números e underscores (_)",
@@ -56,6 +64,12 @@
     "recovery_greeting": "Olá, {username}!",
     "recovery_body": "Recebemos uma solicitação para redefinir a senha da sua conta no {project_name}.",
     "recovery_cta": "Redefinir Minha Senha",
-    "recovery_footer": "Este link expira em 1 hora. Se você não solicitou a alteração, ignore este e-mail."
+    "recovery_footer": "Este link expira em 1 hora. Se você não solicitou a alteração, ignore este e-mail.",
+    "verify_subject": "Verifique seu e-mail - {project_name}",
+    "verify_title": "Verifique seu e-mail",
+    "verify_greeting": "Olá, {username}!",
+    "verify_body": "Por favor, confirme seu endereço de e-mail para ativar sua conta no {project_name}.",
+    "verify_cta": "Verificar E-mail",
+    "verify_footer": "Este link expira em 24 horas. Se você não realizou este cadastro, ignore este e-mail."
   }
 }

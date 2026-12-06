@@ -1,10 +1,16 @@
 name: CI/CD Pipeline (GCP)
 
+# Disabled on push/PR by default so clones/forks do not fail without GCP secrets.
+# Trigger manually via Actions -> "CI/CD Pipeline (GCP)" -> Run workflow,
+# or re-enable `push` / `pull_request` triggers after configuring GCP secrets.
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      run_deploy:
+        description: "Run GCP build & deploy after tests pass (requires GCP secrets)"
+        required: false
+        default: false
+        type: boolean
 
 env:
   GCP_REGION: ${{ secrets.GCP_REGION || 'us-central1' }}
@@ -26,7 +32,15 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt
+          pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+
+      - name: Lint (Ruff)
+        working-directory: ./backend
+        run: ruff check .
+
+      - name: Typecheck (Mypy)
+        working-directory: ./backend
+        run: mypy -p app
 
       - name: Run pytest
         working-directory: ./backend
@@ -50,6 +64,10 @@ jobs:
         working-directory: ./frontend
         run: npm install --legacy-peer-deps
 
+      - name: Typecheck (vue-tsc)
+        working-directory: ./frontend
+        run: npx -y vue-tsc --noEmit
+
       - name: Run unit tests
         working-directory: ./frontend
         run: npm test -- --run
@@ -61,7 +79,7 @@ jobs:
   deploy:
     name: Build & Deploy to GCP
     needs: [test-backend, test-frontend]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: inputs.run_deploy == true && secrets.GCP_PROJECT_ID != '' && secrets.GCP_SA_KEY != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

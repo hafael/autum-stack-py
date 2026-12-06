@@ -6,6 +6,7 @@ import os
 
 # Import your models here
 from app.models import Base
+from app.database import normalize_database_url
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -21,7 +22,9 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 def get_url():
-    return os.getenv("DATABASE_URL", "postgresql://admin:secret@db:5432/autum_appname_db")
+    return normalize_database_url(
+        os.getenv("DATABASE_URL", "postgresql://admin:secret@db:5432/autum_appname_db")
+    )
 
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode.

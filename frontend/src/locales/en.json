@@ -54,6 +54,7 @@
       "about": "About",
       "legal": "Legal",
       "privacy": "Privacy",
+      "terms": "Terms of Service",
       "copyright": "© {year} {projectName}. All rights reserved."
     }
   },
@@ -159,10 +160,12 @@
       "email": "Email",
       "language": "Language",
       "languagePlaceholder": "Select language",
-      "state": "State (UF)",
-      "statePlaceholder": "Select State",
+      "state": "State / Province",
+      "statePlaceholder": "Your state or province",
       "city": "City",
-      "cityPlaceholder": "Select City",
+      "cityPlaceholder": "Your city",
+      "stateSelectPlaceholder": "Select State",
+      "citySelectPlaceholder": "Select City",
       "securitySection": "Security",
       "newPassword": "New Password",
       "confirmPassword": "Confirm Password",
@@ -223,13 +226,25 @@
     },
     "privacy": {
       "title": "Privacy Policy",
-      "intro": "This Privacy Policy describes how {projectName} collects, uses, and protects personal data provided by users in accordance with applicable data protection laws.",
+      "intro": "This Privacy Policy template describes how {projectName} collects, uses, and protects personal data provided by users in accordance with applicable data protection regulations.",
       "item1Label": "1. Data Collected:",
       "item1Text": "Username, email, encrypted password, and optional profile information.",
       "item2Label": "2. Purpose:",
       "item2Text": "Authentication, account security, access recovery, and essential system communication.",
       "item3Label": "3. Security:",
       "item3Text": "Passwords are stored with a secure hash (bcrypt) and communications are protected via HTTPS/TLS."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "intro": "By accessing or using {projectName}, you agree to be bound by these Terms of Service. Customize this template to match your product's legal requirements.",
+      "item1Label": "1. Acceptance of Terms:",
+      "item1Text": "Using this platform constitutes acceptance of these terms and our Privacy Policy.",
+      "item2Label": "2. Account Responsibilities:",
+      "item2Text": "You are responsible for maintaining the confidentiality of your credentials and API keys.",
+      "item3Label": "3. Acceptable Use:",
+      "item3Text": "You agree not to misuse the service, attempt unauthorized access, or disrupt platform availability.",
+      "item4Label": "4. Limitation of Liability:",
+      "item4Text": "The service is provided \"as is\" without warranties of any kind, to the extent permitted by applicable law."
     }
   },
   "admin": {

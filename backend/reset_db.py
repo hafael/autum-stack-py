@@ -11,17 +11,17 @@ def reset_db():
         # Nota: Isso não remove a tabela alembic_version
         print("Removendo tabelas conhecidas...")
         Base.metadata.drop_all(bind=engine)
-        
+
         # 2. Drop alembic_version manually to ensure a clean state
         print("Limpando metadados de migração...")
         db.execute(text("DROP TABLE IF EXISTS alembic_version"))
         db.commit()
-        
+
         print("✔ Banco de dados limpo com sucesso!")
         print("\nPróximos passos:")
         print("1. Rode as migrações: alembic upgrade head")
         print("2. Rode os seeds desejados.")
-        
+
     except Exception as e:
         print(f"❌ Erro ao resetar banco: {e}")
         db.rollback()

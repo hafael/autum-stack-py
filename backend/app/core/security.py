@@ -1,4 +1,5 @@
 import bcrypt
+import hashlib
 import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Any, Union
@@ -57,3 +58,31 @@ def generate_api_key() -> str:
 def get_api_key_prefix(key: str) -> str:
     """Extracts the first characters for visual identification."""
     return key[:12] + "..."
+
+
+def generate_refresh_token() -> str:
+    """Generates a cryptographically secure opaque refresh token."""
+    return f"rt_{secrets.token_urlsafe(48)}"
+
+
+def hash_token(token: str) -> str:
+    """Hashes a token using SHA-256 for safe database storage."""
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def create_email_verification_token(email: str) -> str:
+    expire = datetime.now(timezone.utc) + timedelta(hours=24)
+    to_encode = {"exp": expire, "sub": email, "purpose": "email_verify"}
+    return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
+
+
+def verify_email_verification_token(token: str) -> Optional[str]:
+    try:
+        payload = jwt.decode(
+            token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM]
+        )
+        if payload.get("purpose") != "email_verify":
+            return None
+        return payload.get("sub")
+    except Exception:
+        return None

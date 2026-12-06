@@ -9,7 +9,7 @@ def update_secret_key():
         sys.exit(1)
 
     new_key = secrets.token_hex(32)
-    
+
     with open(env_path, "r") as f:
         lines = f.readlines()
 
@@ -21,7 +21,7 @@ def update_secret_key():
                 found = True
             else:
                 f.write(line)
-        
+
         if not found:
             f.write(f"\nSECRET_KEY={new_key}\n")
 

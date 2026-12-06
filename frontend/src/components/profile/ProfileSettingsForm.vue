@@ -7,6 +7,7 @@ import BaseSelect from '../ui/BaseSelect.vue'
 import BaseButton from '../ui/BaseButton.vue'
 
 const { t, availableLocales } = useI18n()
+const enableBrIbge = import.meta.env.VITE_ENABLE_BR_IBGE === 'true'
 
 const languageOptions = computed(() =>
   availableLocales.map((loc) => ({ label: loc.name, value: loc.code }))
@@ -51,13 +52,17 @@ const fetchCities = async (uf: string) => {
 }
 
 watch(() => profile.value.state, (newUF) => {
-  fetchCities(newUF)
+  if (enableBrIbge) {
+    fetchCities(newUF)
+  }
 })
 
 onMounted(() => {
-  fetchStates()
-  if (profile.value.state) {
-    fetchCities(profile.value.state)
+  if (enableBrIbge) {
+    fetchStates()
+    if (profile.value.state) {
+      fetchCities(profile.value.state)
+    }
   }
 })
 </script>
@@ -83,20 +88,36 @@ onMounted(() => {
               />
            </div>
 
-           <BaseSelect 
-             :label="t('profile.form.state')" 
-             v-model="profile.state" 
-             :options="states" 
-             :placeholder="t('profile.form.statePlaceholder')" 
-           />
-           
-           <BaseSelect 
-             :label="t('profile.form.city')" 
-             v-model="profile.city" 
-             :options="cities" 
-             :disabled="!profile.state || isLoadingCities"
-             :placeholder="isLoadingCities ? t('common.loading') : t('profile.form.cityPlaceholder')" 
-           />
+           <template v-if="enableBrIbge">
+             <BaseSelect 
+               :label="t('profile.form.state')" 
+               v-model="profile.state" 
+               :options="states" 
+               :placeholder="t('profile.form.stateSelectPlaceholder')" 
+             />
+             
+             <BaseSelect 
+               :label="t('profile.form.city')" 
+               v-model="profile.city" 
+               :options="cities" 
+               :disabled="!profile.state || isLoadingCities"
+               :placeholder="isLoadingCities ? t('common.loading') : t('profile.form.citySelectPlaceholder')" 
+             />
+           </template>
+
+           <template v-else>
+             <BaseInput
+               :label="t('profile.form.state')"
+               v-model="profile.state"
+               :placeholder="t('profile.form.statePlaceholder')"
+             />
+
+             <BaseInput
+               :label="t('profile.form.city')"
+               v-model="profile.city"
+               :placeholder="t('profile.form.cityPlaceholder')"
+             />
+           </template>
         </div>
         
         <div class="pt-8 border-t border-[var(--border-color)]">

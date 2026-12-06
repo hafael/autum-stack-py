@@ -54,6 +54,7 @@
       "about": "Sobre",
       "legal": "Legal",
       "privacy": "Privacidade",
+      "terms": "Termos de Uso",
       "copyright": "© {year} {projectName}. Todos os direitos reservados."
     }
   },
@@ -159,10 +160,12 @@
       "email": "E-mail",
       "language": "Idioma",
       "languagePlaceholder": "Selecione o Idioma",
-      "state": "Estado (UF)",
-      "statePlaceholder": "Selecione o Estado",
+      "state": "Estado / Província",
+      "statePlaceholder": "Seu estado ou província",
       "city": "Cidade",
-      "cityPlaceholder": "Selecione a Cidade",
+      "cityPlaceholder": "Sua cidade",
+      "stateSelectPlaceholder": "Selecione o Estado",
+      "citySelectPlaceholder": "Selecione a Cidade",
       "securitySection": "Segurança",
       "newPassword": "Nova Senha",
       "confirmPassword": "Confirmar Senha",
@@ -223,13 +226,25 @@
     },
     "privacy": {
       "title": "Política de Privacidade",
-      "intro": "Esta Política de Privacidade descreve como o {projectName} coleta, utiliza e protege os dados pessoais fornecidos pelos usuários em conformidade com a legislação aplicável (incluindo a LGPD - Lei nº 13.709/2018).",
+      "intro": "Este modelo de Política de Privacidade descreve como o {projectName} coleta, utiliza e protege os dados pessoais fornecidos pelos usuários em conformidade com as leis de proteção de dados aplicáveis.",
       "item1Label": "1. Dados Coletados:",
       "item1Text": "Nome de usuário, e-mail, senha criptografada e informações opcionais de perfil.",
       "item2Label": "2. Finalidade:",
       "item2Text": "Autenticação, segurança da conta, recuperação de acesso e comunicação essencial do sistema.",
       "item3Label": "3. Segurança:",
       "item3Text": "Senhas são armazenadas com hash seguro (bcrypt) e comunicações são protegidas via HTTPS/TLS."
+    },
+    "terms": {
+      "title": "Termos de Uso",
+      "intro": "Ao acessar ou utilizar o {projectName}, você concorda com estes Termos de Uso. Personalize este modelo de acordo com os requisitos legais do seu produto.",
+      "item1Label": "1. Aceitação dos Termos:",
+      "item1Text": "O uso desta plataforma implica a aceitação destes termos e da nossa Política de Privacidade.",
+      "item2Label": "2. Responsabilidade da Conta:",
+      "item2Text": "Você é responsável por manter a confidencialidade das suas credenciais e chaves de API.",
+      "item3Label": "3. Uso Aceitável:",
+      "item3Text": "Você concorda em não fazer uso indevido do serviço, tentar acessos não autorizados ou comprometer a disponibilidade da plataforma.",
+      "item4Label": "4. Limitação de Responsabilidade:",
+      "item4Text": "O serviço é fornecido \"como está\", sem garantias de qualquer tipo, na extensão permitida pela legislação aplicável."
     }
   },
   "admin": {

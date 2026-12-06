@@ -1,6 +1,6 @@
-import os
 import uuid
 from io import BytesIO
+from typing import Optional
 from PIL import Image
 from fastapi import HTTPException, UploadFile
 
@@ -10,11 +10,11 @@ from .i18n import t
 ALLOWED_FORMATS = {"PNG", "JPEG", "JPG"}
 
 async def validate_image_file(
-    file: UploadFile, 
-    max_size_mb: int = 5, 
-    min_width: int = None, 
-    min_height: int = None,
-    target_ratio: float = None,
+    file: UploadFile,
+    max_size_mb: int = 5,
+    min_width: Optional[int] = None,
+    min_height: Optional[int] = None,
+    target_ratio: Optional[float] = None,
     ratio_tolerance: float = 0.1
 ) -> bytes:
     """
@@ -35,12 +35,12 @@ async def validate_image_file(
     try:
         img_data = BytesIO(content)
         img = Image.open(img_data)
-        
+
         if img.format not in ALLOWED_FORMATS:
             raise HTTPException(status_code=400, detail=t("validation.invalid_image_format"))
-        
+
         width, height = img.size
-        
+
         # 3. Validar Dimensões Mínimas
         if min_width and width < min_width:
             raise HTTPException(
@@ -52,7 +52,7 @@ async def validate_image_file(
                 status_code=400,
                 detail=t("validation.image_min_height", min_height=min_height, height=height),
             )
-            
+
         # 4. Validar Proporção (Aspect Ratio)
         if target_ratio:
             current_ratio = width / height
@@ -67,7 +67,7 @@ async def validate_image_file(
                         current_ratio=f"{current_ratio:.2f}",
                     ),
                 )
-            
+
     except HTTPException:
         raise
     except Exception:

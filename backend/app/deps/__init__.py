@@ -1,12 +1,12 @@
-from typing import Generator, Optional
+from typing import Generator
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer, APIKeyHeader
 from jose import jwt, JWTError
 from sqlalchemy.orm import Session
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from ..database import SessionLocal
-from .. import models, schemas
+from .. import models
 from ..core.config import settings
 from ..core.i18n import t
 
@@ -21,7 +21,7 @@ def get_db() -> Generator:
         db.close()
 
 async def get_current_user(
-    db: Session = Depends(get_db), 
+    db: Session = Depends(get_db),
     token: str = Depends(oauth2_scheme)
 ) -> models.User:
     credentials_exception = HTTPException(
@@ -36,7 +36,7 @@ async def get_current_user(
             raise credentials_exception
     except JWTError:
         raise credentials_exception
-    
+
     user = db.query(models.User).filter(models.User.username == username).first()
     if user is None:
         raise credentials_exception
@@ -72,23 +72,23 @@ async def get_user_by_api_key(
             detail=t("auth.api_key_missing"),
             headers={"WWW-Authenticate": "X-API-Key"}
         )
-        
+
     from ..core import security
     try:
         prefix = security.get_api_key_prefix(api_key)
     except Exception:
         raise HTTPException(status_code=401, detail=t("auth.api_key_invalid_format"))
-    
+
     # Efficiently find candidate keys by prefix
     db_keys = db.query(models.APIKey).filter(models.APIKey.prefix == prefix).all()
-    
+
     for db_key in db_keys:
         if security.verify_password(api_key, db_key.hashed_key):
             # Update last used timestamp
             db_key.last_used_at = datetime.utcnow()
             db.commit()
             return db_key.user
-            
+
     raise HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail=t("auth.api_key_invalid"),

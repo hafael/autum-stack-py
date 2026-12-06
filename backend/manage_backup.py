@@ -78,7 +78,8 @@ def restore(backup_path):
         return
 
     temp_dir = "temp_restore"
-    if os.path.exists(temp_dir): shutil.rmtree(temp_dir)
+    if os.path.exists(temp_dir):
+        shutil.rmtree(temp_dir)
     os.makedirs(temp_dir)
 
     try:
@@ -86,18 +87,18 @@ def restore(backup_path):
         print("1/4: Extraindo arquivos...")
         with tarfile.open(backup_path, "r:gz") as tar:
             tar.extractall(path=temp_dir)
-        
+
         # O tar extrai para uma subpasta temp_backup_...
         extracted_content = os.path.join(temp_dir, os.listdir(temp_dir)[0])
 
         # 2. Restaurar Banco de Dados
         print("2/4: Resetando e restaurando banco de dados...")
         sql_file = os.path.join(extracted_content, "database.sql")
-        
+
         # Limpar o banco
         clean_sql = "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
         run_command(f"PGPASSWORD='{DB_PASSWORD}' psql -h {DB_HOST} -U {DB_USER} -d {DB_NAME} -c \"{clean_sql}\"")
-        
+
         # Importar o dump
         run_command(f"PGPASSWORD='{DB_PASSWORD}' psql -h {DB_HOST} -U {DB_USER} -d {DB_NAME} < {sql_file}")
 
@@ -112,7 +113,7 @@ def restore(backup_path):
                     os.unlink(item_path)
                 elif os.path.isdir(item_path):
                     shutil.rmtree(item_path)
-            
+
             # Copia o conteúdo da pasta de backup para o UPLOADS_DIR
             for item in os.listdir(backup_uploads):
                 s = os.path.join(backup_uploads, item)
@@ -132,7 +133,8 @@ def restore(backup_path):
     except Exception as e:
         print(f"❌ Erro crítico durante restauração: {e}")
     finally:
-        if os.path.exists(temp_dir): shutil.rmtree(temp_dir)
+        if os.path.exists(temp_dir):
+            shutil.rmtree(temp_dir)
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:

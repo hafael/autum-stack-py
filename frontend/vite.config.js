@@ -8,7 +8,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   test: {
     environment: 'jsdom',
-    globals: true
+    globals: true,
+    exclude: ['**/node_modules/**', '**/dist/**', '**/src/tests/e2e/**']
   },
   server: {
     allowedHosts: true

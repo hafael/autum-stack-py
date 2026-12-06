@@ -23,9 +23,17 @@
     "password_updated": "¡Contraseña actualizada con éxito!",
     "api_key_not_found": "Clave no encontrada",
     "api_key_revoked": "Clave revocada con éxito",
-    "invalid_language": "Idioma no compatible: {language}"
+    "invalid_language": "Idioma no compatible: {language}",
+    "rate_limit_exceeded": "Demasiadas solicitudes. Por favor, inténtalo de nuevo más tarde.",
+    "email_not_verified": "Por favor, verifica tu correo electrónico antes de iniciar sesión.",
+    "email_verified": "¡Correo electrónico verificado con éxito!",
+    "email_already_verified": "El correo electrónico ya está verificado.",
+    "verification_sent": "Si este correo electrónico está registrado, se ha enviado un enlace de verificación.",
+    "invalid_refresh_token": "Refresh token inválido o expirado",
+    "logged_out": "Sesión cerrada con éxito"
   },
   "validation": {
+    "password_min_length": "La contraseña debe tener al menos 8 caracteres",
     "username_min_length": "El nombre de usuario debe tener al menos 4 caracteres",
     "username_max_length": "El nombre de usuario debe tener como máximo 20 caracteres",
     "username_chars": "El nombre de usuario solo puede contener letras, números y guiones bajos (_)",
@@ -56,6 +64,12 @@
     "recovery_greeting": "¡Hola, {username}!",
     "recovery_body": "Recibimos una solicitud para restablecer la contraseña de tu cuenta en {project_name}.",
     "recovery_cta": "Restablecer Mi Contraseña",
-    "recovery_footer": "Este enlace caduca en 1 hora. Si no solicitaste este cambio, ignora este correo."
+    "recovery_footer": "Este enlace caduca en 1 hora. Si no solicitaste este cambio, ignora este correo.",
+    "verify_subject": "Verifica tu correo - {project_name}",
+    "verify_title": "Verifica tu correo electrónico",
+    "verify_greeting": "¡Hola, {username}!",
+    "verify_body": "Por favor, confirma tu dirección de correo electrónico para activar tu cuenta en {project_name}.",
+    "verify_cta": "Verificar Correo",
+    "verify_footer": "Este enlace caduca en 24 horas. Si no realizaste este registro, ignora este correo."
   }
 }
