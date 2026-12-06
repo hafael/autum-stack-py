@@ -812,31 +812,90 @@ tr:last-child td {
   .docs-shell {
     grid-template-columns: 1fr;
   }
+  body.sidebar-open {
+    overflow: hidden;
+  }
   .docs-sidebar {
     position: fixed;
     left: 0;
     top: var(--header-h);
-    width: 280px;
-    height: calc(100vh - var(--header-h));
+    width: min(85vw, 340px);
+    height: calc(100dvh - var(--header-h));
     background: var(--bg);
     z-index: 45;
-    padding: 24px 16px;
+    padding: 24px 20px 40px;
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.25);
     transform: translateX(-100%);
-    transition: transform 0.2s ease;
+    transition: transform 0.22s ease;
   }
   .docs-sidebar.open {
     transform: translateX(0);
+  }
+  .sidebar-nav {
+    gap: 24px;
+  }
+  .nav-group-title {
+    font-size: 0.78rem;
+    padding: 0 12px;
+  }
+  .sidebar-nav a {
+    font-size: 1rem;
+    padding: 10px 12px;
   }
   .sidebar-backdrop:not([hidden]) {
     display: block;
     position: fixed;
     inset: var(--header-h) 0 0 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
     z-index: 40;
   }
 }
 
 @media (max-width: 600px) {
+  .header-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .header-left {
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  .brand-logo {
+    width: 24px;
+    height: 24px;
+  }
+  .version-badge {
+    display: none;
+  }
+  .header-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .lang-select {
+    padding: 0 22px 0 28px;
+    font-size: 0.78rem;
+  }
+  .lang-icon {
+    left: 8px;
+  }
+  .lang-chevron {
+    right: 6px;
+  }
+  .github-btn {
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+  }
+  .github-btn span {
+    display: none;
+  }
   .highlights-grid,
   .roadmap-grid {
     grid-template-columns: 1fr;

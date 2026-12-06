@@ -112,6 +112,7 @@ const backdrop = document.getElementById("sidebar-backdrop");
 function setSidebarOpen(open) {
   if (!sidebar || !sidebarToggle || !backdrop) return;
   sidebar.classList.toggle("open", open);
+  document.body.classList.toggle("sidebar-open", open);
   sidebarToggle.setAttribute("aria-expanded", String(open));
   backdrop.hidden = !open;
 }
