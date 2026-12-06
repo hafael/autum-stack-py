@@ -49,6 +49,7 @@ export default defineConfig({
     })
   ],
   resolve: {
+    dedupe: ['vue', 'pinia', 'vue-router', 'axios'],
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }

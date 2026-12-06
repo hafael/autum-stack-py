@@ -8,8 +8,8 @@ from unittest.mock import MagicMock
 from fastapi import BackgroundTasks
 from PIL import Image
 
-from app.core.logging import JsonLogFormatter, configure_logging, init_sentry, request_id_ctx
-from app.services.storage_service import (
+from autum.observability.logging import JsonLogFormatter, configure_logging, init_sentry, request_id_ctx
+from autum.storage import (
     GCSStorageDriver,
     LocalStorageDriver,
     S3StorageDriver,
@@ -83,7 +83,7 @@ def test_get_storage_service_factory():
 
 
 def test_upload_avatar_uses_storage_service_mock_cloud(client, db, monkeypatch):
-    from app.core import security
+    from autum.security import password as security
     from app.models import User
 
     user = User(
@@ -111,7 +111,7 @@ def test_upload_avatar_uses_storage_service_mock_cloud(client, db, monkeypatch):
             client=mock_client,
         )
     )
-    monkeypatch.setattr("app.routers.auth.get_storage_service", lambda: cloud_service)
+    monkeypatch.setattr("autum.auth.router.get_storage_service", lambda **_: cloud_service)
 
     img_buf = BytesIO()
     Image.new("RGB", (32, 32), color="green").save(img_buf, format="PNG")

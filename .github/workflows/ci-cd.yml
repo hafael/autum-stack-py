@@ -32,6 +32,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
+          pip install ./packages/autum-framework
           pip install -r backend/requirements.txt -r backend/requirements-dev.txt
 
       - name: Lint (Ruff)
@@ -59,6 +60,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      - name: Build @autum/stack-py-vue
+        working-directory: ./packages/autum-vue
+        run: |
+          npm ci
+          npm run build
 
       - name: Install dependencies
         working-directory: ./frontend

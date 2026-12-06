@@ -6,10 +6,11 @@ import sys
 # Add current directory to path for local module imports
 sys.path.append(os.getcwd())
 
-from app.database import SessionLocal
+from autum.security import password as security
+
 from app import models
-from app.core import security
 from app.core.config import settings
+from app.database import SessionLocal
 
 
 async def run_seed(reset_passwords: bool = False, db_session=None):

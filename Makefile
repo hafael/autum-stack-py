@@ -1,4 +1,4 @@
-.PHONY: help init key-generate up down logs test lint migrate rollback seed shell-api shell-db
+.PHONY: help init key-generate up down logs test test-packages lint security-check migrate rollback seed shell-api shell-db
 
 help:
 	@echo "Autum Stack Py - Available commands:"
@@ -8,7 +8,9 @@ help:
 	@echo "  make down          Stop all Docker containers"
 	@echo "  make logs          Follow Docker container logs"
 	@echo "  make test          Run backend and frontend test suites"
+	@echo "  make test-packages Run autum-framework and @autum/stack-py-vue test suites"
 	@echo "  make lint          Run backend (mypy/ruff) and frontend (vue-tsc) checks"
+	@echo "  make security-check Run bandit, pip-audit and npm audit security checks"
 	@echo "  make migrate       Run Alembic migrations in the API container"
 	@echo "  make rollback      Rollback the last Alembic migration"
 	@echo "  make seed          Run master_seed.py in the API container"
@@ -33,9 +35,20 @@ logs:
 test:
 	python3 ./autum test
 
+test-packages:
+	cd packages/autum-framework && pytest -v
+	npm --prefix packages/autum-vue test -- --run
+
 lint:
-	cd backend && mypy -p app
-	docker compose exec -T frontend npm run typecheck
+	cd backend && MYPYPATH=../packages/autum-framework/src mypy -p app
+	npm --prefix packages/autum-vue run typecheck
+
+security-check:
+	bandit -r packages/autum-framework/src -ll
+	cd backend && bandit -r app -ll -x app/tests
+	cd backend && pip-audit -r requirements.txt
+	npm audit --prefix packages/autum-vue --audit-level=high
+	npm audit --prefix frontend --audit-level=high
 
 migrate:
 	python3 ./autum migrate

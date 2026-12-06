@@ -1,7 +1,7 @@
 import json
 import logging
 
-from app.core.logging import configure_frontend_logging, configure_logging
+from autum.observability.logging import configure_frontend_logging, configure_logging
 
 
 def test_backend_and_frontend_file_logging_with_levels(tmp_path):

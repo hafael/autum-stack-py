@@ -4,10 +4,8 @@ import { RouterView, useRoute } from 'vue-router'
 import HeaderComponent from './components/HeaderComponent.vue'
 import NavigationSidebar from './components/NavigationSidebar.vue'
 import BottomNavBar from './components/BottomNavBar.vue'
-import ToastContainer from './components/ToastContainer.vue'
-import toastService from './services/toastService'
+import { ToastContainer, toastService, useThemeStore } from '@autum/stack-py-vue'
 import { useAuthStore } from './stores/auth'
-import { useThemeStore } from './stores/theme'
 
 const toastRef = ref<any>(null)
 const authStore = useAuthStore()

@@ -1,0 +1,149 @@
+name: Publish Packages (SemVer Release)
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "SemVer tag to validate & build (e.g. v1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  packages: write
+  id-token: write
+
+jobs:
+  validate-and-test:
+    name: Validate SemVer Tag & Run Package Tests
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.semver.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate SemVer tag matches package manifests
+        id: semver
+        run: |
+          RAW_TAG="${{ inputs.tag || github.ref_name }}"
+          if [[ ! "$RAW_TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?)$ ]]; then
+            echo "Invalid SemVer tag: $RAW_TAG (expected vX.Y.Z)"
+            exit 1
+          fi
+          VERSION="${BASH_REMATCH[1]}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+          PY_VER=$(python3 -c "import tomllib; print(tomllib.load(open('packages/autum-framework/pyproject.toml', 'rb'))['project']['version'])")
+          NPM_VER=$(node -e "console.log(require('./packages/autum-vue/package.json').version)")
+          echo "Tag version: $VERSION | pyproject.toml: $PY_VER | package.json: $NPM_VER"
+          if [[ "$PY_VER" != "$VERSION" || "$NPM_VER" != "$VERSION" ]]; then
+            echo "Version mismatch between tag ($VERSION) and package manifests!"
+            exit 1
+          fi
+
+      - name: Set up Python 3.11 & Node.js 20
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Test autum-framework
+        working-directory: ./packages/autum-framework
+        run: |
+          pip install -e ".[dev]"
+          pytest -v
+
+      - name: Test & build @autum/stack-py-vue
+        working-directory: ./packages/autum-vue
+        run: |
+          npm ci
+          npm run typecheck
+          npm test -- --run
+          npm run build
+
+  publish-pypi:
+    name: Build & Publish autum-framework
+    needs: [validate-and-test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build wheel & sdist
+        working-directory: ./packages/autum-framework
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+
+      - name: Upload Python dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: autum-framework-dist
+          path: packages/autum-framework/dist/*
+
+      - name: Publish to PyPI (when PYPI_API_TOKEN is configured)
+        if: startsWith(github.ref, 'refs/tags/v') && secrets.PYPI_API_TOKEN != ''
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: packages/autum-framework/dist
+          password: ${{ secrets.PYPI_API_TOKEN }}
+
+  publish-npm:
+    name: Build & Publish @autum/stack-py-vue
+    needs: [validate-and-test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Build @autum/stack-py-vue
+        working-directory: ./packages/autum-vue
+        run: |
+          npm ci
+          npm run build
+          npm pack
+
+      - name: Upload npm tarball artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: autum-vue-dist
+          path: packages/autum-vue/*.tgz
+
+      - name: Publish to npm (when NPM_TOKEN is configured)
+        if: startsWith(github.ref, 'refs/tags/v') && secrets.NPM_TOKEN != ''
+        working-directory: ./packages/autum-vue
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
+
+  github-release:
+    name: Create GitHub Release
+    needs: [validate-and-test, publish-pypi, publish-npm]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-artifacts/autum-framework-dist/*
+            release-artifacts/autum-vue-dist/*

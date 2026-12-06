@@ -5,8 +5,9 @@ from typing import Any, Callable
 
 from fastapi import BackgroundTasks
 
+from autum.auth.email import EmailService
+
 from app.core.config import settings
-from app.services.email_service import EmailService
 
 logger = logging.getLogger("autum.worker")
 

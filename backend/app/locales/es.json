@@ -30,10 +30,17 @@
     "email_already_verified": "El correo electrónico ya está verificado.",
     "verification_sent": "Si este correo electrónico está registrado, se ha enviado un enlace de verificación.",
     "invalid_refresh_token": "Refresh token inválido o expirado",
-    "logged_out": "Sesión cerrada con éxito"
+    "logged_out": "Sesión cerrada con éxito",
+    "csrf_invalid": "Token CSRF inválido o ausente",
+    "account_locked": "Cuenta bloqueada temporalmente debido a demasiados intentos fallidos. Inténtalo más tarde.",
+    "account_disabled": "Esta cuenta ha sido desactivada",
+    "api_key_limit_reached": "Se alcanzó el límite máximo de claves de API activas ({limit})"
   },
   "validation": {
     "password_min_length": "La contraseña debe tener al menos 8 caracteres",
+    "password_max_length": "La contraseña debe tener como máximo 128 caracteres",
+    "password_complexity": "La contraseña debe contener al menos una letra y un número",
+    "password_too_common": "Esta contraseña es demasiado común. Elige una más segura.",
     "username_min_length": "El nombre de usuario debe tener al menos 4 caracteres",
     "username_max_length": "El nombre de usuario debe tener como máximo 20 caracteres",
     "username_chars": "El nombre de usuario solo puede contener letras, números y guiones bajos (_)",
@@ -50,6 +57,7 @@
   "admin": {
     "user_not_found": "Usuario no encontrado",
     "cannot_change_superadmin_role": "No se puede cambiar el rol de un superadministrador",
+    "cannot_disable_superadmin": "No se puede desactivar una cuenta de superadministrador",
     "invalid_role": "Rol inválido. Usa 'user' o 'admin'"
   },
   "emails": {

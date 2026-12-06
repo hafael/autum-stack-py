@@ -2,9 +2,7 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import axios from 'axios'
 import { useI18n } from '../../i18n'
-import BaseInput from '../ui/BaseInput.vue'
-import BaseSelect from '../ui/BaseSelect.vue'
-import BaseButton from '../ui/BaseButton.vue'
+import { BaseButton, BaseInput, BaseSelect } from '@autum/stack-py-vue'
 
 const { t, availableLocales } = useI18n()
 const enableBrIbge = import.meta.env.VITE_ENABLE_BR_IBGE === 'true'

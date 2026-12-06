@@ -62,3 +62,6 @@ local_backups/
 # Logs
 logs
 *.log
+
+# Temporary local files
+.tmp/

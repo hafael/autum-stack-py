@@ -4,13 +4,12 @@ import api from '../services/api'
 import { useAuthStore } from '../stores/auth'
 import { useI18n } from '../i18n'
 import { processImage } from '../services/imageService'
-import toastService from '../services/toastService'
+import { BaseButton, toastService } from '@autum/stack-py-vue'
 
 // Componentes de Perfil
 import ProfileHeader from '../components/profile/ProfileHeader.vue'
 import ProfileSettingsForm from '../components/profile/ProfileSettingsForm.vue'
 import ApiKeysManager from '../components/profile/ApiKeysManager.vue'
-import BaseButton from '../components/ui/BaseButton.vue'
 
 const auth = useAuthStore()
 const { t, locale, setLocale } = useI18n()

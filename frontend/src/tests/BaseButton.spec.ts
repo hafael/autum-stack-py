@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import BaseButton from '../components/ui/BaseButton.vue'
+import { BaseButton } from '@autum/stack-py-vue'
 
 describe('BaseButton.vue', () => {
   it('renders slot content correctly', () => {

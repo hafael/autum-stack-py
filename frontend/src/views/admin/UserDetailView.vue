@@ -2,11 +2,9 @@
 import { ref, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '../../services/api'
-import toastService from '../../services/toastService'
+import { BaseButton, DeleteConfirmModal, toastService } from '@autum/stack-py-vue'
 import { useAuthStore } from '../../stores/auth'
 import { useI18n } from '../../i18n'
-import DeleteConfirmModal from '../../components/ui/DeleteConfirmModal.vue'
-import BaseButton from '../../components/ui/BaseButton.vue'
 
 const route = useRoute()
 const router = useRouter()

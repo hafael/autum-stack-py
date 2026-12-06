@@ -1,11 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import api from '../../services/api'
-import toastService from '../../services/toastService'
+import { BaseButton, BaseInput, DeleteConfirmModal, toastService } from '@autum/stack-py-vue'
 import { useI18n } from '../../i18n'
-import BaseButton from '../ui/BaseButton.vue'
-import BaseInput from '../ui/BaseInput.vue'
-import DeleteConfirmModal from '../ui/DeleteConfirmModal.vue'
 
 const { t, locale } = useI18n()
 

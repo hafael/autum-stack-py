@@ -2,7 +2,7 @@
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
-import { useThemeStore } from '../stores/theme'
+import { useThemeStore } from '@autum/stack-py-vue'
 import { useI18n } from '../i18n'
 import LanguageSelector from './LanguageSelector.vue'
 

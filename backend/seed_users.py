@@ -1,7 +1,8 @@
 import random
 
+from autum.security.password import get_password_hash
+
 from app import models
-from app.core.security import get_password_hash
 from app.database import SessionLocal
 
 

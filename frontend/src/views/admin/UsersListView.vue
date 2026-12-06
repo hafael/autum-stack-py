@@ -2,10 +2,8 @@
 import { ref, onMounted, watch, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import api from '../../services/api'
-import toastService from '../../services/toastService'
+import { BaseButton, BaseInput, toastService } from '@autum/stack-py-vue'
 import { useI18n } from '../../i18n'
-import BaseButton from '../../components/ui/BaseButton.vue'
-import BaseInput from '../../components/ui/BaseInput.vue'
 
 const router = useRouter()
 const { t, locale } = useI18n()

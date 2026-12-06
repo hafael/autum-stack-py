@@ -1,9 +1,11 @@
 import asyncio
 import pytest
 
+from autum.config import DEFAULT_SECRET_KEY
+from autum.security import password as security
+
 from app import models
-from app.core import security
-from app.core.config import DEFAULT_SECRET_KEY, Settings
+from app.core.config import Settings
 from master_seed import run_seed
 
 
@@ -15,7 +17,19 @@ def test_settings_validate_fails_fast_in_production():
     with pytest.raises(RuntimeError, match="SECRET_KEY"):
         prod_settings.validate()
 
-    prod_settings.SECRET_KEY = "a_very_strong_random_secret_key"
+    # Too short SECRET_KEY (< 32 chars)
+    prod_settings.SECRET_KEY = "short_secret_key"
+    with pytest.raises(RuntimeError, match="32 characters"):
+        prod_settings.validate()
+
+    # Default admin/superadmin passwords rejected in production
+    prod_settings.SECRET_KEY = "a_very_strong_random_secret_key_over_32_chars"
+    prod_settings.ADMIN_PASSWORD = "admin"
+    with pytest.raises(RuntimeError, match="ADMIN_PASSWORD"):
+        prod_settings.validate()
+
+    prod_settings.ADMIN_PASSWORD = "StrongAdminPassword123!"
+    prod_settings.SUPERADMIN_PASSWORD = "StrongSuperPassword123!"
     prod_settings.validate()
 
 
@@ -59,7 +73,7 @@ def test_seed_users_creates_international_users(db):
 
 
 def test_database_url_normalization_and_engine_options():
-    from app.database import create_db_engine, normalize_database_url
+    from autum.database import create_db_engine, normalize_database_url
 
     assert (
         normalize_database_url("mysql://user:pass@localhost:3306/app")

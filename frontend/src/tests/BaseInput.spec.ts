@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import BaseInput from '../components/ui/BaseInput.vue'
+import { BaseInput } from '@autum/stack-py-vue'
 
 describe('BaseInput.vue', () => {
   it('renders label correctly', () => {

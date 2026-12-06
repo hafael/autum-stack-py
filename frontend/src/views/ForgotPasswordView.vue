@@ -3,8 +3,7 @@ import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { authApi } from '../services/api'
 import { useI18n } from '../i18n'
-import BaseButton from '../components/ui/BaseButton.vue'
-import BaseInput from '../components/ui/BaseInput.vue'
+import { BaseButton, BaseInput } from '@autum/stack-py-vue'
 
 const { t } = useI18n()
 

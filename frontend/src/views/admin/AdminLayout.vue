@@ -2,7 +2,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterView, RouterLink, useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
-import { useThemeStore } from '../../stores/theme'
+import { useThemeStore } from '@autum/stack-py-vue'
 import { useI18n } from '../../i18n'
 
 const auth = useAuthStore()

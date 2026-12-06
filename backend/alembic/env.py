@@ -1,12 +1,14 @@
 from logging.config import fileConfig
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
-from alembic import context
 import os
+from pathlib import Path
+
+from alembic import context
+from autum.database import normalize_database_url
+from autum.migrations import configure_alembic_version_locations
+from sqlalchemy import engine_from_config, pool
 
 # Import your models here
 from app.models import Base
-from app.database import normalize_database_url
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -16,6 +18,11 @@ config = context.config
 # This line sets up loggers basically.
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
+
+configure_alembic_version_locations(
+    config,
+    app_versions_dir=Path(__file__).resolve().parent / "versions",
+)
 
 # add your model's MetaData object here
 # for 'autogenerate' support

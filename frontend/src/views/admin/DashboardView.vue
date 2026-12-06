@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import api from '../../services/api'
 import { useAuthStore } from '../../stores/auth'
 import { useI18n } from '../../i18n'
-import BaseButton from '../../components/ui/BaseButton.vue'
+import { BaseButton } from '@autum/stack-py-vue'
 
 const auth = useAuthStore()
 const router = useRouter()

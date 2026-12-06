@@ -3,8 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { authApi } from '../services/api'
 import { useI18n } from '../i18n'
-import BaseButton from '../components/ui/BaseButton.vue'
-import BaseInput from '../components/ui/BaseInput.vue'
+import { BaseButton, BaseInput } from '@autum/stack-py-vue'
 
 const route = useRoute()
 const router = useRouter()

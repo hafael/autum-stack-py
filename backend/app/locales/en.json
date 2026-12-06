@@ -30,10 +30,17 @@
     "email_already_verified": "Email is already verified.",
     "verification_sent": "If this email is registered, a verification link has been sent.",
     "invalid_refresh_token": "Invalid or expired refresh token",
-    "logged_out": "Logged out successfully"
+    "logged_out": "Logged out successfully",
+    "csrf_invalid": "Invalid or missing CSRF token",
+    "account_locked": "Account temporarily locked due to too many failed login attempts. Try again later.",
+    "account_disabled": "This account has been disabled",
+    "api_key_limit_reached": "Maximum number of active API keys ({limit}) reached"
   },
   "validation": {
     "password_min_length": "Password must be at least 8 characters long",
+    "password_max_length": "Password must be at most 128 characters long",
+    "password_complexity": "Password must contain at least one letter and one number",
+    "password_too_common": "This password is too common. Please choose a stronger one.",
     "username_min_length": "Username must be at least 4 characters long",
     "username_max_length": "Username must be at most 20 characters long",
     "username_chars": "Username can only contain letters, numbers, and underscores (_)",
@@ -50,6 +57,7 @@
   "admin": {
     "user_not_found": "User not found",
     "cannot_change_superadmin_role": "Cannot change the role of a super-administrator",
+    "cannot_disable_superadmin": "Cannot disable a super-administrator account",
     "invalid_role": "Invalid role. Use 'user' or 'admin'"
   },
   "emails": {

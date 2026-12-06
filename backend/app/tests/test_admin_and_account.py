@@ -1,8 +1,9 @@
 from io import BytesIO
 from PIL import Image
 
+import autum.security as security
+
 from app import models
-from app.core import security
 
 
 def _create_user_and_token(client, db, username: str, email: str, role: str = "user") -> tuple[int, str]:
@@ -85,7 +86,10 @@ def test_forgot_and_reset_password_flow(client, db):
     assert bad_reset.status_code == 400
 
     # Valid token resets password
-    valid_token = security.create_access_token(subject="reset_u@example.com")
+    user = db.query(models.User).filter(models.User.username == "reset_u").first()
+    valid_token = security.create_password_reset_token(
+        email=user.email, password_hash=user.password_hash
+    )
     ok_reset = client.post(
         "/auth/reset-password",
         json={"token": valid_token, "new_password": "newpassword123"},
