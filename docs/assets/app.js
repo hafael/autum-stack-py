@@ -1,21 +1,82 @@
+import { SUPPORTED_LOCALES, TRANSLATIONS } from "./i18n.js";
+
+// Locale management (en, pt-BR, es)
+const langSelect = document.getElementById("lang-select");
+const metaDesc = document.querySelector('meta[name="description"]');
+
+function detectInitialLocale() {
+  try {
+    const saved = localStorage.getItem("docs-locale");
+    if (saved && SUPPORTED_LOCALES.includes(saved)) return saved;
+  } catch (_) {}
+
+  const browserLang = (navigator.language || "en").toLowerCase();
+  if (browserLang.startsWith("pt")) return "pt-BR";
+  if (browserLang.startsWith("es")) return "es";
+  return "en";
+}
+
+let currentLocale = detectInitialLocale();
+
+function t(key) {
+  return TRANSLATIONS[currentLocale]?.[key] ?? TRANSLATIONS.en[key] ?? key;
+}
+
+function applyTranslations(locale) {
+  currentLocale = SUPPORTED_LOCALES.includes(locale) ? locale : "en";
+  document.documentElement.lang = currentLocale;
+  if (langSelect) langSelect.value = currentLocale;
+
+  document.title = t("meta.title");
+  if (metaDesc) metaDesc.setAttribute("content", t("meta.description"));
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (key) el.textContent = t(key);
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-html");
+    if (key) el.innerHTML = t(key);
+  });
+
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.textContent = t("ui.copy");
+  });
+
+  updateThemeLabel();
+}
+
+langSelect?.addEventListener("change", (e) => {
+  const nextLocale = e.target.value;
+  try {
+    localStorage.setItem("docs-locale", nextLocale);
+  } catch (_) {}
+  applyTranslations(nextLocale);
+});
+
 // Theme switcher (System -> Light -> Dark)
 const themeMeta = document.querySelector('meta[name="color-scheme"]');
 const themeToggle = document.getElementById("theme-toggle");
 const themeLabel = document.getElementById("theme-label");
 
 const THEME_CYCLE = ["light dark", "light", "dark"];
-const THEME_NAMES = {
-  "light dark": "Sistema",
-  light: "Claro",
-  dark: "Escuro",
+const THEME_KEYS = {
+  "light dark": "ui.theme.system",
+  light: "ui.theme.light",
+  dark: "ui.theme.dark",
 };
+
+function updateThemeLabel() {
+  if (!themeLabel) return;
+  const current = themeMeta?.content || "light dark";
+  themeLabel.textContent = t(THEME_KEYS[current] || "ui.theme.system");
+}
 
 function applyTheme(value, persist = false) {
   if (!themeMeta) return;
   themeMeta.content = value;
-  if (themeLabel) {
-    themeLabel.textContent = THEME_NAMES[value] || "Tema";
-  }
+  updateThemeLabel();
   if (persist) {
     try {
       if (value === "light dark") {
@@ -38,6 +99,8 @@ themeToggle?.addEventListener("click", () => {
 window.addEventListener("storage", (e) => {
   if (e.key === "color-scheme") {
     applyTheme(e.newValue || "light dark", false);
+  } else if (e.key === "docs-locale" && e.newValue) {
+    applyTranslations(e.newValue);
   }
 });
 
@@ -138,21 +201,24 @@ document.querySelectorAll("pre.code-block").forEach((pre) => {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "copy-btn";
-  btn.textContent = "Copiar";
-  btn.setAttribute("aria-label", "Copiar código");
+  btn.textContent = t("ui.copy");
+  btn.setAttribute("aria-label", "Copy code");
 
   btn.addEventListener("click", async () => {
     const code = pre.querySelector("code")?.textContent || pre.textContent || "";
     try {
       await navigator.clipboard.writeText(code.trim());
-      btn.textContent = "Copiado!";
+      btn.textContent = t("ui.copied");
       setTimeout(() => {
-        btn.textContent = "Copiar";
+        btn.textContent = t("ui.copy");
       }, 1600);
     } catch (_) {
-      btn.textContent = "Erro";
+      btn.textContent = t("ui.copyError");
     }
   });
 
   wrapper.appendChild(btn);
 });
+
+// Apply initial translations on load
+applyTranslations(currentLocale);

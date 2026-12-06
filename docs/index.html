@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,8 +12,8 @@
       }
     } catch (_) {}
   </script>
-  <title>Autum Stack Py — Full-Stack SaaS Boilerplate em Python + Vue 3</title>
-  <meta name="description" content="Boilerplate full-stack SaaS pronto para produção inspirado no Laravel, com FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, CLI estilo Artisan e deploy GCP/Docker.">
+  <title data-i18n="meta.title">Autum Stack Py — Full-Stack SaaS Boilerplate in Python + Vue 3</title>
+  <meta name="description" content="Production-ready, Laravel-inspired full-stack SaaS boilerplate with FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, Artisan-style CLI, and Docker/GCP deploy.">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,13 +21,13 @@
   <link rel="stylesheet" href="./assets/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip.link">Skip to main content</a>
 
   <!-- Top Navigation -->
   <header class="site-header">
     <div class="header-inner">
       <div class="header-left">
-        <button id="sidebar-toggle" class="icon-btn mobile-only" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="docs-sidebar">
+        <button id="sidebar-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="docs-sidebar">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -41,16 +41,23 @@
         </a>
       </div>
 
-      <nav class="header-nav" aria-label="Links principais">
-        <a href="#instalacao">Instalação</a>
-        <a href="#configuracao">Configuração</a>
-        <a href="#cli-uso">CLI &amp; Uso</a>
-        <a href="#extensao">Extensão</a>
-        <a href="#roadmap">Roadmap</a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="#instalacao" data-i18n="nav.install">Installation</a>
+        <a href="#configuracao" data-i18n="nav.config">Configuration</a>
+        <a href="#cli-uso" data-i18n-html="nav.cli">CLI &amp; Usage</a>
+        <a href="#extensao" data-i18n="nav.extend">Extension</a>
+        <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema claro ou escuro" title="Alternar tema (Sistema / Claro / Escuro)">
+        <label class="sr-only" for="lang-select" data-i18n="ui.langLabel">Language</label>
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="pt-BR">PT-BR</option>
+          <option value="es">ES</option>
+        </select>
+
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme (System / Light / Dark)">
           <span class="theme-icon-dark" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -69,7 +76,7 @@
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
             </svg>
           </span>
-          <span id="theme-label" class="theme-label">Tema</span>
+          <span id="theme-label" class="theme-label">System</span>
         </button>
 
         <a href="https://github.com/hafael/autum-stack-py" target="_blank" rel="noopener noreferrer" class="github-btn">
@@ -88,17 +95,17 @@
       <div class="hero-content">
         <div class="hero-pill">
           <span class="pill-dot"></span>
-          <span>Laravel-inspired · Python + FastAPI + Vue 3</span>
+          <span data-i18n="hero.pill">Laravel-inspired · Python + FastAPI + Vue 3</span>
         </div>
-        <h1>Construa seu SaaS em Python com velocidade de framework</h1>
-        <p class="hero-subtitle">
-          <strong>Autum Stack Py</strong> é um boilerplate full-stack pronto para produção com arquitetura em camadas, CLI estilo Artisan (<code>./autum</code>), gerador de módulos CRUD, autenticação JWT hardened, i18n nativo, storage plugável e deploy automatizado com Docker, Nginx e GCP.
+        <h1 data-i18n="hero.title">Build your Python SaaS with framework speed</h1>
+        <p class="hero-subtitle" data-i18n-html="hero.subtitle">
+          <strong>Autum Stack Py</strong> is a production-ready full-stack boilerplate featuring layered architecture, an Artisan-style CLI (<code>./autum</code>), CRUD module generator, hardened JWT auth, native i18n, pluggable storage, and automated Docker, Nginx &amp; GCP deployment.
         </p>
         <div class="hero-cta">
-          <a href="#instalacao" class="btn btn-primary">Começar em &lt; 3 min</a>
-          <a href="#extensao" class="btn btn-secondary">Explorar Gerador CRUD</a>
+          <a href="#instalacao" class="btn btn-primary" data-i18n-html="hero.cta.start">Get Started in &lt; 3 min</a>
+          <a href="#extensao" class="btn btn-secondary" data-i18n="hero.cta.crud">Explore CRUD Generator</a>
         </div>
-        <div class="tech-pills" aria-label="Tecnologias incluídas">
+        <div class="tech-pills" aria-label="Included technologies">
           <span>Python 3.11</span>
           <span>FastAPI</span>
           <span>SQLAlchemy 2.0</span>
@@ -110,90 +117,90 @@
         </div>
       </div>
 
-      <div class="hero-terminal" aria-label="Exemplo de inicialização rápida no terminal">
+      <div class="hero-terminal" aria-label="Terminal quickstart example">
         <div class="terminal-bar">
           <span class="dot red"></span>
           <span class="dot yellow"></span>
           <span class="dot green"></span>
           <span class="terminal-title">autum-stack-py — bash</span>
         </div>
-        <pre><code><span class="t-comment"># 1. Clone e inicialize o projeto</span>
+        <pre><code><span class="t-comment"># 1. Clone &amp; initialize</span>
 <span class="t-prompt">$</span> git clone https://github.com/hafael/autum-stack-py.git
 <span class="t-prompt">$</span> cd autum-stack-py &amp;&amp; python3 ./autum init
 
-<span class="t-comment"># 2. Suba PostgreSQL, FastAPI e Vue 3</span>
+<span class="t-comment"># 2. Start PostgreSQL, FastAPI &amp; Vue 3</span>
 <span class="t-prompt">$</span> make up
 
-<span class="t-comment"># 3. Gere um módulo CRUD full-stack completo</span>
+<span class="t-comment"># 3. Scaffold a full-stack CRUD module</span>
 <span class="t-prompt">$</span> python3 ./autum make:module Note
-<span class="t-ok">✔ Model, Schema, Repository, Service, Router, View &amp; Tests criados!</span></code></pre>
+<span class="t-ok">✔ Model, Schema, Repository, Service, Router, View &amp; Tests created!</span></code></pre>
       </div>
     </div>
   </section>
 
   <!-- Feature Highlights Grid -->
-  <section class="highlights" aria-label="Principais recursos">
+  <section class="highlights" aria-label="Key features">
     <div class="highlights-grid">
       <article class="feature-card">
         <div class="feature-icon">⚡</div>
-        <h3>CLI Estilo Artisan</h3>
-        <p>Wizard interativo (<code>./autum init</code>), geração de chaves, migrations, seeds e scaffolding completo de CRUDs em um comando.</p>
+        <h3 data-i18n="feat.cli.title">Artisan-Style CLI</h3>
+        <p data-i18n-html="feat.cli.desc">Interactive setup wizard (<code>./autum init</code>), key generation, migrations, seeds, and full-stack CRUD scaffolding in one command.</p>
       </article>
       <article class="feature-card">
         <div class="feature-icon">🔐</div>
-        <h3>Auth &amp; Segurança Hardened</h3>
-        <p>JWT com rotação e revogação de refresh tokens, política de senhas, rate limiting, verificação de e-mail, API Keys (<code>X-API-Key</code>) e RBAC.</p>
+        <h3 data-i18n-html="feat.auth.title">Hardened Auth &amp; Security</h3>
+        <p data-i18n-html="feat.auth.desc">JWT with refresh token rotation and revocation, password policy, rate limiting, email verification, API Keys (<code>X-API-Key</code>), and RBAC.</p>
       </article>
       <article class="feature-card">
         <div class="feature-icon">🧱</div>
-        <h3>Arquitetura Previsível</h3>
-        <p>Separação clara em camadas: <code>Model → Schema → Repository → Service → Router → View → Tests</code>, pronta para escalar.</p>
+        <h3 data-i18n="feat.arch.title">Predictable Architecture</h3>
+        <p data-i18n-html="feat.arch.desc">Clean layered separation: <code>Model → Schema → Repository → Service → Router → View → Tests</code>, ready to scale.</p>
       </article>
       <article class="feature-card">
         <div class="feature-icon">🌍</div>
-        <h3>i18n Full-Stack Nativo</h3>
-        <p>Suporte embutido para <code>en</code>, <code>pt-BR</code> e <code>es</code> no backend (<code>Accept-Language</code>) e frontend (<code>useI18n()</code>).</p>
+        <h3 data-i18n="feat.i18n.title">Native Full-Stack i18n</h3>
+        <p data-i18n-html="feat.i18n.desc">Built-in support for <code>en</code>, <code>pt-BR</code>, and <code>es</code> across backend (<code>Accept-Language</code>) and frontend (<code>useI18n()</code>).</p>
       </article>
       <article class="feature-card">
         <div class="feature-icon">☁️</div>
-        <h3>Infraestrutura Plugável</h3>
-        <p><code>StorageService</code> (Local, S3, GCS), logs JSON estruturados com <code>X-Request-ID</code>, Sentry e fila assíncrona opcional com Redis + <code>arq</code>.</p>
+        <h3 data-i18n="feat.infra.title">Pluggable Infrastructure</h3>
+        <p data-i18n-html="feat.infra.desc"><code>StorageService</code> (Local, S3, GCS), structured JSON logs with <code>X-Request-ID</code>, Sentry, and optional Redis + <code>arq</code> queue.</p>
       </article>
       <article class="feature-card">
         <div class="feature-icon">🚀</div>
-        <h3>Pronto para Produção</h3>
-        <p>Docker Compose multi-ambiente, Nginx com headers de segurança, Certbot SSL e pipeline CI/CD no GitHub Actions para GCP.</p>
+        <h3 data-i18n="feat.prod.title">Production Ready</h3>
+        <p data-i18n="feat.prod.desc">Multi-profile Docker Compose, Nginx with security headers, Certbot SSL, and GitHub Actions CI/CD for GCP.</p>
       </article>
     </div>
   </section>
 
   <!-- Main Documentation Layout -->
   <div class="docs-shell">
-    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Navegação da documentação">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Documentation navigation">
       <nav class="sidebar-nav">
         <div class="nav-group">
-          <p class="nav-group-title">Introdução</p>
-          <a href="#arquitetura">Arquitetura &amp; Estrutura</a>
-          <a href="#instalacao">Instalação &amp; Quickstart</a>
+          <p class="nav-group-title" data-i18n="side.group.intro">Introduction</p>
+          <a href="#arquitetura" data-i18n-html="side.arch">Architecture &amp; Structure</a>
+          <a href="#instalacao" data-i18n-html="side.install">Installation &amp; Quickstart</a>
         </div>
         <div class="nav-group">
-          <p class="nav-group-title">Configuração &amp; Infra</p>
-          <a href="#configuracao">Variáveis de Ambiente (.env)</a>
-          <a href="#storage-observabilidade">Storage, Logs &amp; Filas</a>
-          <a href="#i18n">Internacionalização (i18n)</a>
+          <p class="nav-group-title" data-i18n-html="side.group.config">Configuration &amp; Infra</p>
+          <a href="#configuracao" data-i18n="side.env">Environment Variables (.env)</a>
+          <a href="#storage-observabilidade" data-i18n-html="side.obs">Storage, Logs &amp; Queues</a>
+          <a href="#i18n" data-i18n="side.i18n">Internationalization (i18n)</a>
         </div>
         <div class="nav-group">
-          <p class="nav-group-title">Desenvolvimento</p>
-          <a href="#cli-uso">CLI (./autum) &amp; Makefile</a>
-          <a href="#autenticacao-api">Auth, API Keys &amp; Admin</a>
-          <a href="#extensao">Extensão (make:module)</a>
-          <a href="#testes-qualidade">Testes &amp; Qualidade</a>
+          <p class="nav-group-title" data-i18n="side.group.dev">Development</p>
+          <a href="#cli-uso" data-i18n-html="side.cli">CLI (./autum) &amp; Makefile</a>
+          <a href="#autenticacao-api" data-i18n-html="side.auth">Auth, API Keys &amp; Admin</a>
+          <a href="#extensao" data-i18n="side.extend">Extension (make:module)</a>
+          <a href="#testes-qualidade" data-i18n-html="side.tests">Testing &amp; Quality</a>
         </div>
         <div class="nav-group">
-          <p class="nav-group-title">Operação &amp; Futuro</p>
-          <a href="#producao">Deploy em Produção</a>
-          <a href="#roadmap">Roadmap</a>
-          <a href="#contribuicao">Contribuição &amp; Licença</a>
+          <p class="nav-group-title" data-i18n-html="side.group.ops">Operations &amp; Future</p>
+          <a href="#producao" data-i18n="side.prod">Production Deploy</a>
+          <a href="#roadmap" data-i18n="side.roadmap">Roadmap</a>
+          <a href="#contribuicao" data-i18n-html="side.contrib">Contributing &amp; License</a>
         </div>
       </nav>
     </aside>
@@ -201,14 +208,14 @@
     <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
 
     <main id="main-content" class="docs-content">
-      <!-- 1. Arquitetura -->
+      <!-- 1. Architecture -->
       <section id="arquitetura" class="doc-section" tabindex="-1">
-        <h2>Arquitetura &amp; Estrutura do Projeto</h2>
-        <p>
-          O Autum Stack Py adota a filosofia de <em>convention over configuration</em>. Toda funcionalidade de negócio segue um fluxo unidirecional e testável entre backend e frontend:
+        <h2 data-i18n-html="arch.title">Architecture &amp; Project Structure</h2>
+        <p data-i18n-html="arch.intro">
+          Autum Stack Py follows a <em>convention over configuration</em> philosophy. Every business feature follows a unidirectional, testable pipeline across backend and frontend:
         </p>
 
-        <div class="pipeline-diagram" role="img" aria-label="Fluxo de camadas: Model, Migration, Schema, Repository, Service, Router, View e Tests">
+        <div class="pipeline-diagram" role="img" aria-label="Layered pipeline: Model, Migration, Schema, Repository, Service, Router, View, Tests">
           <span>Model</span><span class="arrow">→</span>
           <span>Migration</span><span class="arrow">→</span>
           <span>Schema</span><span class="arrow">→</span>
@@ -220,75 +227,71 @@
         </div>
 
         <pre class="code-block"><code>autum-stack-py/
-├── autum                      # Executável CLI estilo Artisan
-├── cli/                       # Implementação da CLI e gerador de módulos
+├── autum                      # Artisan-style CLI executable
+├── cli/                       # CLI implementation &amp; module generator
 ├── backend/
 │   ├── app/
-│   │   ├── core/              # Config, segurança JWT, i18n e logging JSON
-│   │   ├── deps/              # Dependências FastAPI (DB session, usuário atual, RBAC)
-│   │   ├── locales/           # Traduções backend (en, pt-BR, es)
-│   │   ├── repositories/      # Acesso a dados (BaseRepository)
-│   │   ├── services/          # Regras de negócio, AuthService, EmailService, StorageService
-│   │   ├── routers/           # Endpoints REST (auth, admin, api_v1 + módulos)
-│   │   ├── tests/             # Suíte Pytest
-│   │   ├── main.py            # Entrypoint FastAPI + middlewares
-│   │   └── worker.py          # Fila assíncrona opcional (Redis + arq)
-│   ├── alembic/               # Migrações de banco de dados
-│   └── pyproject.toml         # Configuração Ruff &amp; Mypy
+│   │   ├── core/              # Config, JWT security, i18n &amp; JSON/file logging
+│   │   ├── deps/              # FastAPI dependencies (DB session, current user, RBAC)
+│   │   ├── locales/           # Backend translations (en, pt-BR, es)
+│   │   ├── repositories/      # Data access (BaseRepository)
+│   │   ├── services/          # Business logic, AuthService, EmailService, StorageService
+│   │   ├── routers/           # REST endpoints (auth, admin, api_v1, logs + modules)
+│   │   ├── tests/             # Pytest suite
+│   │   ├── main.py            # FastAPI entrypoint + middlewares
+│   │   └── worker.py          # Optional async queue (Redis + arq)
+│   ├── alembic/               # Database migrations
+│   └── pyproject.toml         # Ruff &amp; Mypy configuration
 ├── frontend/
 │   └── src/
-│       ├── locales/           # Traduções Vue I18n (en, pt-BR, es)
+│       ├── locales/           # Vue I18n translations (en, pt-BR, es)
 │       ├── router/            # Vue Router
 │       ├── stores/            # Pinia stores
-│       ├── services/          # Clientes HTTP
-│       └── views/             # Páginas e CRUDs Vue 3 + Tailwind CSS v4
-├── nginx/                     # Templates Nginx + init-ssl.sh (Certbot)
-├── docs/                      # Guias técnicos e esta documentação GitHub Pages
-├── docker-compose.yml         # Stack de desenvolvimento (perfis: postgres, mysql, mariadb, worker)
-├── docker-compose.prod.yml    # Stack de produção
-└── Makefile                   # Atalhos de produtividade</code></pre>
+│       ├── services/          # HTTP client &amp; frontend logger
+│       └── views/             # Vue 3 + Tailwind CSS v4 pages &amp; CRUDs
+├── logs/                      # Rotating backend.log &amp; frontend.log
+├── nginx/                     # Nginx templates + init-ssl.sh (Certbot)
+├── docs/                      # Technical guides &amp; GitHub Pages site
+├── docker-compose.yml         # Dev stack (profiles: postgres, mysql, mariadb, worker)
+├── docker-compose.prod.yml    # Production stack
+└── Makefile                   # Productivity shortcuts</code></pre>
       </section>
 
-      <!-- 2. Instalação & Quickstart -->
+      <!-- 2. Installation & Quickstart -->
       <section id="instalacao" class="doc-section" tabindex="-1">
-        <h2>Instalação &amp; Quickstart</h2>
-        <p>
-          Suba o ambiente completo (banco de dados, API FastAPI com hot-reload e frontend Vue 3 com Vite) em menos de 3 minutos.
+        <h2 data-i18n-html="install.title">Installation &amp; Quickstart</h2>
+        <p data-i18n="install.intro">
+          Spin up the complete stack (database, FastAPI with hot-reload, and Vue 3 with Vite) in under 3 minutes.
         </p>
 
-        <h3>Pré-requisitos</h3>
+        <h3 data-i18n="install.prereq.title">Prerequisites</h3>
         <ul>
-          <li><strong>Docker</strong> e <strong>Docker Compose</strong> (v2+)</li>
-          <li><strong>Python 3.11+</strong> (para executar a CLI <code>./autum</code> no host)</li>
-          <li><strong>Make</strong> (opcional, para usar os atalhos do <code>Makefile</code>)</li>
+          <li data-i18n-html="install.prereq.1"><strong>Docker</strong> and <strong>Docker Compose</strong> (v2+)</li>
+          <li data-i18n-html="install.prereq.2"><strong>Python 3.11+</strong> (to run the <code>./autum</code> CLI on the host)</li>
+          <li data-i18n-html="install.prereq.3"><strong>Make</strong> (optional, for <code>Makefile</code> shortcuts)</li>
         </ul>
 
-        <h3>Passo a passo</h3>
-        <pre class="code-block"><code># 1. Clone o repositório
-git clone https://github.com/hafael/autum-stack-py.git
+        <h3 data-i18n="install.steps.title">Step by step</h3>
+        <pre class="code-block"><code>git clone https://github.com/hafael/autum-stack-py.git
 cd autum-stack-py
-
-# 2. Execute o wizard interativo (gera .env, SECRET_KEY, manifest e package.json)
 python3 ./autum init
-
-# 3. Construa e suba os containers
 make up</code></pre>
 
         <div class="callout callout-info">
-          <strong>Serviços disponíveis localmente após <code>make up</code>:</strong>
+          <strong data-i18n-html="install.services.title">Local services available after <code>make up</code>:</strong>
           <ul>
-            <li><strong>Frontend (Vue 3 + Vite):</strong> <a href="http://localhost:5173" target="_blank" rel="noopener">http://localhost:5173</a></li>
-            <li><strong>API / Swagger Docs:</strong> <a href="http://localhost:8000/docs" target="_blank" rel="noopener">http://localhost:8000/docs</a></li>
-            <li><strong>Healthcheck:</strong> <a href="http://localhost:8000/health" target="_blank" rel="noopener">http://localhost:8000/health</a></li>
+            <li data-i18n-html="install.services.fe"><strong>Frontend (Vue 3 + Vite):</strong> <a href="http://localhost:5173" target="_blank" rel="noopener">http://localhost:5173</a></li>
+            <li data-i18n-html="install.services.api"><strong>API / Swagger Docs:</strong> <a href="http://localhost:8000/docs" target="_blank" rel="noopener">http://localhost:8000/docs</a></li>
+            <li data-i18n-html="install.services.health"><strong>Healthcheck:</strong> <a href="http://localhost:8000/health" target="_blank" rel="noopener">http://localhost:8000/health</a></li>
           </ul>
         </div>
 
-        <h3>Escolha do Banco de Dados</h3>
-        <p>O PostgreSQL 15 é o padrão, mas você pode inicializar com <strong>MySQL 8</strong> ou <strong>MariaDB 11</strong> diretamente pela CLI:</p>
+        <h3 data-i18n="install.db.title">Choosing a Database Engine</h3>
+        <p data-i18n-html="install.db.desc">PostgreSQL 15 is the default, or you can initialize with <strong>MySQL 8</strong> or <strong>MariaDB 11</strong> using profiles in the unified <code>docker-compose.yml</code>:</p>
 
         <div class="tabs" data-tabs>
-          <div class="tab-list" role="tablist" aria-label="Banco de dados">
-            <button role="tab" aria-selected="true" aria-controls="db-postgres" id="tab-db-postgres" tabindex="0">PostgreSQL (Padrão)</button>
+          <div class="tab-list" role="tablist" aria-label="Database engines">
+            <button role="tab" aria-selected="true" aria-controls="db-postgres" id="tab-db-postgres" tabindex="0" data-i18n="install.db.tab.pg">PostgreSQL (Default)</button>
             <button role="tab" aria-selected="false" aria-controls="db-mysql" id="tab-db-mysql" tabindex="-1">MySQL 8</button>
             <button role="tab" aria-selected="false" aria-controls="db-mariadb" id="tab-db-mariadb" tabindex="-1">MariaDB 11</button>
           </div>
@@ -299,108 +302,108 @@ make migrate &amp;&amp; make seed</code></pre>
           </div>
           <div role="tabpanel" id="db-mysql" aria-labelledby="tab-db-mysql" hidden>
             <pre class="code-block"><code>python3 ./autum init --db mysql
-# Configura COMPOSE_PROFILES=mysql no .env
+# Sets COMPOSE_PROFILES=mysql in .env
 make up
 make migrate &amp;&amp; make seed</code></pre>
           </div>
           <div role="tabpanel" id="db-mariadb" aria-labelledby="tab-db-mariadb" hidden>
             <pre class="code-block"><code>python3 ./autum init --db mariadb
-# Configura COMPOSE_PROFILES=mariadb no .env
+# Sets COMPOSE_PROFILES=mariadb in .env
 make up
 make migrate &amp;&amp; make seed</code></pre>
           </div>
         </div>
       </section>
 
-      <!-- 3. Configuração -->
+      <!-- 3. Configuration -->
       <section id="configuracao" class="doc-section" tabindex="-1">
-        <h2>Configuração (.env)</h2>
-        <p>
-          Todas as configurações do projeto ficam centralizadas no arquivo <code>.env</code> na raiz (criado automaticamente a partir de <code>.env-example</code> pelo comando <code>./autum init</code>).
+        <h2 data-i18n="config.title">Configuration (.env)</h2>
+        <p data-i18n-html="config.intro">
+          All project settings are centralized in the root <code>.env</code> file (created automatically from <code>.env-example</code> by <code>./autum init</code>).
         </p>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Variável</th>
-                <th>Padrão</th>
-                <th>Descrição</th>
+                <th data-i18n="config.th.var">Variable</th>
+                <th data-i18n="config.th.default">Default</th>
+                <th data-i18n="config.th.desc">Description</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><code>ENV</code></td>
                 <td><code>development</code></td>
-                <td>Ambiente de execução (<code>development</code> / <code>production</code>)</td>
+                <td data-i18n-html="config.var.env">Runtime environment (<code>development</code> / <code>production</code>)</td>
               </tr>
               <tr>
                 <td><code>SECRET_KEY</code></td>
-                <td><em>gerada</em></td>
-                <td>Chave criptográfica para assinatura JWT (regenere com <code>make key-generate</code>)</td>
+                <td><em data-i18n="config.default.generated">generated</em></td>
+                <td data-i18n-html="config.var.secret">Cryptographic key for JWT signing (regenerate with <code>make key-generate</code>)</td>
               </tr>
               <tr>
                 <td><code>DB_ENGINE</code></td>
                 <td><code>postgres</code></td>
-                <td>Engine ativa: <code>postgres</code>, <code>mysql</code> ou <code>mariadb</code></td>
+                <td data-i18n-html="config.var.db">Active database engine: <code>postgres</code>, <code>mysql</code>, or <code>mariadb</code></td>
               </tr>
               <tr>
                 <td><code>DATABASE_URL</code></td>
                 <td><code>postgresql://...</code></td>
-                <td>String de conexão SQLAlchemy (normaliza <code>mysql://</code> e <code>mariadb://</code> para <code>mysql+pymysql://</code>)</td>
+                <td data-i18n-html="config.var.dburl">SQLAlchemy connection string (auto-normalizes <code>mysql://</code> and <code>mariadb://</code> to <code>mysql+pymysql://</code>)</td>
               </tr>
               <tr>
                 <td><code>RESEND_API_KEY</code></td>
-                <td><em>vazio</em></td>
-                <td>Chave da API Resend para e-mails de boas-vindas, verificação e recuperação de senha</td>
+                <td><em data-i18n="config.default.empty">empty</em></td>
+                <td data-i18n="config.var.resend">Resend API key for welcome, verification, and password reset emails</td>
               </tr>
               <tr>
                 <td><code>VITE_API_URL</code></td>
                 <td><code>http://localhost:8000</code></td>
-                <td>URL base consumida pelo frontend Vue</td>
+                <td data-i18n="config.var.viteapi">Base API URL consumed by the Vue frontend</td>
               </tr>
               <tr>
                 <td><code>VITE_ENABLE_BR_IBGE</code></td>
                 <td><code>false</code></td>
-                <td>Habilita integração opcional com API de municípios/estados do IBGE</td>
+                <td data-i18n="config.var.ibge">Enables optional Brazilian IBGE states/cities integration</td>
               </tr>
               <tr>
                 <td><code>STORAGE_DRIVER</code></td>
                 <td><code>local</code></td>
-                <td>Driver de arquivos: <code>local</code>, <code>s3</code> ou <code>gcs</code></td>
+                <td data-i18n-html="config.var.storage">File storage driver: <code>local</code>, <code>s3</code>, or <code>gcs</code></td>
               </tr>
               <tr>
                 <td><code>LOG_LEVEL</code> / <code>LOG_FORMAT</code></td>
                 <td><code>INFO</code> / <code>json</code></td>
-                <td>Nível e formato de logs estruturados</td>
+                <td data-i18n="config.var.log">Structured logging level and format</td>
               </tr>
               <tr>
                 <td><code>SENTRY_DSN</code></td>
-                <td><em>vazio</em></td>
-                <td>DSN opcional do Sentry para rastreamento de erros e performance</td>
+                <td><em data-i18n="config.default.empty">empty</em></td>
+                <td data-i18n="config.var.sentry">Optional Sentry DSN for error and performance tracking</td>
               </tr>
               <tr>
                 <td><code>REDIS_URL</code></td>
-                <td><em>vazio</em></td>
-                <td>Ativa fila assíncrona <code>arq</code> quando definida</td>
+                <td><em data-i18n="config.default.empty">empty</em></td>
+                <td data-i18n-html="config.var.redis">Enables async <code>arq</code> worker queue when set</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- 4. Storage, Observabilidade & Filas -->
+      <!-- 4. Storage, Observability & Queues -->
       <section id="storage-observabilidade" class="doc-section" tabindex="-1">
-        <h2>Storage, Observabilidade &amp; Filas</h2>
+        <h2 data-i18n-html="obs.title">Storage, Observability &amp; Queues</h2>
 
-        <h3>1. StorageService Plugável</h3>
-        <p>
-          <code>backend/app/services/storage_service.py</code> expõe uma interface unificada (<code>save</code>, <code>delete</code>, <code>get_url</code>) com três drivers configuráveis via <code>.env</code>:
+        <h3 data-i18n="obs.storage.title">1. Pluggable StorageService</h3>
+        <p data-i18n-html="obs.storage.desc">
+          <code>backend/app/services/storage_service.py</code> exposes a unified interface (<code>save</code>, <code>delete</code>, <code>get_url</code>) with three drivers configurable via <code>.env</code>:
         </p>
 
         <div class="tabs" data-tabs>
-          <div class="tab-list" role="tablist" aria-label="Drivers de storage">
-            <button role="tab" aria-selected="true" aria-controls="st-local" id="tab-st-local" tabindex="0">Local (Padrão)</button>
+          <div class="tab-list" role="tablist" aria-label="Storage drivers">
+            <button role="tab" aria-selected="true" aria-controls="st-local" id="tab-st-local" tabindex="0" data-i18n="obs.storage.tab.local">Local (Default)</button>
             <button role="tab" aria-selected="false" aria-controls="st-s3" id="tab-st-s3" tabindex="-1">AWS S3 / MinIO / R2</button>
             <button role="tab" aria-selected="false" aria-controls="st-gcs" id="tab-st-gcs" tabindex="-1">Google Cloud Storage</button>
           </div>
@@ -411,102 +414,101 @@ STORAGE_LOCAL_BASE_URL=/static</code></pre>
           </div>
           <div role="tabpanel" id="st-s3" aria-labelledby="tab-st-s3" hidden>
             <pre class="code-block"><code>STORAGE_DRIVER=s3
-STORAGE_S3_BUCKET=meu-bucket
+STORAGE_S3_BUCKET=my-bucket
 STORAGE_S3_REGION=us-east-1
-STORAGE_S3_ENDPOINT_URL= # opcional (MinIO, Cloudflare R2)
-STORAGE_S3_PUBLIC_URL=   # opcional</code></pre>
+STORAGE_S3_ENDPOINT_URL= # optional (MinIO, Cloudflare R2)
+STORAGE_S3_PUBLIC_URL=   # optional</code></pre>
           </div>
           <div role="tabpanel" id="st-gcs" aria-labelledby="tab-st-gcs" hidden>
             <pre class="code-block"><code>STORAGE_DRIVER=gcs
-STORAGE_GCS_BUCKET=meu-bucket-gcp
-STORAGE_GCS_PUBLIC_URL=  # opcional</code></pre>
+STORAGE_GCS_BUCKET=my-gcp-bucket
+STORAGE_GCS_PUBLIC_URL=  # optional</code></pre>
           </div>
         </div>
 
-        <h3>2. Logs em Arquivo (<code>logs/</code>), Níveis &amp; Sentry</h3>
+        <h3 data-i18n-html="obs.logs.title">2. File Logs (<code>logs/</code>), Levels &amp; Sentry</h3>
         <ul>
-          <li><strong>Arquivos <code>.log</code> (estilo Laravel):</strong> Com <code>LOG_TO_FILE=true</code> (padrão), o framework grava em <code>logs/backend.log</code> e <code>logs/frontend.log</code> com rotação diária à meia-noite (<code>LOG_BACKUP_COUNT=14</code>).</li>
-          <li><strong>Níveis explícitos:</strong> Todos os registros indicam o nível (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, <code>CRITICAL</code>) controlados por <code>LOG_LEVEL</code> (backend) e <code>VITE_LOG_LEVEL</code> (frontend).</li>
-          <li><strong>Logger no Frontend:</strong> Use <code>logger.info()</code>, <code>logger.warning()</code>, <code>logger.error()</code> ou <code>logger.critical()</code> de <code>frontend/src/services/logger.ts</code>. Erros globais do Vue, Promises rejeitadas e falhas de API são enviados automaticamente para <code>POST /logs/frontend</code>.</li>
-          <li><strong>Request Tracing:</strong> Toda requisição recebe ou propaga o header <code>X-Request-ID</code> via <code>contextvars</code>, registrando <code>method</code>, <code>path</code>, <code>status_code</code> e <code>latency_ms</code>.</li>
-          <li><strong>Sentry:</strong> Defina <code>SENTRY_DSN</code> e <code>SENTRY_TRACES_SAMPLE_RATE</code> no <code>.env</code> e inclua <code>sentry-sdk[fastapi]</code> no <code>backend/requirements.txt</code>.</li>
+          <li data-i18n-html="obs.logs.1"><strong>Laravel-style <code>.log</code> files:</strong> With <code>LOG_TO_FILE=true</code> (default), logs are written to <code>logs/backend.log</code> and <code>logs/frontend.log</code> with daily midnight rotation (<code>LOG_BACKUP_COUNT=14</code>).</li>
+          <li data-i18n-html="obs.logs.2"><strong>Explicit levels:</strong> Every entry records its severity (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, <code>CRITICAL</code>) controlled by <code>LOG_LEVEL</code> (backend) and <code>VITE_LOG_LEVEL</code> (frontend).</li>
+          <li data-i18n-html="obs.logs.3"><strong>Frontend logger:</strong> Use <code>logger.info()</code>, <code>logger.warning()</code>, <code>logger.error()</code>, or <code>logger.critical()</code> from <code>frontend/src/services/logger.ts</code>. Vue errors, unhandled rejections, and API failures are automatically sent to <code>POST /logs/frontend</code>.</li>
+          <li data-i18n-html="obs.logs.4"><strong>Request Tracing:</strong> Every HTTP request receives or echoes an <code>X-Request-ID</code> header via <code>contextvars</code>, logging <code>method</code>, <code>path</code>, <code>status_code</code>, and <code>latency_ms</code>.</li>
+          <li data-i18n-html="obs.logs.5"><strong>Sentry:</strong> Set <code>SENTRY_DSN</code> and <code>SENTRY_TRACES_SAMPLE_RATE</code> in <code>.env</code> and add <code>sentry-sdk[fastapi]</code> to <code>backend/requirements.txt</code>.</li>
         </ul>
 
-        <h3>3. Fila Assíncrona (Redis + arq)</h3>
-        <p>
-          Por padrão, tarefas em segundo plano usam <code>BackgroundTasks</code> do FastAPI sem dependências extras. Para cargas com retentativas persistentes e workers isolados:
+        <h3 data-i18n="obs.queue.title">3. Async Queue (Redis + arq)</h3>
+        <p data-i18n-html="obs.queue.desc">
+          By default, background tasks use FastAPI <code>BackgroundTasks</code> with zero external dependencies. For persistent retries and isolated workers:
         </p>
-        <pre class="code-block"><code># 1. Defina REDIS_URL=redis://redis:6379/0 no .env
-# 2. Suba o perfil worker do Docker Compose
+        <pre class="code-block"><code># Set REDIS_URL=redis://redis:6379/0 in .env
 docker compose --profile worker up -d</code></pre>
-        <p>No código, use <code>enqueue_or_background()</code> de <code>app.worker</code> para despachar automaticamente para o <code>arq</code> quando <code>REDIS_URL</code> estiver configurada.</p>
+        <p data-i18n-html="obs.queue.hint">In Python, use <code>enqueue_or_background()</code> from <code>app.worker</code> to automatically dispatch to <code>arq</code> when <code>REDIS_URL</code> is configured.</p>
       </section>
 
-      <!-- 5. Internacionalização -->
+      <!-- 5. i18n -->
       <section id="i18n" class="doc-section" tabindex="-1">
-        <h2>Internacionalização (i18n)</h2>
-        <p>O Autum Stack Py vem com <strong>Inglês (<code>en</code>)</strong>, <strong>Português (<code>pt-BR</code>)</strong> e <strong>Espanhol (<code>es</code>)</strong> configurados de ponta a ponta:</p>
+        <h2 data-i18n="i18n.title">Internationalization (i18n)</h2>
+        <p data-i18n-html="i18n.intro">Autum Stack Py ships with <strong>English (<code>en</code>)</strong>, <strong>Portuguese (<code>pt-BR</code>)</strong>, and <strong>Spanish (<code>es</code>)</strong> out of the box:</p>
         <ul>
-          <li><strong>Backend:</strong> Arquivos em <code>backend/app/locales/{en,pt-BR,es}.json</code>. O middleware HTTP lê <code>Accept-Language</code>, define <code>Content-Language</code> na resposta e expõe a função <code>t("chave", **kwargs)</code>. Consulte <code>GET /locales</code> para listar idiomas ativos.</li>
-          <li><strong>Frontend:</strong> Arquivos em <code>frontend/src/locales/{en,pt-BR,es}.json</code>. Nos componentes Vue, utilize <code>const { t, locale, setLocale } = useI18n()</code>. O idioma escolhido em <code>/profile</code> é persistido no banco e sincronizado na interface.</li>
+          <li data-i18n-html="i18n.be"><strong>Backend:</strong> Files in <code>backend/app/locales/{en,pt-BR,es}.json</code>. HTTP middleware reads <code>Accept-Language</code>, sets <code>Content-Language</code>, and exposes <code>t("key", **kwargs)</code>. Query <code>GET /locales</code> for active locales.</li>
+          <li data-i18n-html="i18n.fe"><strong>Frontend:</strong> Files in <code>frontend/src/locales/{en,pt-BR,es}.json</code>. In Vue components, use <code>const { t, locale, setLocale } = useI18n()</code>. The language chosen in <code>/profile</code> persists to the database and UI.</li>
         </ul>
       </section>
 
-      <!-- 6. CLI & Uso -->
+      <!-- 6. CLI & Usage -->
       <section id="cli-uso" class="doc-section" tabindex="-1">
-        <h2>Uso &amp; Referência da CLI (<code>./autum</code> &amp; <code>Makefile</code>)</h2>
-        <p>
-          A CLI <code>./autum</code> centraliza automações do projeto, inspirada no Artisan do Laravel. Você pode invocá-la diretamente com <code>python3 ./autum &lt;comando&gt;</code> ou via <code>make</code>.
+        <h2 data-i18n-html="cli.title">Usage &amp; CLI Reference (<code>./autum</code> &amp; <code>Makefile</code>)</h2>
+        <p data-i18n-html="cli.intro">
+          The <code>./autum</code> CLI centralizes project automation, inspired by Laravel Artisan. Invoke it with <code>python3 ./autum &lt;command&gt;</code> or via <code>make</code>.
         </p>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Comando CLI / Make</th>
-                <th>Descrição</th>
+                <th data-i18n="cli.th.cmd">CLI / Make Command</th>
+                <th data-i18n="cli.th.desc">Description</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><code>./autum init</code> / <code>make init</code></td>
-                <td>Wizard interativo para gerar <code>.env</code>, <code>SECRET_KEY</code>, <code>manifest.json</code> e <code>package.json</code></td>
+                <td data-i18n-html="cli.cmd.init">Interactive wizard to generate <code>.env</code>, <code>SECRET_KEY</code>, <code>manifest.json</code>, and <code>package.json</code></td>
               </tr>
               <tr>
                 <td><code>./autum key:generate</code> / <code>make key-generate</code></td>
-                <td>Gera uma nova <code>SECRET_KEY</code> criptograficamente segura no <code>.env</code></td>
+                <td data-i18n-html="cli.cmd.key">Generate a cryptographically secure <code>SECRET_KEY</code> in <code>.env</code></td>
               </tr>
               <tr>
                 <td><code>make up</code> / <code>make down</code></td>
-                <td>Sobe (com build) ou derruba os containers Docker</td>
+                <td data-i18n="cli.cmd.up">Build and start or stop Docker containers</td>
               </tr>
               <tr>
                 <td><code>./autum migrate</code> / <code>make migrate</code></td>
-                <td>Executa <code>alembic upgrade head</code> no container da API</td>
+                <td data-i18n-html="cli.cmd.mig">Run <code>alembic upgrade head</code> inside the API container</td>
               </tr>
               <tr>
                 <td><code>./autum rollback</code> / <code>make rollback</code></td>
-                <td>Reverte a última migration (<code>alembic downgrade -1</code>)</td>
+                <td data-i18n-html="cli.cmd.rb">Rollback the last migration (<code>alembic downgrade -1</code>)</td>
               </tr>
               <tr>
                 <td><code>./autum seed</code> / <code>make seed</code></td>
-                <td>Executa <code>master_seed.py</code> (idempotente; aceita <code>--reset-passwords</code>)</td>
+                <td data-i18n-html="cli.cmd.seed">Run <code>master_seed.py</code> (idempotent; accepts <code>--reset-passwords</code>)</td>
               </tr>
               <tr>
-                <td><code>./autum make:module &lt;Nome&gt;</code></td>
-                <td>Gera módulo CRUD full-stack completo (ou use <code>--api-only</code> apenas para o backend)</td>
+                <td><code>./autum make:module &lt;Name&gt;</code></td>
+                <td data-i18n-html="cli.cmd.mod">Scaffold a full-stack CRUD module (or pass <code>--api-only</code> for backend only)</td>
               </tr>
               <tr>
                 <td><code>./autum test</code> / <code>make test</code></td>
-                <td>Executa as suítes de testes do backend (Pytest) e frontend (Vitest)</td>
+                <td data-i18n="cli.cmd.test">Run backend (Pytest) and frontend (Vitest) test suites</td>
               </tr>
               <tr>
                 <td><code>make lint</code></td>
-                <td>Executa <code>mypy -p app</code> no backend e <code>npm run typecheck</code> no frontend</td>
+                <td data-i18n-html="cli.cmd.lint">Run <code>mypy -p app</code> on backend and <code>npm run typecheck</code> on frontend</td>
               </tr>
               <tr>
                 <td><code>make shell-api</code> / <code>make shell-db</code></td>
-                <td>Abre shell interativo no container da API ou no cliente SQL do banco ativo</td>
+                <td data-i18n="cli.cmd.shell">Open an interactive shell in the API container or active database client</td>
               </tr>
             </tbody>
           </table>
@@ -515,103 +517,96 @@ docker compose --profile worker up -d</code></pre>
 
       <!-- 7. Auth, API Keys & Admin -->
       <section id="autenticacao-api" class="doc-section" tabindex="-1">
-        <h2>Autenticação, API Keys &amp; Painel Admin</h2>
+        <h2 data-i18n-html="auth.title">Authentication, API Keys &amp; Admin Panel</h2>
         <ul>
-          <li><strong>Fluxo JWT Hardened:</strong> Cadastro, login, rotação e revogação de refresh tokens (<code>/auth/refresh</code>, <code>/auth/logout</code>), validação de política de senha com mensagens traduzidas e rate limiting configurável (<code>RATE_LIMIT_ENABLED</code>).</li>
-          <li><strong>Verificação &amp; Recuperação:</strong> Verificação opcional de e-mail (<code>REQUIRE_EMAIL_VERIFICATION</code>) e fluxo de reset de senha via Resend.</li>
-          <li><strong>API Keys (<code>X-API-Key</code>):</strong> Usuários podem criar, listar e revogar chaves de API para integrações externas autenticadas em <code>/api/v1/ping</code> e <code>/api/v1/me</code>.</li>
-          <li><strong>Admin Dashboard:</strong> Controle de acesso baseado em papéis (<code>user</code>, <code>admin</code>, <code>superadmin</code>), métricas de usuários e gestão de contas.</li>
+          <li data-i18n-html="auth.1"><strong>Hardened JWT Flow:</strong> Registration, login, refresh token rotation &amp; revocation (<code>/auth/refresh</code>, <code>/auth/logout</code>), localized password policy validation, and configurable rate limiting (<code>RATE_LIMIT_ENABLED</code>).</li>
+          <li data-i18n-html="auth.2"><strong>Verification &amp; Recovery:</strong> Optional email verification (<code>REQUIRE_EMAIL_VERIFICATION</code>) and password reset flow via Resend.</li>
+          <li data-i18n-html="auth.3"><strong>API Keys (<code>X-API-Key</code>):</strong> Users can create, list, and revoke API keys for external integrations authenticated on <code>/api/v1/ping</code> and <code>/api/v1/me</code>.</li>
+          <li data-i18n-html="auth.4"><strong>Admin Dashboard:</strong> Role-based access control (<code>user</code>, <code>admin</code>, <code>superadmin</code>), user metrics, and account management.</li>
         </ul>
       </section>
 
-      <!-- 8. Extensão & Aprimoramento -->
+      <!-- 8. Extension -->
       <section id="extensao" class="doc-section" tabindex="-1">
-        <h2>Extensão &amp; Aprimoramento (<code>make:module</code>)</h2>
-        <p>
-          Para criar novas entidades e telas sem escrever boilerplate repetitivo, utilize o gerador de módulos:
+        <h2 data-i18n-html="ext.title">Extension &amp; Scaffolding (<code>make:module</code>)</h2>
+        <p data-i18n="ext.intro">
+          Create new entities and views without writing repetitive boilerplate using the module generator:
         </p>
 
-        <pre class="code-block"><code># Módulo Full-Stack (Backend + Vue View + Rota)
-python3 ./autum make:module Note
-
-# Apenas Backend API (sem gerar View no frontend)
+        <pre class="code-block"><code>python3 ./autum make:module Note
 python3 ./autum make:module Note --api-only</code></pre>
 
-        <h3>Arquivos gerados automaticamente</h3>
+        <h3 data-i18n="ext.files.title">Automatically generated files</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Camada</th>
-                <th>Caminho</th>
-                <th>Responsabilidade</th>
+                <th data-i18n="ext.th.layer">Layer</th>
+                <th data-i18n="ext.th.path">Path</th>
+                <th data-i18n="ext.th.resp">Responsibility</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Model</strong></td>
                 <td><code>backend/app/models_note.py</code></td>
-                <td>Modelo SQLAlchemy 2.0 herdando de <code>Base</code></td>
+                <td data-i18n-html="ext.f.model">SQLAlchemy 2.0 model inheriting from <code>Base</code></td>
               </tr>
               <tr>
                 <td><strong>Schema</strong></td>
                 <td><code>backend/app/schemas_note.py</code></td>
-                <td>Schemas Pydantic v2 de entrada e saída</td>
+                <td data-i18n="ext.f.schema">Pydantic v2 input/output schemas</td>
               </tr>
               <tr>
                 <td><strong>Repository</strong></td>
                 <td><code>backend/app/repositories/note_repository.py</code></td>
-                <td>Acesso a dados estendendo <code>BaseRepository</code></td>
+                <td data-i18n-html="ext.f.repo">Data access extending <code>BaseRepository</code></td>
               </tr>
               <tr>
                 <td><strong>Service</strong></td>
                 <td><code>backend/app/services/note_service.py</code></td>
-                <td>Regras de negócio e validação de ownership</td>
+                <td data-i18n="ext.f.svc">Business logic and ownership validation</td>
               </tr>
               <tr>
                 <td><strong>Router</strong></td>
                 <td><code>backend/app/routers/note.py</code></td>
-                <td>Endpoints REST FastAPI em <code>/notes</code></td>
+                <td data-i18n-html="ext.f.router">FastAPI REST endpoints at <code>/notes</code></td>
               </tr>
               <tr>
                 <td><strong>Backend Test</strong></td>
                 <td><code>backend/app/tests/test_note.py</code></td>
-                <td>Testes de integração CRUD com Pytest</td>
+                <td data-i18n="ext.f.test">Pytest CRUD integration tests</td>
               </tr>
               <tr>
                 <td><strong>Frontend View</strong></td>
                 <td><code>frontend/src/views/NotesView.vue</code></td>
-                <td>Página CRUD Vue 3 (omitida com <code>--api-only</code>)</td>
+                <td data-i18n-html="ext.f.view">Vue 3 CRUD page (omitted with <code>--api-only</code>)</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p>
-          O gerador também injeta automaticamente o router em <code>backend/app/main.py</code> (marcador <code># [autum:routers]</code>) e a rota em <code>frontend/src/router/index.ts</code> (marcador <code>// [autum:routes]</code>).
+        <p data-i18n-html="ext.auto">
+          The generator also automatically registers the router in <code>backend/app/main.py</code> (<code># [autum:routers]</code>) and the route in <code>frontend/src/router/index.ts</code> (<code>// [autum:routes]</code>).
         </p>
 
-        <h3>Customizando e aplicando a migration</h3>
-        <pre class="code-block"><code># 1. Edite os campos em backend/app/models_note.py e backend/app/schemas_note.py
-# 2. Gere a migration do Alembic
-docker compose exec api alembic revision --autogenerate -m "add notes table"
-
-# 3. Aplique no banco
+        <h3 data-i18n="ext.mig.title">Customizing and running the migration</h3>
+        <pre class="code-block"><code>docker compose exec api alembic revision --autogenerate -m "add notes table"
 python3 ./autum migrate</code></pre>
 
-        <h3>Outras formas de estender o framework</h3>
+        <h3 data-i18n="ext.more.title">Other ways to extend the framework</h3>
         <ul>
-          <li><strong>Novos drivers de Storage:</strong> Adicione uma classe driver em <code>backend/app/services/storage_service.py</code> implementando <code>save</code>, <code>delete</code> e <code>get_url</code> e registre-a na factory de <code>StorageService</code>.</li>
-          <li><strong>Novos idiomas:</strong> Crie um arquivo <code>&lt;locale&gt;.json</code> em <code>backend/app/locales/</code> e <code>frontend/src/locales/</code> e registre o código em <code>backend/app/core/i18n.py</code> e <code>frontend/src/i18n/</code>.</li>
-          <li><strong>Jobs assíncronos:</strong> Declare novas funções de tarefa em <code>backend/app/worker.py</code> e dispare-as com <code>enqueue_or_background()</code>.</li>
+          <li data-i18n-html="ext.more.1"><strong>New Storage drivers:</strong> Add a driver class in <code>backend/app/services/storage_service.py</code> implementing <code>save</code>, <code>delete</code>, and <code>get_url</code>, and register it in the <code>StorageService</code> factory.</li>
+          <li data-i18n-html="ext.more.2"><strong>New languages:</strong> Add a <code>&lt;locale&gt;.json</code> file in <code>backend/app/locales/</code> and <code>frontend/src/locales/</code> and register the locale code in <code>backend/app/core/i18n.py</code> and <code>frontend/src/i18n/</code>.</li>
+          <li data-i18n-html="ext.more.3"><strong>Async jobs:</strong> Define new task functions in <code>backend/app/worker.py</code> and dispatch them with <code>enqueue_or_background()</code>.</li>
         </ul>
       </section>
 
-      <!-- 9. Testes & Qualidade -->
+      <!-- 9. Testing & Quality -->
       <section id="testes-qualidade" class="doc-section" tabindex="-1">
-        <h2>Testes &amp; Qualidade de Código</h2>
+        <h2 data-i18n-html="tests.title">Testing &amp; Code Quality</h2>
         <div class="tabs" data-tabs>
-          <div class="tab-list" role="tablist" aria-label="Suítes de teste">
+          <div class="tab-list" role="tablist" aria-label="Test suites">
             <button role="tab" aria-selected="true" aria-controls="test-backend" id="tab-test-backend" tabindex="0">Backend (Pytest)</button>
             <button role="tab" aria-selected="false" aria-controls="test-frontend" id="tab-test-frontend" tabindex="-1">Frontend (Vitest)</button>
             <button role="tab" aria-selected="false" aria-controls="test-e2e" id="tab-test-e2e" tabindex="-1">E2E (Playwright)</button>
@@ -624,91 +619,85 @@ python3 ./autum migrate</code></pre>
             <pre class="code-block"><code>docker compose exec -T frontend npm test -- --run</code></pre>
           </div>
           <div role="tabpanel" id="test-e2e" aria-labelledby="tab-test-e2e" hidden>
-            <pre class="code-block"><code># Com a stack rodando (make up)
-cd frontend
+            <pre class="code-block"><code>cd frontend
 npx playwright install chromium
 npm run test:e2e</code></pre>
           </div>
           <div role="tabpanel" id="test-lint" aria-labelledby="tab-test-lint" hidden>
-            <pre class="code-block"><code># Backend
-cd backend &amp;&amp; ruff check . &amp;&amp; mypy -p app
-
-# Frontend
+            <pre class="code-block"><code>cd backend &amp;&amp; ruff check . &amp;&amp; mypy -p app
 docker compose exec -T frontend npm run typecheck</code></pre>
           </div>
         </div>
       </section>
 
-      <!-- 10. Deploy em Produção -->
+      <!-- 10. Production -->
       <section id="producao" class="doc-section" tabindex="-1">
-        <h2>Deploy em Produção (Docker + Nginx + GCP)</h2>
-        <p>
-          O repositório já inclui <code>docker-compose.prod.yml</code>, templates Nginx com headers de segurança, script <code>nginx/init-ssl.sh</code> para certificados Let's Encrypt (Certbot) e workflow completo em <code>.github/workflows/ci-cd.yml</code>.
+        <h2 data-i18n="prod.title">Production Deployment (Docker + Nginx + GCP)</h2>
+        <p data-i18n-html="prod.intro">
+          The repository ships with <code>docker-compose.prod.yml</code>, security-hardened Nginx templates, <code>nginx/init-ssl.sh</code> for Let's Encrypt (Certbot), and an optional workflow in <code>.github/workflows/ci-cd.yml</code> (manual trigger by default).
         </p>
         <ol>
-          <li>Configure os secrets no GitHub Actions (<code>GCP_PROJECT_ID</code>, <code>GCP_REGION</code>, <code>GCP_SA_KEY</code>, <code>REPOSITORY</code>).</li>
-          <li>Provisione o Artifact Registry e a VM no Compute Engine seguindo o <a href="https://github.com/hafael/autum-stack-py/blob/main/GCP_SETUP_MANUAL.md" target="_blank" rel="noopener">GCP_SETUP_MANUAL.md</a>.</li>
-          <li>Execute <code>./nginx/init-ssl.sh</code> na VM para emitir e renovar automaticamente o certificado TLS.</li>
-          <li>Todo push na branch <code>main</code> executa Pytest, Ruff, Mypy, Vitest, <code>vue-tsc</code> e realiza o build &amp; deploy das imagens Docker.</li>
+          <li data-i18n-html="prod.1">Configure GitHub Actions secrets (<code>GCP_PROJECT_ID</code>, <code>GCP_REGION</code>, <code>GCP_SA_KEY</code>, <code>REPOSITORY</code>).</li>
+          <li data-i18n-html="prod.2">Provision Artifact Registry and a Compute Engine VM following <a href="https://github.com/hafael/autum-stack-py/blob/main/GCP_SETUP_MANUAL.md" target="_blank" rel="noopener">GCP_SETUP_MANUAL.md</a>.</li>
+          <li data-i18n-html="prod.3">Run <code>./nginx/init-ssl.sh</code> on the VM to issue and auto-renew TLS certificates.</li>
+          <li data-i18n-html="prod.4">Trigger <strong>CI/CD Pipeline (GCP)</strong> in GitHub Actions (or re-enable <code>push</code> triggers) to run tests and deploy Docker images.</li>
         </ol>
       </section>
 
       <!-- 11. Roadmap -->
       <section id="roadmap" class="doc-section" tabindex="-1">
-        <h2>Roadmap</h2>
-        <p>Acompanhe o que já foi entregue na versão atual e os próximos marcos planejados para a evolução do ecossistema:</p>
+        <h2 data-i18n="road.title">Roadmap</h2>
+        <p data-i18n="road.intro">Track what is already delivered in the current release and upcoming milestones for the ecosystem:</p>
 
         <div class="roadmap-grid">
           <div class="roadmap-card done">
-            <div class="roadmap-badge">Entregue · v1.0.0</div>
-            <h3>Fundação Full-Stack &amp; DX</h3>
+            <div class="roadmap-badge" data-i18n="road.v1.badge">Delivered · v1.0.0</div>
+            <h3 data-i18n-html="road.v1.title">Full-Stack Foundation &amp; DX</h3>
             <ul>
-              <li>CLI <code>./autum</code> (<code>init</code>, <code>key:generate</code>, <code>migrate</code>, <code>rollback</code>, <code>seed</code>, <code>test</code>, <code>make:module</code>)</li>
-              <li>Auth JWT com rotação/revogação, política de senha, rate limit e API Keys</li>
-              <li>Suporte multi-banco (PostgreSQL, MySQL, MariaDB)</li>
-              <li>Storage plugável (Local, S3, GCS), logs JSON e Redis + <code>arq</code></li>
-              <li>i18n completo (<code>en</code>, <code>pt-BR</code>, <code>es</code>) e suíte Playwright E2E</li>
+              <li data-i18n-html="road.v1.1"><code>./autum</code> CLI (<code>init</code>, <code>key:generate</code>, <code>migrate</code>, <code>rollback</code>, <code>seed</code>, <code>test</code>, <code>make:module</code>)</li>
+              <li data-i18n="road.v1.2">JWT auth with rotation/revocation, password policy, rate limit, and API Keys</li>
+              <li data-i18n="road.v1.3">Multi-database profiles (PostgreSQL, MySQL, MariaDB)</li>
+              <li data-i18n-html="road.v1.4">Pluggable storage (Local, S3, GCS), file logs (<code>logs/</code>), and Redis + <code>arq</code></li>
+              <li data-i18n-html="road.v1.5">Full i18n (<code>en</code>, <code>pt-BR</code>, <code>es</code>) and Playwright E2E suite</li>
             </ul>
           </div>
 
           <div class="roadmap-card next">
-            <div class="roadmap-badge">Em Planejamento · v1.1</div>
-            <h3>Billing &amp; Multi-Tenancy</h3>
+            <div class="roadmap-badge" data-i18n="road.v11.badge">Planned · v1.1</div>
+            <h3 data-i18n-html="road.v11.title">Billing &amp; Multi-Tenancy</h3>
             <ul>
-              <li>Integração modular com Stripe (assinaturas, webhooks e portal de faturas)</li>
-              <li>Suporte opcional a Workspaces / Organizações multi-tenant com convites</li>
-              <li>Templates de e-mail transacional personalizáveis em HTML</li>
-              <li>Flags no <code>make:module</code> para campos tipados e relações via CLI</li>
+              <li data-i18n="road.v11.1">Modular Stripe integration (subscriptions, webhooks, billing portal)</li>
+              <li data-i18n="road.v11.2">Optional multi-tenant Workspaces / Organizations with invitations</li>
+              <li data-i18n="road.v11.3">Customizable HTML transactional email templates</li>
+              <li data-i18n-html="road.v11.4"><code>make:module</code> CLI flags for typed fields and relationships</li>
             </ul>
           </div>
 
           <div class="roadmap-card future">
-            <div class="roadmap-badge">Visão · v1.2+</div>
-            <h3>Integrações &amp; Observabilidade Avançada</h3>
+            <div class="roadmap-badge" data-i18n="road.v12.badge">Vision · v1.2+</div>
+            <h3 data-i18n-html="road.v12.title">Integrations &amp; Advanced Observability</h3>
             <ul>
-              <li>OAuth2 Social Login (Google &amp; GitHub) plugável</li>
-              <li>Autenticação 2FA (TOTP) opcional no perfil do usuário</li>
-              <li>Métricas Prometheus / OpenTelemetry prontas para Grafana</li>
-              <li>Pacote instalável via <code>pipx</code> para scaffolding global de projetos</li>
+              <li data-i18n-html="road.v12.1">Pluggable OAuth2 Social Login (Google &amp; GitHub)</li>
+              <li data-i18n="road.v12.2">Optional 2FA (TOTP) authentication in user profile</li>
+              <li data-i18n="road.v12.3">Prometheus / OpenTelemetry metrics ready for Grafana</li>
+              <li data-i18n-html="road.v12.4"><code>pipx</code>-installable package for global project scaffolding</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- 12. Contribuição & Licença -->
+      <!-- 12. Contributing & License -->
       <section id="contribuicao" class="doc-section" tabindex="-1">
-        <h2>Contribuição &amp; Licença</h2>
-        <p>
-          Contribuições são muito bem-vindas! Siga o fluxo padrão do projeto:
-        </p>
+        <h2 data-i18n-html="contrib.title">Contributing &amp; License</h2>
+        <p data-i18n="contrib.intro">Contributions are very welcome! Follow the standard project workflow:</p>
         <ol>
-          <li>Faça um fork e crie uma branch a partir de <code>main</code>.</li>
-          <li>Mantenha as camadas separadas no backend e utilize <code>&lt;script setup lang="ts"&gt;</code> + utilitários Tailwind no frontend.</li>
-          <li>Adicione testes (Pytest / Vitest / Playwright) e localize textos voltados ao usuário nos arquivos <code>locales/*.json</code>.</li>
-          <li>Valide lint, tipagem e testes antes de abrir o Pull Request.</li>
+          <li data-i18n-html="contrib.1">Fork the repository and create a branch from <code>main</code>.</li>
+          <li data-i18n-html="contrib.2">Keep backend layers separated and use <code>&lt;script setup lang="ts"&gt;</code> + Tailwind utilities on the frontend.</li>
+          <li data-i18n-html="contrib.3">Add automated tests (Pytest / Vitest / Playwright) and localize user-facing copy in <code>locales/*.json</code>.</li>
+          <li data-i18n="contrib.4">Verify lint, typecheck, and test suites before opening a Pull Request.</li>
         </ol>
-        <p class="license-note">
-          Distribuído sob a <a href="https://github.com/hafael/autum-stack-py/blob/main/LICENSE" target="_blank" rel="noopener">Licença MIT</a>.
+        <p class="license-note" data-i18n-html="contrib.license">
+          Distributed under the <a href="https://github.com/hafael/autum-stack-py/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.
         </p>
       </section>
     </main>
@@ -720,7 +709,7 @@ docker compose exec -T frontend npm run typecheck</code></pre>
         <img src="./assets/favicon.svg" alt="" width="22" height="22">
         <span>Autum Stack Py</span>
       </div>
-      <p>Documentação oficial para desenvolvedores · <a href="https://github.com/hafael/autum-stack-py" target="_blank" rel="noopener">github.com/hafael/autum-stack-py</a></p>
+      <p data-i18n-html="footer.copy">Official developer documentation · <a href="https://github.com/hafael/autum-stack-py" target="_blank" rel="noopener">github.com/hafael/autum-stack-py</a></p>
     </div>
   </footer>
 
