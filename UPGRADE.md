@@ -103,16 +103,15 @@ Check test output for any `DeprecationWarning` emitted by `autum-framework` or c
 
 ## 4. Publishing New Framework Releases (Maintainers)
 
-Releases are driven by SemVer Git tags (`vX.Y.Z`) via `.github/workflows/packages-release.yml`:
+Each framework package is published from its own repository via SemVer Git tags (`vX.Y.Z`):
 
-1. Update versions in:
-   - `packages/autum-framework/pyproject.toml`
-   - `packages/autum-framework/src/autum/__init__.py`
-   - `packages/autum-vue/package.json`
-2. Update `CHANGELOG.md` and `UPGRADE.md` (if new deprecations or breaking changes apply).
-3. Tag and push:
-   ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
-   ```
-4. GitHub Actions validates that the tag matches both manifests, runs the full test suites, builds `.whl`/`.tar.gz` and `.tgz` artifacts, publishes to PyPI / npm (when secrets are configured), and creates the GitHub Release.
+- **`autum-framework`** (`hafael/stack-py-framework` -> `packages/autum-framework/.github/workflows/release.yml`):
+  1. Update the version in `pyproject.toml` (and `src/autum/__init__.py` if applicable).
+  2. Tag and push `vX.Y.Z` in the `stack-py-framework` repository.
+  3. GitHub Actions validates the tag against `pyproject.toml`, runs `ruff` and `pytest`, builds `.whl`/`.tar.gz`, publishes to PyPI (when `PYPI_API_TOKEN` is configured), and creates the GitHub Release.
+- **`@autum/stack-py-vue`** (`hafael/stack-py-vue` -> `packages/autum-vue/.github/workflows/release.yml`):
+  1. Update the version in `package.json`.
+  2. Tag and push `vX.Y.Z` in the `stack-py-vue` repository.
+  3. GitHub Actions validates the tag against `package.json`, runs `typecheck`, `test`, and `build`, packs the `.tgz`, publishes to npm (when `NPM_TOKEN` is configured), and creates the GitHub Release.
+
+After publishing, update the submodule pointers, `CHANGELOG.md`, and `UPGRADE.md` in `autum-stack-py`.

@@ -1,4 +1,4 @@
-name: Packages & Skeleton CI
+name: Skeleton Integration CI
 
 on:
   push:
@@ -13,65 +13,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  test-autum-framework:
-    name: autum-framework (Pytest, Ruff, Mypy)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: true
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install autum-framework[dev]
-        working-directory: ./packages/autum-framework
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
-
-      - name: Lint (Ruff)
-        working-directory: ./packages/autum-framework
-        run: ruff check src tests
-
-      - name: Run pytest
-        working-directory: ./packages/autum-framework
-        run: pytest -v
-
-  test-autum-vue:
-    name: "@autum/stack-py-vue (Vitest, vue-tsc, Build)"
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: true
-
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install dependencies
-        working-directory: ./packages/autum-vue
-        run: npm ci
-
-      - name: Typecheck (vue-tsc)
-        working-directory: ./packages/autum-vue
-        run: npm run typecheck
-
-      - name: Run unit tests
-        working-directory: ./packages/autum-vue
-        run: npm test -- --run
-
-      - name: Build library bundle & .d.ts
-        working-directory: ./packages/autum-vue
-        run: npm run build
-
   test-skeleton:
     name: Skeleton Integration (Backend & Frontend)
-    needs: [test-autum-framework, test-autum-vue]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -135,9 +78,7 @@ jobs:
           pip install -r backend/requirements-dev.txt
 
       - name: Run Bandit
-        run: |
-          bandit -r packages/autum-framework/src -ll
-          bandit -r backend/app -ll -x backend/app/tests
+        run: bandit -r backend/app -ll -x backend/app/tests
 
       - name: Run pip-audit
         run: |
@@ -145,6 +86,4 @@ jobs:
           pip-audit -r /tmp/requirements-audit.txt
 
       - name: Run npm audit
-        run: |
-          npm audit --prefix packages/autum-vue --audit-level=high
-          npm audit --prefix frontend --audit-level=high
+        run: npm audit --prefix frontend --audit-level=high
