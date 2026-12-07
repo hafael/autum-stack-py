@@ -34,7 +34,7 @@
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
-        <a href="#apresentacao" class="brand">
+        <a href="#overview" class="brand">
           <img src="./assets/favicon.svg" alt="" width="28" height="28" class="brand-logo">
           <span class="brand-name">Autum Stack Py</span>
           <span class="version-badge">v1.0.0</span>
@@ -42,10 +42,10 @@
       </div>
 
       <nav class="header-nav" aria-label="Main navigation">
-        <a href="#instalacao" data-i18n="nav.install">Installation</a>
-        <a href="#configuracao" data-i18n="nav.config">Configuration</a>
-        <a href="#cli-uso" data-i18n-html="nav.cli">CLI &amp; Usage</a>
-        <a href="#extensao" data-i18n="nav.extend">Extension</a>
+        <a href="#installation" data-i18n="nav.install">Installation</a>
+        <a href="#configuration" data-i18n="nav.config">Configuration</a>
+        <a href="#cli-usage" data-i18n-html="nav.cli">CLI &amp; Usage</a>
+        <a href="#extension" data-i18n="nav.extend">Extension</a>
         <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
       </nav>
 
@@ -99,7 +99,7 @@
   </header>
 
   <!-- Hero / Presentation -->
-  <section id="apresentacao" class="hero" tabindex="-1">
+  <section id="overview" class="hero" tabindex="-1">
     <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-pill">
@@ -111,8 +111,8 @@
           <strong>Autum Stack Py</strong> is a production-ready full-stack boilerplate featuring layered architecture, an integrated CLI (<code>./autum</code>), CRUD module generator, hardened JWT auth, native i18n, pluggable storage, and automated Docker, Nginx &amp; GCP deployment.
         </p>
         <div class="hero-cta">
-          <a href="#instalacao" class="btn btn-primary" data-i18n-html="hero.cta.start">Get Started in &lt; 3 min</a>
-          <a href="#extensao" class="btn btn-secondary" data-i18n="hero.cta.crud">Explore CRUD Generator</a>
+          <a href="#installation" class="btn btn-primary" data-i18n-html="hero.cta.start">Get Started in &lt; 3 min</a>
+          <a href="#extension" class="btn btn-secondary" data-i18n="hero.cta.crud">Explore CRUD Generator</a>
         </div>
         <div class="tech-pills" aria-label="Included technologies">
           <span>Python 3.11</span>
@@ -189,28 +189,28 @@
       <nav class="sidebar-nav">
         <div class="nav-group">
           <p class="nav-group-title" data-i18n="side.group.intro">Introduction</p>
-          <a href="#arquitetura" data-i18n-html="side.arch">Architecture &amp; Structure</a>
-          <a href="#instalacao" data-i18n-html="side.install">Installation &amp; Quickstart</a>
+          <a href="#architecture" data-i18n-html="side.arch">Architecture &amp; Structure</a>
+          <a href="#installation" data-i18n-html="side.install">Installation &amp; Quickstart</a>
         </div>
         <div class="nav-group">
           <p class="nav-group-title" data-i18n-html="side.group.config">Configuration &amp; Infra</p>
-          <a href="#configuracao" data-i18n="side.env">Environment Variables (.env)</a>
-          <a href="#storage-observabilidade" data-i18n-html="side.obs">Storage, Logs &amp; Queues</a>
+          <a href="#configuration" data-i18n="side.env">Environment Variables (.env)</a>
+          <a href="#storage-observability" data-i18n-html="side.obs">Storage, Logs &amp; Queues</a>
           <a href="#i18n" data-i18n="side.i18n">Internationalization (i18n)</a>
         </div>
         <div class="nav-group">
           <p class="nav-group-title" data-i18n="side.group.dev">Development</p>
-          <a href="#cli-uso" data-i18n-html="side.cli">CLI (./autum) &amp; Makefile</a>
-          <a href="#autenticacao-api" data-i18n-html="side.auth">Auth, API Keys &amp; Admin</a>
-          <a href="#extensao" data-i18n="side.extend">Extension (make:module)</a>
+          <a href="#cli-usage" data-i18n-html="side.cli">CLI (./autum) &amp; Makefile</a>
+          <a href="#auth-api" data-i18n-html="side.auth">Auth, API Keys &amp; Admin</a>
+          <a href="#extension" data-i18n="side.extend">Extension (make:module)</a>
           <a href="#nitro" data-i18n="side.nitro">Autum Nitro (AI Toolkit)</a>
-          <a href="#testes-qualidade" data-i18n-html="side.tests">Testing &amp; Quality</a>
+          <a href="#testing-quality" data-i18n-html="side.tests">Testing &amp; Quality</a>
         </div>
         <div class="nav-group">
           <p class="nav-group-title" data-i18n-html="side.group.ops">Operations &amp; Future</p>
-          <a href="#producao" data-i18n="side.prod">Production Deploy</a>
+          <a href="#production" data-i18n="side.prod">Production Deploy</a>
           <a href="#roadmap" data-i18n="side.roadmap">Roadmap</a>
-          <a href="#contribuicao" data-i18n-html="side.contrib">Contributing &amp; License</a>
+          <a href="#contributing" data-i18n-html="side.contrib">Contributing &amp; License</a>
         </div>
       </nav>
     </aside>
@@ -219,7 +219,7 @@
 
     <main id="main-content" class="docs-content">
       <!-- 1. Architecture -->
-      <section id="arquitetura" class="doc-section" tabindex="-1">
+      <section id="architecture" class="doc-section" tabindex="-1">
         <h2 data-i18n-html="arch.title">Architecture &amp; Project Structure</h2>
         <p data-i18n-html="arch.intro">
           Autum Stack Py follows a <em>convention over configuration</em> philosophy. Every business feature follows a unidirectional, testable pipeline across backend and frontend:
@@ -268,7 +268,7 @@
       </section>
 
       <!-- 2. Installation & Quickstart -->
-      <section id="instalacao" class="doc-section" tabindex="-1">
+      <section id="installation" class="doc-section" tabindex="-1">
         <h2 data-i18n-html="install.title">Installation &amp; Quickstart</h2>
         <p data-i18n="install.intro">
           Spin up the complete stack (database, FastAPI with hot-reload, and Vue 3 with Vite) in under 3 minutes.
@@ -326,7 +326,7 @@ make migrate &amp;&amp; make seed</code></pre>
       </section>
 
       <!-- 3. Configuration -->
-      <section id="configuracao" class="doc-section" tabindex="-1">
+      <section id="configuration" class="doc-section" tabindex="-1">
         <h2 data-i18n="config.title">Configuration (.env)</h2>
         <p data-i18n-html="config.intro">
           All project settings are centralized in the root <code>.env</code> file (created automatically from <code>.env-example</code> by <code>./autum init</code>).
@@ -403,7 +403,7 @@ make migrate &amp;&amp; make seed</code></pre>
       </section>
 
       <!-- 4. Storage, Observability & Queues -->
-      <section id="storage-observabilidade" class="doc-section" tabindex="-1">
+      <section id="storage-observability" class="doc-section" tabindex="-1">
         <h2 data-i18n-html="obs.title">Storage, Observability &amp; Queues</h2>
 
         <h3 data-i18n="obs.storage.title">1. Pluggable StorageService</h3>
@@ -465,7 +465,7 @@ docker compose --profile worker up -d</code></pre>
       </section>
 
       <!-- 6. CLI & Usage -->
-      <section id="cli-uso" class="doc-section" tabindex="-1">
+      <section id="cli-usage" class="doc-section" tabindex="-1">
         <h2 data-i18n-html="cli.title">Usage &amp; CLI Reference (<code>./autum</code> &amp; <code>Makefile</code>)</h2>
         <p data-i18n-html="cli.intro">
           The <code>./autum</code> CLI centralizes project automation in a single entry point. Invoke it with <code>python3 ./autum &lt;command&gt;</code> or via <code>make</code>.
@@ -530,7 +530,7 @@ docker compose --profile worker up -d</code></pre>
       </section>
 
       <!-- 7. Auth, API Keys & Admin -->
-      <section id="autenticacao-api" class="doc-section" tabindex="-1">
+      <section id="auth-api" class="doc-section" tabindex="-1">
         <h2 data-i18n-html="auth.title">Authentication, API Keys &amp; Admin Panel</h2>
         <ul>
           <li data-i18n-html="auth.1"><strong>Hardened JWT Flow:</strong> Registration, login, refresh token rotation &amp; revocation (<code>/auth/refresh</code>, <code>/auth/logout</code>), localized password policy validation, and configurable rate limiting (<code>RATE_LIMIT_ENABLED</code>).</li>
@@ -541,7 +541,7 @@ docker compose --profile worker up -d</code></pre>
       </section>
 
       <!-- 8. Extension -->
-      <section id="extensao" class="doc-section" tabindex="-1">
+      <section id="extension" class="doc-section" tabindex="-1">
         <h2 data-i18n-html="ext.title">Extension &amp; Scaffolding (<code>make:module</code>)</h2>
         <p data-i18n="ext.intro">
           Create new entities and views without writing repetitive boilerplate using the module generator:
@@ -672,7 +672,7 @@ python3 ./autum nitro:mcp</code></pre>
       </section>
 
       <!-- 10. Testing & Quality -->
-      <section id="testes-qualidade" class="doc-section" tabindex="-1">
+      <section id="testing-quality" class="doc-section" tabindex="-1">
         <h2 data-i18n-html="tests.title">Testing &amp; Code Quality</h2>
         <div class="tabs" data-tabs>
           <div class="tab-list" role="tablist" aria-label="Test suites">
@@ -700,7 +700,7 @@ docker compose exec -T frontend npm run typecheck</code></pre>
       </section>
 
       <!-- 10. Production -->
-      <section id="producao" class="doc-section" tabindex="-1">
+      <section id="production" class="doc-section" tabindex="-1">
         <h2 data-i18n="prod.title">Production Deployment (Docker + Nginx + GCP)</h2>
         <p data-i18n-html="prod.intro">
           The repository ships with <code>docker-compose.prod.yml</code>, security-hardened Nginx templates, <code>nginx/init-ssl.sh</code> for Let's Encrypt (Certbot), and an optional workflow in <code>.github/workflows/ci-cd.yml</code> (manual trigger by default).
@@ -756,7 +756,7 @@ docker compose exec -T frontend npm run typecheck</code></pre>
       </section>
 
       <!-- 12. Contributing & License -->
-      <section id="contribuicao" class="doc-section" tabindex="-1">
+      <section id="contributing" class="doc-section" tabindex="-1">
         <h2 data-i18n-html="contrib.title">Contributing &amp; License</h2>
         <p data-i18n="contrib.intro">Contributions are very welcome! Follow the standard project workflow:</p>
         <ol>
