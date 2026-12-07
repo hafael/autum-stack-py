@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from autum.config import DEFAULT_SECRET_KEY, AutumSettings, configure_settings
+from autum.config import AutumSettings, configure_settings
 
 
 def _default_log_dir() -> str:

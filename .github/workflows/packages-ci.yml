@@ -132,7 +132,9 @@ jobs:
           bandit -r backend/app -ll -x backend/app/tests
 
       - name: Run pip-audit
-        run: pip-audit -r backend/requirements.txt
+        run: |
+          sed 's|^autum-framework.*|./packages/autum-framework|' backend/requirements.txt > /tmp/requirements-audit.txt
+          pip-audit -r /tmp/requirements-audit.txt
 
       - name: Run npm audit
         run: |
