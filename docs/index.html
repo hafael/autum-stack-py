@@ -203,6 +203,7 @@
           <a href="#cli-uso" data-i18n-html="side.cli">CLI (./autum) &amp; Makefile</a>
           <a href="#autenticacao-api" data-i18n-html="side.auth">Auth, API Keys &amp; Admin</a>
           <a href="#extensao" data-i18n="side.extend">Extension (make:module)</a>
+          <a href="#nitro" data-i18n="side.nitro">Autum Nitro (AI Toolkit)</a>
           <a href="#testes-qualidade" data-i18n-html="side.tests">Testing &amp; Quality</a>
         </div>
         <div class="nav-group">
@@ -615,7 +616,62 @@ python3 ./autum migrate</code></pre>
         </ul>
       </section>
 
-      <!-- 9. Testing & Quality -->
+      <!-- 9. Autum Nitro -->
+      <section id="nitro" class="doc-section" tabindex="-1">
+        <h2 data-i18n-html="nitro.title">Autum Nitro (AI-Assisted Development)</h2>
+        <p data-i18n-html="nitro.intro">
+          <strong>Autum Nitro</strong> is coupled directly into <code>autum-framework</code> so AI coding agents can scaffold, inspect, and verify applications following Autum Stack Py's exact architecture and best practices:
+        </p>
+
+        <pre class="code-block"><code>python3 ./autum nitro:install
+python3 ./autum nitro:update
+python3 ./autum nitro:mcp</code></pre>
+
+        <ul>
+          <li data-i18n-html="nitro.1"><strong>Tailored Guidelines:</strong> Generates <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.cursor/rules/autum-stack-py.mdc</code>, and <code>.github/copilot-instructions.md</code> matched to your detected stack, while preserving team rules in <code>.ai/rules/</code>.</li>
+          <li data-i18n-html="nitro.2"><strong>On-Demand Agent Skills (<code>.agents/skills/</code>):</strong> Installs <code>autum-fullstack-module</code>, <code>autum-backend-api</code>, <code>autum-frontend-vue</code>, and <code>autum-testing-and-qa</code>.</li>
+          <li data-i18n-html="nitro.3"><strong>Zero-Dependency <code>stdio</code> MCP Server:</strong> Registers <code>autum-nitro</code> in <code>.mcp.json</code> and <code>.cursor/mcp.json</code> for live project introspection.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="nitro.th.tool">MCP Tool</th>
+                <th data-i18n="nitro.th.desc">Capability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>application-info</code></td>
+                <td data-i18n="nitro.t.info">Inspect stack versions, database engine, enabled languages, and dependencies</td>
+              </tr>
+              <tr>
+                <td><code>list-modules</code></td>
+                <td data-i18n="nitro.t.modules">List backend models, schemas, repositories, services, routers, tests, and Vue views</td>
+              </tr>
+              <tr>
+                <td><code>list-routes</code></td>
+                <td data-i18n="nitro.t.routes">List registered FastAPI endpoints and Vue Router routes</td>
+              </tr>
+              <tr>
+                <td><code>database-schema</code></td>
+                <td data-i18n="nitro.t.schema">Inspect SQLAlchemy models, table names, columns, and Alembic revisions</td>
+              </tr>
+              <tr>
+                <td><code>read-logs</code></td>
+                <td data-i18n="nitro.t.logs">Read recent lines from <code>logs/</code> with automatic secret redaction</td>
+              </tr>
+              <tr>
+                <td><code>search-docs</code></td>
+                <td data-i18n="nitro.t.docs">Search <code>docs/</code>, <code>README*.md</code>, <code>UPGRADE.md</code>, and <code>.ai/rules/</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 10. Testing & Quality -->
       <section id="testes-qualidade" class="doc-section" tabindex="-1">
         <h2 data-i18n-html="tests.title">Testing &amp; Code Quality</h2>
         <div class="tabs" data-tabs>
