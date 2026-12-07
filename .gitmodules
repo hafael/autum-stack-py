@@ -1,6 +1,6 @@
 [submodule "packages/autum-framework"]
 	path = packages/autum-framework
-	url = git@github.com:hafael/stack-py-framework.git
+	url = https://github.com/hafael/stack-py-framework.git
 [submodule "packages/autum-vue"]
 	path = packages/autum-vue
-	url = git@github.com:hafael/stack-py-vue.git
+	url = https://github.com/hafael/stack-py-vue.git
