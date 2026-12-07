@@ -1,16 +1,20 @@
 #!/bin/bash
 
-# Script para automatizar o backup remoto e download
-# Uso: ./scripts/backup_remote.sh <IP_DA_VM> [CAMINHO_DA_CHAVE_SSH]
+# Script to automate remote backup and download
+# Usage: ./scripts/backup_remote.sh <VM_IP> [SSH_KEY_PATH]
 
 VM_IP=$1
 SSH_KEY=$2
-VM_USER="appuser"
-REMOTE_PATH="/app/autum-appname"
+VM_USER="${VM_USER:-appuser}"
+
+if [ -f .env ]; then
+    ENV_REPO=$(grep -E '^REPOSITORY=' .env | head -n1 | cut -d'=' -f2- | tr -d '"' | tr -d "'")
+fi
+REMOTE_PATH="${REMOTE_PATH:-/app/${ENV_REPO:-app-boilerplate}}"
 
 if [ -z "$VM_IP" ]; then
-    echo "Erro: Forneça o IP da VM."
-    echo "Uso: $0 <IP_DA_VM> [CAMINHO_DA_CHAVE_SSH]"
+    echo "Error: Provide the VM IP address."
+    echo "Usage: $0 <VM_IP> [SSH_KEY_PATH]"
     exit 1
 fi
 
@@ -19,29 +23,29 @@ if [ ! -z "$SSH_KEY" ]; then
     SSH_OPTS="$SSH_OPTS -i $SSH_KEY"
 fi
 
-echo "--- 1. Solicitando Backup Remoto na VM ($VM_IP) ---"
+echo "--- 1. Requesting Remote Backup on VM ($VM_IP) ---"
 
-# Executa o backup e captura APENAS a linha que contém o nome do arquivo
+# Run the backup and capture ONLY the line containing the generated filename
 LOG_FILE=".backup_res.tmp"
-ssh $SSH_OPTS $VM_USER@$VM_IP "cd $REMOTE_PATH && docker compose -f docker-compose.prod.yml exec api python3 manage_backup.py backup" | tee $LOG_FILE
+ssh $SSH_OPTS $VM_USER@$VM_IP "cd $REMOTE_PATH && docker compose -f docker-compose.prod.yml exec api python3 scripts/manage_backup.py backup" | tee $LOG_FILE
 
-FILENAME=$(grep "✅ Backup concluído" $LOG_FILE | grep -o 'backup_.*\.tar\.gz')
+FILENAME=$(grep "✅ Backup completed" $LOG_FILE | grep -o 'backup_.*\.tar\.gz')
 rm -f $LOG_FILE
 
 if [ -z "$FILENAME" ]; then
-    echo "❌ Erro: Não foi possível capturar o nome do arquivo gerado."
+    echo "❌ Error: Could not capture the generated backup filename."
     exit 1
 fi
 
-echo "--- 2. Iniciando Download do Backup ---"
+echo "--- 2. Downloading Backup ---"
 mkdir -p local_backups
-# Remove o prefixo 'backups/' se existir para o SCP funcionar no host
+# Strip 'backups/' prefix if present so SCP works from the host
 CLEAN_FILENAME=$(basename $FILENAME)
 
 scp $SSH_OPTS $VM_USER@$VM_IP:$REMOTE_PATH/backups/$CLEAN_FILENAME ./local_backups/
 
 if [ $? -eq 0 ]; then
-    echo "✅ Sucesso! O arquivo está em: ./local_backups/$CLEAN_FILENAME"
+    echo "✅ Success! Backup saved to: ./local_backups/$CLEAN_FILENAME"
 else
-    echo "❌ Erro no download do arquivo via SCP. Verifique as permissões da pasta 'backups' na VM."
+    echo "❌ Error downloading file via SCP. Check permissions on the 'backups' directory on the VM."
 fi

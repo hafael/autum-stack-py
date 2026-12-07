@@ -1,5 +1,5 @@
 #!/bin/bash
-# Script para inicializar certificados SSL via Let's Encrypt (Certbot) em produção
+# Script to initialize Let's Encrypt (Certbot) SSL certificates in production
 set -e
 
 if [ -f .env ]; then
@@ -7,14 +7,14 @@ if [ -f .env ]; then
 fi
 
 if [ -z "$DOMAIN" ] || [ -z "$CERTBOT_EMAIL" ]; then
-  echo "❌ Defina DOMAIN e CERTBOT_EMAIL no arquivo .env antes de executar."
+  echo "❌ Set DOMAIN and CERTBOT_EMAIL in .env before running."
   exit 1
 fi
 
 DATA_PATH="./data/certbot"
 RSA_KEY_SIZE=4096
 
-echo "### Criando certificado temporário para $DOMAIN ###"
+echo "### Creating temporary certificate for $DOMAIN ###"
 mkdir -p "$DATA_PATH/conf/live/$DOMAIN"
 docker compose -f docker-compose.prod.yml run --rm --entrypoint "\
   openssl req -x509 -nodes -newkey rsa:$RSA_KEY_SIZE -days 1 \
@@ -22,16 +22,16 @@ docker compose -f docker-compose.prod.yml run --rm --entrypoint "\
     -out '/etc/letsencrypt/live/$DOMAIN/fullchain.pem' \
     -subj '/CN=localhost'" certbot
 
-echo "### Subindo Nginx ###"
+echo "### Starting Nginx ###"
 docker compose -f docker-compose.prod.yml up --force-recreate -d nginx
 
-echo "### Removendo certificado temporário ###"
+echo "### Removing temporary certificate ###"
 docker compose -f docker-compose.prod.yml run --rm --entrypoint "\
   rm -Rf /etc/letsencrypt/live/$DOMAIN && \
   rm -Rf /etc/letsencrypt/archive/$DOMAIN && \
   rm -Rf /etc/letsencrypt/renewal/$DOMAIN.conf" certbot
 
-echo "### Solicitando certificado Let's Encrypt para $DOMAIN ###"
+echo "### Requesting Let's Encrypt certificate for $DOMAIN ###"
 docker compose -f docker-compose.prod.yml run --rm --entrypoint "\
   certbot certonly --webroot -w /var/www/certbot \
     --email $CERTBOT_EMAIL \
@@ -41,6 +41,6 @@ docker compose -f docker-compose.prod.yml run --rm --entrypoint "\
     --no-eff-email \
     --force-renewal" certbot
 
-echo "### Recarregando Nginx ###"
+echo "### Reloading Nginx ###"
 docker compose -f docker-compose.prod.yml exec nginx nginx -s reload
-echo "✅ SSL configurado com sucesso para $DOMAIN!"
+echo "✅ SSL configured successfully for $DOMAIN!"

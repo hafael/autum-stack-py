@@ -13,7 +13,7 @@
     } catch (_) {}
   </script>
   <title data-i18n="meta.title">Autum Stack Py — Full-Stack SaaS Boilerplate in Python + Vue 3</title>
-  <meta name="description" content="Production-ready, Laravel-inspired full-stack SaaS boilerplate with FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, Artisan-style CLI, and Docker/GCP deploy.">
+  <meta name="description" content="Production-ready, convention-over-configuration full-stack SaaS boilerplate with FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, integrated CLI, and Docker/GCP deploy.">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,11 +104,11 @@
       <div class="hero-content">
         <div class="hero-pill">
           <span class="pill-dot"></span>
-          <span data-i18n="hero.pill">Laravel-inspired · Python + FastAPI + Vue 3</span>
+          <span data-i18n="hero.pill">Convention-over-Configuration · Python + FastAPI + Vue 3</span>
         </div>
         <h1 data-i18n="hero.title">Build your Python SaaS with framework speed</h1>
         <p class="hero-subtitle" data-i18n-html="hero.subtitle">
-          <strong>Autum Stack Py</strong> is a production-ready full-stack boilerplate featuring layered architecture, an Artisan-style CLI (<code>./autum</code>), CRUD module generator, hardened JWT auth, native i18n, pluggable storage, and automated Docker, Nginx &amp; GCP deployment.
+          <strong>Autum Stack Py</strong> is a production-ready full-stack boilerplate featuring layered architecture, an integrated CLI (<code>./autum</code>), CRUD module generator, hardened JWT auth, native i18n, pluggable storage, and automated Docker, Nginx &amp; GCP deployment.
         </p>
         <div class="hero-cta">
           <a href="#instalacao" class="btn btn-primary" data-i18n-html="hero.cta.start">Get Started in &lt; 3 min</a>
@@ -152,7 +152,7 @@
     <div class="highlights-grid">
       <article class="feature-card">
         <div class="feature-icon">⚡</div>
-        <h3 data-i18n="feat.cli.title">Artisan-Style CLI</h3>
+        <h3 data-i18n="feat.cli.title">Integrated CLI</h3>
         <p data-i18n-html="feat.cli.desc">Interactive setup wizard (<code>./autum init</code>), key generation, migrations, seeds, and full-stack CRUD scaffolding in one command.</p>
       </article>
       <article class="feature-card">
@@ -236,7 +236,7 @@
         </div>
 
         <pre class="code-block"><code>autum-stack-py/
-├── autum                      # Artisan-style CLI executable
+├── autum                      # Integrated CLI executable
 ├── cli/                       # CLI implementation &amp; module generator
 ├── backend/
 │   ├── app/
@@ -437,7 +437,7 @@ STORAGE_GCS_PUBLIC_URL=  # optional</code></pre>
 
         <h3 data-i18n-html="obs.logs.title">2. File Logs (<code>logs/</code>), Levels &amp; Sentry</h3>
         <ul>
-          <li data-i18n-html="obs.logs.1"><strong>Laravel-style <code>.log</code> files:</strong> With <code>LOG_TO_FILE=true</code> (default), logs are written to <code>logs/backend.log</code> and <code>logs/frontend.log</code> with daily midnight rotation (<code>LOG_BACKUP_COUNT=14</code>).</li>
+          <li data-i18n-html="obs.logs.1"><strong>Rotating <code>.log</code> files:</strong> With <code>LOG_TO_FILE=true</code> (default), logs are written to <code>logs/backend.log</code> and <code>logs/frontend.log</code> with daily midnight rotation (<code>LOG_BACKUP_COUNT=14</code>).</li>
           <li data-i18n-html="obs.logs.2"><strong>Explicit levels:</strong> Every entry records its severity (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, <code>CRITICAL</code>) controlled by <code>LOG_LEVEL</code> (backend) and <code>VITE_LOG_LEVEL</code> (frontend).</li>
           <li data-i18n-html="obs.logs.3"><strong>Frontend logger:</strong> Use <code>logger.info()</code>, <code>logger.warning()</code>, <code>logger.error()</code>, or <code>logger.critical()</code> from <code>frontend/src/services/logger.ts</code>. Vue errors, unhandled rejections, and API failures are automatically sent to <code>POST /logs/frontend</code>.</li>
           <li data-i18n-html="obs.logs.4"><strong>Request Tracing:</strong> Every HTTP request receives or echoes an <code>X-Request-ID</code> header via <code>contextvars</code>, logging <code>method</code>, <code>path</code>, <code>status_code</code>, and <code>latency_ms</code>.</li>
@@ -467,7 +467,7 @@ docker compose --profile worker up -d</code></pre>
       <section id="cli-uso" class="doc-section" tabindex="-1">
         <h2 data-i18n-html="cli.title">Usage &amp; CLI Reference (<code>./autum</code> &amp; <code>Makefile</code>)</h2>
         <p data-i18n-html="cli.intro">
-          The <code>./autum</code> CLI centralizes project automation, inspired by Laravel Artisan. Invoke it with <code>python3 ./autum &lt;command&gt;</code> or via <code>make</code>.
+          The <code>./autum</code> CLI centralizes project automation in a single entry point. Invoke it with <code>python3 ./autum &lt;command&gt;</code> or via <code>make</code>.
         </p>
 
         <div class="table-wrap">
@@ -506,6 +506,10 @@ docker compose --profile worker up -d</code></pre>
               <tr>
                 <td><code>./autum make:module &lt;Name&gt;</code></td>
                 <td data-i18n-html="cli.cmd.mod">Scaffold a full-stack CRUD module (or pass <code>--api-only</code> for backend only)</td>
+              </tr>
+              <tr>
+                <td><code>./autum nitro:install</code> / <code>nitro:update</code></td>
+                <td data-i18n-html="cli.cmd.nitro">Install or refresh Autum Nitro AI guidelines, Agent Skills, and <code>stdio</code> MCP server config</td>
               </tr>
               <tr>
                 <td><code>./autum test</code> / <code>make test</code></td>
@@ -647,7 +651,7 @@ docker compose exec -T frontend npm run typecheck</code></pre>
         </p>
         <ol>
           <li data-i18n-html="prod.1">Configure GitHub Actions secrets (<code>GCP_PROJECT_ID</code>, <code>GCP_REGION</code>, <code>GCP_SA_KEY</code>, <code>REPOSITORY</code>).</li>
-          <li data-i18n-html="prod.2">Provision Artifact Registry and a Compute Engine VM following <a href="https://github.com/hafael/autum-stack-py/blob/main/GCP_SETUP_MANUAL.md" target="_blank" rel="noopener">GCP_SETUP_MANUAL.md</a>.</li>
+          <li data-i18n-html="prod.2">Provision Artifact Registry and a Compute Engine VM following <a href="https://github.com/hafael/autum-stack-py/blob/main/docs/GCP_SETUP_MANUAL.md" target="_blank" rel="noopener">docs/GCP_SETUP_MANUAL.md</a>.</li>
           <li data-i18n-html="prod.3">Run <code>./nginx/init-ssl.sh</code> on the VM to issue and auto-renew TLS certificates.</li>
           <li data-i18n-html="prod.4">Trigger <strong>CI/CD Pipeline (GCP)</strong> in GitHub Actions (or re-enable <code>push</code> triggers) to run tests and deploy Docker images.</li>
         </ol>

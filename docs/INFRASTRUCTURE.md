@@ -16,7 +16,7 @@ When switching to `s3` or `gcs` in production, install `boto3` or `google-cloud-
 
 ## 2. Structured Logging (`logs/`), Levels & Sentry
 
-- **Laravel-style Log Files:** When `LOG_TO_FILE=true` (default), logs are written to `logs/backend.log` and `logs/frontend.log` with daily midnight rotation (`LOG_BACKUP_COUNT=14`).
+- **Rotating Log Files:** When `LOG_TO_FILE=true` (default), logs are written to `logs/backend.log` and `logs/frontend.log` with daily midnight rotation (`LOG_BACKUP_COUNT=14`).
 - **Log Levels:** Every entry records its severity level (`DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`) via `LOG_LEVEL` (backend) and `VITE_LOG_LEVEL` (frontend).
 - **Frontend Logger:** `frontend/src/services/logger.ts` (`logger.debug/info/warning/error/critical`) captures Vue `errorHandler`, `window.onerror`, `unhandledrejection`, and API 4xx/5xx failures, forwarding them to `POST /logs/frontend`.
 - **JSON Logs:** `backend/app/core/logging.py` formats logs as single-line JSON by default (`LOG_FORMAT=json`, `LOG_LEVEL=INFO`).

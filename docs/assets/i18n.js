@@ -3,7 +3,7 @@ export const SUPPORTED_LOCALES = ["en", "pt-BR", "es"];
 export const TRANSLATIONS = {
   en: {
     "meta.title": "Autum Stack Py — Full-Stack SaaS Boilerplate in Python + Vue 3",
-    "meta.description": "Production-ready, Laravel-inspired full-stack SaaS boilerplate with FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, Artisan-style CLI, and Docker/GCP deploy.",
+    "meta.description": "Production-ready, convention-over-configuration full-stack SaaS boilerplate with FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, integrated CLI, and Docker/GCP deploy.",
     "skip.link": "Skip to main content",
 
     "nav.install": "Installation",
@@ -20,13 +20,13 @@ export const TRANSLATIONS = {
     "ui.copyError": "Error",
     "ui.langLabel": "Language",
 
-    "hero.pill": "Laravel-inspired · Python + FastAPI + Vue 3",
+    "hero.pill": "Convention-over-Configuration · Python + FastAPI + Vue 3",
     "hero.title": "Build your Python SaaS with framework speed",
-    "hero.subtitle": "<strong>Autum Stack Py</strong> is a production-ready full-stack boilerplate featuring layered architecture, an Artisan-style CLI (<code>./autum</code>), CRUD module generator, hardened JWT auth, native i18n, pluggable storage, and automated Docker, Nginx &amp; GCP deployment.",
+    "hero.subtitle": "<strong>Autum Stack Py</strong> is a production-ready full-stack boilerplate featuring layered architecture, an integrated CLI (<code>./autum</code>), CRUD module generator, hardened JWT auth, native i18n, pluggable storage, and automated Docker, Nginx &amp; GCP deployment.",
     "hero.cta.start": "Get Started in &lt; 3 min",
     "hero.cta.crud": "Explore CRUD Generator",
 
-    "feat.cli.title": "Artisan-Style CLI",
+    "feat.cli.title": "Integrated CLI",
     "feat.cli.desc": "Interactive setup wizard (<code>./autum init</code>), key generation, migrations, seeds, and full-stack CRUD scaffolding in one command.",
     "feat.auth.title": "Hardened Auth &amp; Security",
     "feat.auth.desc": "JWT with refresh token rotation and revocation, password policy, rate limiting, email verification, API Keys (<code>X-API-Key</code>), and RBAC.",
@@ -98,7 +98,7 @@ export const TRANSLATIONS = {
     "obs.storage.desc": "<code>backend/app/services/storage_service.py</code> exposes a unified interface (<code>save</code>, <code>delete</code>, <code>get_url</code>) with three drivers configurable via <code>.env</code>:",
     "obs.storage.tab.local": "Local (Default)",
     "obs.logs.title": "2. File Logs (<code>logs/</code>), Levels &amp; Sentry",
-    "obs.logs.1": "<strong>Laravel-style <code>.log</code> files:</strong> With <code>LOG_TO_FILE=true</code> (default), logs are written to <code>logs/backend.log</code> and <code>logs/frontend.log</code> with daily midnight rotation (<code>LOG_BACKUP_COUNT=14</code>).",
+    "obs.logs.1": "<strong>Rotating <code>.log</code> files:</strong> With <code>LOG_TO_FILE=true</code> (default), logs are written to <code>logs/backend.log</code> and <code>logs/frontend.log</code> with daily midnight rotation (<code>LOG_BACKUP_COUNT=14</code>).",
     "obs.logs.2": "<strong>Explicit levels:</strong> Every entry records its severity (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, <code>CRITICAL</code>) controlled by <code>LOG_LEVEL</code> (backend) and <code>VITE_LOG_LEVEL</code> (frontend).",
     "obs.logs.3": "<strong>Frontend logger:</strong> Use <code>logger.info()</code>, <code>logger.warning()</code>, <code>logger.error()</code>, or <code>logger.critical()</code> from <code>frontend/src/services/logger.ts</code>. Vue errors, unhandled rejections, and API failures are automatically sent to <code>POST /logs/frontend</code>.",
     "obs.logs.4": "<strong>Request Tracing:</strong> Every HTTP request receives or echoes an <code>X-Request-ID</code> header via <code>contextvars</code>, logging <code>method</code>, <code>path</code>, <code>status_code</code>, and <code>latency_ms</code>.",
@@ -113,7 +113,7 @@ export const TRANSLATIONS = {
     "i18n.fe": "<strong>Frontend:</strong> Files in <code>frontend/src/locales/{en,pt-BR,es}.json</code>. In Vue components, use <code>const { t, locale, setLocale } = useI18n()</code>. The language chosen in <code>/profile</code> persists to the database and UI.",
 
     "cli.title": "Usage &amp; CLI Reference (<code>./autum</code> &amp; <code>Makefile</code>)",
-    "cli.intro": "The <code>./autum</code> CLI centralizes project automation, inspired by Laravel Artisan. Invoke it with <code>python3 ./autum &lt;command&gt;</code> or via <code>make</code>.",
+    "cli.intro": "The <code>./autum</code> CLI centralizes project automation in a single entry point. Invoke it with <code>python3 ./autum &lt;command&gt;</code> or via <code>make</code>.",
     "cli.th.cmd": "CLI / Make Command",
     "cli.th.desc": "Description",
     "cli.cmd.init": "Interactive wizard to generate <code>.env</code>, <code>SECRET_KEY</code>, <code>manifest.json</code>, and <code>package.json</code>",
@@ -123,6 +123,7 @@ export const TRANSLATIONS = {
     "cli.cmd.rb": "Rollback the last migration (<code>alembic downgrade -1</code>)",
     "cli.cmd.seed": "Run <code>master_seed.py</code> (idempotent; accepts <code>--reset-passwords</code>)",
     "cli.cmd.mod": "Scaffold a full-stack CRUD module (or pass <code>--api-only</code> for backend only)",
+    "cli.cmd.nitro": "Install or refresh Autum Nitro AI guidelines, Agent Skills, and <code>stdio</code> MCP server config",
     "cli.cmd.test": "Run backend (Pytest) and frontend (Vitest) test suites",
     "cli.cmd.lint": "Run <code>mypy -p app</code> on backend and <code>npm run typecheck</code> on frontend",
     "cli.cmd.shell": "Open an interactive shell in the API container or active database client",
@@ -158,7 +159,7 @@ export const TRANSLATIONS = {
     "prod.title": "Production Deployment (Docker + Nginx + GCP)",
     "prod.intro": "The repository ships with <code>docker-compose.prod.yml</code>, security-hardened Nginx templates, <code>nginx/init-ssl.sh</code> for Let's Encrypt (Certbot), and an optional workflow in <code>.github/workflows/ci-cd.yml</code> (manual trigger by default).",
     "prod.1": "Configure GitHub Actions secrets (<code>GCP_PROJECT_ID</code>, <code>GCP_REGION</code>, <code>GCP_SA_KEY</code>, <code>REPOSITORY</code>).",
-    "prod.2": "Provision Artifact Registry and a Compute Engine VM following <a href=\"https://github.com/hafael/autum-stack-py/blob/main/GCP_SETUP_MANUAL.md\" target=\"_blank\" rel=\"noopener\">GCP_SETUP_MANUAL.md</a>.",
+    "prod.2": "Provision Artifact Registry and a Compute Engine VM following <a href=\"https://github.com/hafael/autum-stack-py/blob/main/docs/GCP_SETUP_MANUAL.md\" target=\"_blank\" rel=\"noopener\">docs/GCP_SETUP_MANUAL.md</a>.",
     "prod.3": "Run <code>./nginx/init-ssl.sh</code> on the VM to issue and auto-renew TLS certificates.",
     "prod.4": "Trigger <strong>CI/CD Pipeline (GCP)</strong> in GitHub Actions (or re-enable <code>push</code> triggers) to run tests and deploy Docker images.",
 
@@ -197,7 +198,7 @@ export const TRANSLATIONS = {
 
   "pt-BR": {
     "meta.title": "Autum Stack Py — Full-Stack SaaS Boilerplate em Python + Vue 3",
-    "meta.description": "Boilerplate full-stack SaaS pronto para produção inspirado no Laravel, com FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, CLI estilo Artisan e deploy GCP/Docker.",
+    "meta.description": "Boilerplate full-stack SaaS pronto para produção baseado em convenção sobre configuração, com FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, CLI integrada e deploy GCP/Docker.",
     "skip.link": "Pular para o conteúdo principal",
 
     "nav.install": "Instalação",
@@ -214,13 +215,13 @@ export const TRANSLATIONS = {
     "ui.copyError": "Erro",
     "ui.langLabel": "Idioma",
 
-    "hero.pill": "Inspirado no Laravel · Python + FastAPI + Vue 3",
+    "hero.pill": "Convenção sobre Configuração · Python + FastAPI + Vue 3",
     "hero.title": "Construa seu SaaS em Python com velocidade de framework",
-    "hero.subtitle": "<strong>Autum Stack Py</strong> é um boilerplate full-stack pronto para produção com arquitetura em camadas, CLI estilo Artisan (<code>./autum</code>), gerador de módulos CRUD, autenticação JWT hardened, i18n nativo, storage plugável e deploy automatizado com Docker, Nginx e GCP.",
+    "hero.subtitle": "<strong>Autum Stack Py</strong> é um boilerplate full-stack pronto para produção com arquitetura em camadas, CLI integrada (<code>./autum</code>), gerador de módulos CRUD, autenticação JWT hardened, i18n nativo, storage plugável e deploy automatizado com Docker, Nginx e GCP.",
     "hero.cta.start": "Começar em &lt; 3 min",
     "hero.cta.crud": "Explorar Gerador CRUD",
 
-    "feat.cli.title": "CLI Estilo Artisan",
+    "feat.cli.title": "CLI Integrada",
     "feat.cli.desc": "Wizard interativo (<code>./autum init</code>), geração de chaves, migrations, seeds e scaffolding completo de CRUDs em um comando.",
     "feat.auth.title": "Auth &amp; Segurança Hardened",
     "feat.auth.desc": "JWT com rotação e revogação de refresh tokens, política de senhas, rate limiting, verificação de e-mail, API Keys (<code>X-API-Key</code>) e RBAC.",
@@ -292,7 +293,7 @@ export const TRANSLATIONS = {
     "obs.storage.desc": "<code>backend/app/services/storage_service.py</code> expõe uma interface unificada (<code>save</code>, <code>delete</code>, <code>get_url</code>) com três drivers configuráveis via <code>.env</code>:",
     "obs.storage.tab.local": "Local (Padrão)",
     "obs.logs.title": "2. Logs em Arquivo (<code>logs/</code>), Níveis &amp; Sentry",
-    "obs.logs.1": "<strong>Arquivos <code>.log</code> (estilo Laravel):</strong> Com <code>LOG_TO_FILE=true</code> (padrão), o framework grava em <code>logs/backend.log</code> e <code>logs/frontend.log</code> com rotação diária à meia-noite (<code>LOG_BACKUP_COUNT=14</code>).",
+    "obs.logs.1": "<strong>Arquivos <code>.log</code> rotativos:</strong> Com <code>LOG_TO_FILE=true</code> (padrão), o framework grava em <code>logs/backend.log</code> e <code>logs/frontend.log</code> com rotação diária à meia-noite (<code>LOG_BACKUP_COUNT=14</code>).",
     "obs.logs.2": "<strong>Níveis explícitos:</strong> Todos os registros indicam o nível (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, <code>CRITICAL</code>) controlados por <code>LOG_LEVEL</code> (backend) e <code>VITE_LOG_LEVEL</code> (frontend).",
     "obs.logs.3": "<strong>Logger no Frontend:</strong> Use <code>logger.info()</code>, <code>logger.warning()</code>, <code>logger.error()</code> ou <code>logger.critical()</code> de <code>frontend/src/services/logger.ts</code>. Erros globais do Vue, Promises rejeitadas e falhas de API são enviados automaticamente para <code>POST /logs/frontend</code>.",
     "obs.logs.4": "<strong>Request Tracing:</strong> Toda requisição recebe ou propaga o header <code>X-Request-ID</code> via <code>contextvars</code>, registrando <code>method</code>, <code>path</code>, <code>status_code</code> e <code>latency_ms</code>.",
@@ -307,7 +308,7 @@ export const TRANSLATIONS = {
     "i18n.fe": "<strong>Frontend:</strong> Arquivos em <code>frontend/src/locales/{en,pt-BR,es}.json</code>. Nos componentes Vue, utilize <code>const { t, locale, setLocale } = useI18n()</code>. O idioma escolhido em <code>/profile</code> é persistido no banco e na interface.",
 
     "cli.title": "Uso &amp; Referência da CLI (<code>./autum</code> &amp; <code>Makefile</code>)",
-    "cli.intro": "A CLI <code>./autum</code> centraliza automações do projeto, inspirada no Artisan do Laravel. Você pode invocá-la diretamente com <code>python3 ./autum &lt;comando&gt;</code> ou via <code>make</code>.",
+    "cli.intro": "A CLI <code>./autum</code> centraliza automações do projeto em um único ponto de entrada. Você pode invocá-la diretamente com <code>python3 ./autum &lt;comando&gt;</code> ou via <code>make</code>.",
     "cli.th.cmd": "Comando CLI / Make",
     "cli.th.desc": "Descrição",
     "cli.cmd.init": "Wizard interativo para gerar <code>.env</code>, <code>SECRET_KEY</code>, <code>manifest.json</code> e <code>package.json</code>",
@@ -317,6 +318,7 @@ export const TRANSLATIONS = {
     "cli.cmd.rb": "Reverte a última migration (<code>alembic downgrade -1</code>)",
     "cli.cmd.seed": "Executa <code>master_seed.py</code> (idempotente; aceita <code>--reset-passwords</code>)",
     "cli.cmd.mod": "Gera módulo CRUD full-stack completo (ou use <code>--api-only</code> apenas para o backend)",
+    "cli.cmd.nitro": "Instala ou atualiza diretrizes de IA, Agent Skills e configuração do servidor MCP <code>stdio</code> do Autum Nitro",
     "cli.cmd.test": "Executa as suítes de testes do backend (Pytest) e frontend (Vitest)",
     "cli.cmd.lint": "Executa <code>mypy -p app</code> no backend e <code>npm run typecheck</code> no frontend",
     "cli.cmd.shell": "Abre shell interativo no container da API ou no cliente SQL do banco ativo",
@@ -352,7 +354,7 @@ export const TRANSLATIONS = {
     "prod.title": "Deploy em Produção (Docker + Nginx + GCP)",
     "prod.intro": "O repositório já inclui <code>docker-compose.prod.yml</code>, templates Nginx com headers de segurança, script <code>nginx/init-ssl.sh</code> para certificados Let's Encrypt (Certbot) e workflow opcional em <code>.github/workflows/ci-cd.yml</code> (execução manual por padrão).",
     "prod.1": "Configure os secrets no GitHub Actions (<code>GCP_PROJECT_ID</code>, <code>GCP_REGION</code>, <code>GCP_SA_KEY</code>, <code>REPOSITORY</code>).",
-    "prod.2": "Provisione o Artifact Registry e a VM no Compute Engine seguindo o <a href=\"https://github.com/hafael/autum-stack-py/blob/main/GCP_SETUP_MANUAL.md\" target=\"_blank\" rel=\"noopener\">GCP_SETUP_MANUAL.md</a>.",
+    "prod.2": "Provisione o Artifact Registry e a VM no Compute Engine seguindo o <a href=\"https://github.com/hafael/autum-stack-py/blob/main/docs/GCP_SETUP_MANUAL.md\" target=\"_blank\" rel=\"noopener\">docs/GCP_SETUP_MANUAL.md</a>.",
     "prod.3": "Execute <code>./nginx/init-ssl.sh</code> na VM para emitir e renovar automaticamente o certificado TLS.",
     "prod.4": "Dispare o workflow <strong>CI/CD Pipeline (GCP)</strong> no GitHub Actions (ou reative o gatilho <code>push</code>) para rodar os testes e fazer o deploy das imagens Docker.",
 
@@ -391,7 +393,7 @@ export const TRANSLATIONS = {
 
   es: {
     "meta.title": "Autum Stack Py — Boilerplate Full-Stack SaaS en Python + Vue 3",
-    "meta.description": "Boilerplate full-stack SaaS listo para producción inspirado en Laravel, con FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, CLI estilo Artisan y despliegue en Docker/GCP.",
+    "meta.description": "Boilerplate full-stack SaaS listo para producción basado en convención sobre configuración, con FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, CLI integrada y despliegue en Docker/GCP.",
     "skip.link": "Ir al contenido principal",
 
     "nav.install": "Instalación",
@@ -408,13 +410,13 @@ export const TRANSLATIONS = {
     "ui.copyError": "Error",
     "ui.langLabel": "Idioma",
 
-    "hero.pill": "Inspirado en Laravel · Python + FastAPI + Vue 3",
+    "hero.pill": "Convención sobre Configuración · Python + FastAPI + Vue 3",
     "hero.title": "Construye tu SaaS en Python con velocidad de framework",
-    "hero.subtitle": "<strong>Autum Stack Py</strong> es un boilerplate full-stack listo para producción con arquitectura en capas, CLI estilo Artisan (<code>./autum</code>), generador de módulos CRUD, autenticación JWT reforzada, i18n nativo, almacenamiento conectable y despliegue automatizado con Docker, Nginx y GCP.",
+    "hero.subtitle": "<strong>Autum Stack Py</strong> es un boilerplate full-stack listo para producción con arquitectura en capas, CLI integrada (<code>./autum</code>), generador de módulos CRUD, autenticación JWT reforzada, i18n nativo, almacenamiento conectable y despliegue automatizado con Docker, Nginx y GCP.",
     "hero.cta.start": "Empezar en &lt; 3 min",
     "hero.cta.crud": "Explorar Generador CRUD",
 
-    "feat.cli.title": "CLI Estilo Artisan",
+    "feat.cli.title": "CLI Integrada",
     "feat.cli.desc": "Asistente interactivo (<code>./autum init</code>), generación de claves, migraciones, seeds y scaffolding CRUD completo en un comando.",
     "feat.auth.title": "Auth y Seguridad Reforzada",
     "feat.auth.desc": "JWT con rotación y revocación de refresh tokens, política de contraseñas, rate limiting, verificación de correo, API Keys (<code>X-API-Key</code>) y RBAC.",
@@ -486,7 +488,7 @@ export const TRANSLATIONS = {
     "obs.storage.desc": "<code>backend/app/services/storage_service.py</code> expone una interfaz unificada (<code>save</code>, <code>delete</code>, <code>get_url</code>) con tres drivers configurables vía <code>.env</code>:",
     "obs.storage.tab.local": "Local (Predeterminado)",
     "obs.logs.title": "2. Logs en Archivo (<code>logs/</code>), Niveles y Sentry",
-    "obs.logs.1": "<strong>Archivos <code>.log</code> (estilo Laravel):</strong> Con <code>LOG_TO_FILE=true</code> (predeterminado), el framework escribe en <code>logs/backend.log</code> y <code>logs/frontend.log</code> con rotación diaria a medianoche (<code>LOG_BACKUP_COUNT=14</code>).",
+    "obs.logs.1": "<strong>Archivos <code>.log</code> rotativos:</strong> Con <code>LOG_TO_FILE=true</code> (predeterminado), el framework escribe en <code>logs/backend.log</code> y <code>logs/frontend.log</code> con rotación diaria a medianoche (<code>LOG_BACKUP_COUNT=14</code>).",
     "obs.logs.2": "<strong>Niveles explícitos:</strong> Cada registro indica su nivel (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, <code>CRITICAL</code>) controlado por <code>LOG_LEVEL</code> (backend) y <code>VITE_LOG_LEVEL</code> (frontend).",
     "obs.logs.3": "<strong>Logger en Frontend:</strong> Usa <code>logger.info()</code>, <code>logger.warning()</code>, <code>logger.error()</code> o <code>logger.critical()</code> de <code>frontend/src/services/logger.ts</code>. Errores de Vue, promesas rechazadas y fallos de API se envían automáticamente a <code>POST /logs/frontend</code>.",
     "obs.logs.4": "<strong>Request Tracing:</strong> Cada petición recibe o propaga la cabecera <code>X-Request-ID</code> vía <code>contextvars</code>, registrando <code>method</code>, <code>path</code>, <code>status_code</code> y <code>latency_ms</code>.",
@@ -501,7 +503,7 @@ export const TRANSLATIONS = {
     "i18n.fe": "<strong>Frontend:</strong> Archivos en <code>frontend/src/locales/{en,pt-BR,es}.json</code>. En componentes Vue, usa <code>const { t, locale, setLocale } = useI18n()</code>. El idioma elegido en <code>/profile</code> se guarda en la base de datos y en la interfaz.",
 
     "cli.title": "Uso y Referencia de la CLI (<code>./autum</code> y <code>Makefile</code>)",
-    "cli.intro": "La CLI <code>./autum</code> centraliza automatizaciones del proyecto, inspirada en Artisan de Laravel. Puedes invocarla con <code>python3 ./autum &lt;comando&gt;</code> o mediante <code>make</code>.",
+    "cli.intro": "La CLI <code>./autum</code> centraliza automatizaciones del proyecto en un único punto de entrada. Puedes invocarla con <code>python3 ./autum &lt;comando&gt;</code> o mediante <code>make</code>.",
     "cli.th.cmd": "Comando CLI / Make",
     "cli.th.desc": "Descripción",
     "cli.cmd.init": "Asistente interactivo para generar <code>.env</code>, <code>SECRET_KEY</code>, <code>manifest.json</code> y <code>package.json</code>",
@@ -511,6 +513,7 @@ export const TRANSLATIONS = {
     "cli.cmd.rb": "Revierte la última migración (<code>alembic downgrade -1</code>)",
     "cli.cmd.seed": "Ejecuta <code>master_seed.py</code> (idempotente; acepta <code>--reset-passwords</code>)",
     "cli.cmd.mod": "Genera un módulo CRUD full-stack completo (o usa <code>--api-only</code> solo para backend)",
+    "cli.cmd.nitro": "Instala o actualiza directrices de IA, Agent Skills y configuración del servidor MCP <code>stdio</code> de Autum Nitro",
     "cli.cmd.test": "Ejecuta las suites de pruebas de backend (Pytest) y frontend (Vitest)",
     "cli.cmd.lint": "Ejecuta <code>mypy -p app</code> en backend y <code>npm run typecheck</code> en frontend",
     "cli.cmd.shell": "Abre un shell interactivo en el contenedor de la API o en el cliente SQL activo",
@@ -546,7 +549,7 @@ export const TRANSLATIONS = {
     "prod.title": "Despliegue en Producción (Docker + Nginx + GCP)",
     "prod.intro": "El repositorio incluye <code>docker-compose.prod.yml</code>, plantillas Nginx con cabeceras de seguridad, el script <code>nginx/init-ssl.sh</code> para certificados Let's Encrypt (Certbot) y un workflow opcional en <code>.github/workflows/ci-cd.yml</code> (ejecución manual por defecto).",
     "prod.1": "Configura los secrets en GitHub Actions (<code>GCP_PROJECT_ID</code>, <code>GCP_REGION</code>, <code>GCP_SA_KEY</code>, <code>REPOSITORY</code>).",
-    "prod.2": "Aprovisiona Artifact Registry y la VM en Compute Engine siguiendo <a href=\"https://github.com/hafael/autum-stack-py/blob/main/GCP_SETUP_MANUAL.md\" target=\"_blank\" rel=\"noopener\">GCP_SETUP_MANUAL.md</a>.",
+    "prod.2": "Aprovisiona Artifact Registry y la VM en Compute Engine siguiendo <a href=\"https://github.com/hafael/autum-stack-py/blob/main/docs/GCP_SETUP_MANUAL.md\" target=\"_blank\" rel=\"noopener\">docs/GCP_SETUP_MANUAL.md</a>.",
     "prod.3": "Ejecuta <code>./nginx/init-ssl.sh</code> en la VM para emitir y renovar automáticamente el certificado TLS.",
     "prod.4": "Ejecuta <strong>CI/CD Pipeline (GCP)</strong> en GitHub Actions (o reactiva el disparador <code>push</code>) para ejecutar pruebas y desplegar las imágenes Docker.",
 

@@ -1,6 +1,6 @@
 # Module & CRUD Architecture Guide
 
-Autum Stack Py follows a layered architecture inspired by Laravel's convention-over-configuration approach. Every resource follows the same predictable pipeline:
+Autum Stack Py follows a layered, convention-over-configuration architecture. Every resource follows the same predictable pipeline:
 
 ```text
 Model -> Migration -> Schema -> Repository -> Service -> Router -> View -> Tests
