@@ -55,6 +55,7 @@ export const TRANSLATIONS = {
     "side.group.ops": "Operations &amp; Future",
     "side.prod": "Production Deploy",
     "side.roadmap": "Roadmap",
+    "side.faq": "FAQ",
     "side.contrib": "Contributing &amp; License",
 
     "arch.title": "Architecture &amp; Project Structure",
@@ -199,6 +200,16 @@ export const TRANSLATIONS = {
     "road.v12.3": "Prometheus / OpenTelemetry metrics ready for Grafana",
     "road.v12.4": "<code>pipx</code>-installable package for global project scaffolding",
 
+    "faq.title": "Frequently Asked Questions",
+    "faq.q1": "What tech stack does Autum Stack Py use?",
+    "faq.a1": "Autum Stack Py combines <strong>Python 3.11+</strong>, <strong>FastAPI</strong>, <strong>SQLAlchemy 2.0</strong>, <strong>Alembic</strong>, <strong>PostgreSQL</strong>, and optional <strong>Redis + arq</strong> on the backend with <strong>Vue 3</strong>, <strong>TypeScript</strong>, <strong>Pinia</strong>, <strong>Vite</strong>, and <strong>Tailwind CSS v4</strong> on the frontend, packaged with Docker Compose and Nginx.",
+    "faq.q2": "How does the CRUD module generator (<code>make:module</code>) work?",
+    "faq.a2": "Running <code>python3 ./autum make:module Note</code> scaffolds all backend and frontend layers following the convention-over-configuration pipeline: Model, Migration, Schema, Repository, Service, Router, Vue 3 View, and automated Tests.",
+    "faq.q3": "How are authentication and security handled?",
+    "faq.a3": "It ships with hardened JWT authentication featuring refresh token rotation and revocation, password policies, rate limiting, email verification, <code>X-API-Key</code> support, RBAC, and Nginx security headers.",
+    "faq.q4": "Does Autum Stack Py support internationalization (i18n) and cloud storage?",
+    "faq.a4": "Yes. It includes native full-stack i18n for <code>en</code>, <code>pt-BR</code>, and <code>es</code> via <code>Accept-Language</code> and <code>useI18n()</code>, plus a pluggable <code>StorageService</code> supporting Local storage, AWS S3, and Google Cloud Storage (GCS).",
+
     "contrib.title": "Contributing &amp; License",
     "contrib.intro": "Contributions are very welcome! Follow the standard project workflow:",
     "contrib.1": "Fork the repository and create a branch from <code>main</code>.",
@@ -264,6 +275,7 @@ export const TRANSLATIONS = {
     "side.group.ops": "Operação &amp; Futuro",
     "side.prod": "Deploy em Produção",
     "side.roadmap": "Roadmap",
+    "side.faq": "FAQ",
     "side.contrib": "Contribuição &amp; Licença",
 
     "arch.title": "Arquitetura &amp; Estrutura do Projeto",
@@ -408,6 +420,16 @@ export const TRANSLATIONS = {
     "road.v12.3": "Métricas Prometheus / OpenTelemetry prontas para Grafana",
     "road.v12.4": "Pacote instalável via <code>pipx</code> para scaffolding global de projetos",
 
+    "faq.title": "Perguntas Frequentes (FAQ)",
+    "faq.q1": "Qual stack tecnológica o Autum Stack Py utiliza?",
+    "faq.a1": "O Autum Stack Py combina <strong>Python 3.11+</strong>, <strong>FastAPI</strong>, <strong>SQLAlchemy 2.0</strong>, <strong>Alembic</strong>, <strong>PostgreSQL</strong> e <strong>Redis + arq</strong> opcional no backend com <strong>Vue 3</strong>, <strong>TypeScript</strong>, <strong>Pinia</strong>, <strong>Vite</strong> e <strong>Tailwind CSS v4</strong> no frontend, empacotados com Docker Compose e Nginx.",
+    "faq.q2": "Como funciona o gerador de módulos CRUD (<code>make:module</code>)?",
+    "faq.a2": "Ao executar <code>python3 ./autum make:module Note</code>, todas as camadas de backend e frontend são geradas seguindo o pipeline de convenção sobre configuração: Model, Migration, Schema, Repository, Service, Router, View Vue 3 e Testes automatizados.",
+    "faq.q3": "Como funcionam a autenticação e a segurança?",
+    "faq.a3": "Ele já inclui autenticação JWT robusta com rotação e revogação de refresh tokens, política de senhas, rate limiting, verificação de e-mail, suporte a <code>X-API-Key</code>, RBAC e cabeçalhos de segurança no Nginx.",
+    "faq.q4": "O Autum Stack Py suporta internacionalização (i18n) e armazenamento em nuvem?",
+    "faq.a4": "Sim. Inclui i18n nativo full-stack para <code>en</code>, <code>pt-BR</code> e <code>es</code> via <code>Accept-Language</code> e <code>useI18n()</code>, além de um <code>StorageService</code> plugável com suporte a armazenamento local, AWS S3 e Google Cloud Storage (GCS).",
+
     "contrib.title": "Contribuição &amp; Licença",
     "contrib.intro": "Contribuições são muito bem-vindas! Siga o fluxo padrão do projeto:",
     "contrib.1": "Faça um fork e crie uma branch a partir de <code>main</code>.",
@@ -473,6 +495,7 @@ export const TRANSLATIONS = {
     "side.group.ops": "Operación y Futuro",
     "side.prod": "Despliegue en Producción",
     "side.roadmap": "Roadmap",
+    "side.faq": "FAQ",
     "side.contrib": "Contribución y Licencia",
 
     "arch.title": "Arquitectura y Estructura del Proyecto",
@@ -616,6 +639,16 @@ export const TRANSLATIONS = {
     "road.v12.2": "Autenticación 2FA (TOTP) opcional en el perfil de usuario",
     "road.v12.3": "Métricas Prometheus / OpenTelemetry listas para Grafana",
     "road.v12.4": "Paquete instalable vía <code>pipx</code> para scaffolding global de proyectos",
+
+    "faq.title": "Preguntas Frecuentes (FAQ)",
+    "faq.q1": "¿Qué stack tecnológico utiliza Autum Stack Py?",
+    "faq.a1": "Autum Stack Py combina <strong>Python 3.11+</strong>, <strong>FastAPI</strong>, <strong>SQLAlchemy 2.0</strong>, <strong>Alembic</strong>, <strong>PostgreSQL</strong> y <strong>Redis + arq</strong> opcional en el backend con <strong>Vue 3</strong>, <strong>TypeScript</strong>, <strong>Pinia</strong>, <strong>Vite</strong> y <strong>Tailwind CSS v4</strong> en el frontend, empaquetados con Docker Compose y Nginx.",
+    "faq.q2": "¿Cómo funciona el generador de módulos CRUD (<code>make:module</code>)?",
+    "faq.a2": "Al ejecutar <code>python3 ./autum make:module Note</code>, se generan todas las capas de backend y frontend siguiendo el pipeline de convención sobre configuración: Model, Migration, Schema, Repository, Service, Router, Vista Vue 3 y Pruebas automatizadas.",
+    "faq.q3": "¿Cómo se gestionan la autenticación y la seguridad?",
+    "faq.a3": "Incluye autenticación JWT reforzada con rotación y revocación de refresh tokens, políticas de contraseñas, rate limiting, verificación de correo, soporte para <code>X-API-Key</code>, RBAC y cabeceras de seguridad en Nginx.",
+    "faq.q4": "¿Autum Stack Py soporta internacionalización (i18n) y almacenamiento en la nube?",
+    "faq.a4": "Sí. Incluye i18n nativo full-stack para <code>en</code>, <code>pt-BR</code> y <code>es</code> mediante <code>Accept-Language</code> y <code>useI18n()</code>, además de un <code>StorageService</code> conectable con soporte para almacenamiento local, AWS S3 y Google Cloud Storage (GCS).",
 
     "contrib.title": "Contribución y Licencia",
     "contrib.intro": "¡Las contribuciones son bienvenidas! Sigue el flujo estándar del proyecto:",

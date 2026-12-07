@@ -1,0 +1,73 @@
+# Autum Stack Py — Full Technical Reference (LLM Context)
+
+> Production-ready, convention-over-configuration full-stack SaaS boilerplate in Python 3.11+ (FastAPI + SQLAlchemy 2.0) and Vue 3 (TypeScript + Tailwind CSS v4 + Pinia).
+
+## 1. What is Autum Stack Py?
+
+Autum Stack Py is an open-source (MIT) full-stack SaaS starter kit designed to give Python and Vue developers framework-level speed with clean, predictable architecture. It ships with an interactive CLI (`./autum`), full-stack CRUD scaffolding (`make:module`), hardened authentication, native internationalization (`en`, `pt-BR`, `es`), pluggable object storage, structured observability, and automated Docker/Nginx/GCP deployment.
+
+- **Homepage**: https://hafael.github.io/autum-stack-py/
+- **GitHub**: https://github.com/hafael/autum-stack-py
+- **Version**: 1.0.0
+
+## 2. Architecture & Layered Pipeline
+
+Every feature module follows a strict, testable unidirectional pipeline:
+
+`Model → Migration → Schema → Repository → Service → Router → View → Tests`
+
+- **Model**: SQLAlchemy 2.0 ORM models (`backend/app/models/`).
+- **Migration**: Alembic schema migrations (`backend/alembic/versions/`).
+- **Schema**: Pydantic v2 request/response DTOs (`backend/app/schemas/`).
+- **Repository**: Data access layer abstracting database queries (`backend/app/repositories/`).
+- **Service**: Business logic, validation, and orchestration (`backend/app/services/`).
+- **Router**: FastAPI endpoints with dependency injection and OpenAPI metadata (`backend/app/routers/`).
+- **View**: Vue 3 `<script setup lang="ts">` views, Pinia stores, and Tailwind CSS v4 components (`frontend/src/`).
+- **Tests**: Pytest backend tests, Vitest frontend unit tests, and Playwright E2E tests.
+
+## 3. Quickstart & CLI (`./autum`)
+
+```bash
+# 1. Clone and run interactive setup wizard
+git clone https://github.com/hafael/autum-stack-py.git
+cd autum-stack-py
+python3 ./autum init
+
+# 2. Start PostgreSQL, FastAPI, and Vue 3 via Docker Compose
+make up
+
+# 3. Scaffold a complete full-stack CRUD module
+python3 ./autum make:module Note
+```
+
+Common `./autum` & `Makefile` operations:
+- `python3 ./autum init` — Interactive `.env` setup, secret key generation, and project initialization.
+- `python3 ./autum make:module <Name>` — Generates backend Model, Migration, Schema, Repository, Service, Router, Tests, and frontend View/Store/Routes.
+- `make up` / `make down` — Start/stop development containers.
+- `make test` — Run test suites.
+
+## 4. Security & Authentication
+
+- **JWT Authentication**: Short-lived access tokens paired with refresh token rotation and server-side revocation.
+- **Account Hardening**: Password policy enforcement, rate limiting, and email verification flows.
+- **API Keys**: Programmatic access via `X-API-Key` header.
+- **RBAC**: Role-based access control and admin management endpoints.
+- **Nginx Security**: Production reverse proxy configured with security headers and Certbot SSL.
+
+## 5. Infrastructure, Storage & Observability
+
+- **Pluggable Storage (`StorageService`)**: Switch seamlessly between Local filesystem, AWS S3, and Google Cloud Storage (GCS) via environment variables.
+- **Observability**: Structured JSON logging with `X-Request-ID` correlation and optional Sentry integration.
+- **Background Queues**: Optional Redis + `arq` worker profile in Docker Compose.
+- **Native i18n**: Built-in `en`, `pt-BR`, and `es` translations across FastAPI (`Accept-Language` header) and Vue 3 (`useI18n()`).
+
+## 6. Frequently Asked Questions
+
+**What stack does Autum Stack Py use?**
+Python 3.11+, FastAPI, SQLAlchemy 2.0, Alembic, PostgreSQL, Redis/`arq` on the backend; Vue 3, TypeScript, Pinia, Vite, and Tailwind CSS v4 on the frontend; Docker Compose, Nginx, and GitHub Actions for deployment.
+
+**How does CRUD scaffolding work?**
+Running `python3 ./autum make:module <EntityName>` generates all backend layers (SQLAlchemy model, Alembic migration, Pydantic schema, repository, service, FastAPI router, Pytest suite) and frontend layers (Vue 3 view, Pinia store, API client, and router entry) following project conventions.
+
+**Is Autum Stack Py ready for production?**
+Yes. It includes multi-profile Docker Compose configurations, an Nginx reverse proxy with security headers and Certbot SSL automation, structured JSON logging, health checks, and CI/CD workflows for Google Cloud Platform (GCP).

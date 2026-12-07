@@ -1,0 +1,48 @@
+# Autum Stack Py
+
+> Production-ready, convention-over-configuration full-stack SaaS boilerplate built with Python 3.11+, FastAPI, SQLAlchemy 2.0, Alembic, Vue 3, TypeScript, Pinia, Tailwind CSS v4, an integrated CLI (`./autum`), full-stack CRUD generator, hardened JWT auth, native i18n (`en`, `pt-BR`, `es`), pluggable storage (Local/S3/GCS), and automated Docker, Nginx & GCP deployment.
+
+## Overview
+
+- **Website / Docs**: https://hafael.github.io/autum-stack-py/
+- **Repository**: https://github.com/hafael/autum-stack-py
+- **License**: MIT
+- **Current Version**: v1.0.0
+- **Full Technical Reference**: [llms-full.txt](https://hafael.github.io/autum-stack-py/llms-full.txt)
+
+## Core Stack
+
+- **Backend**: Python 3.11+, FastAPI, SQLAlchemy 2.0 (async), Alembic, Pydantic v2, PostgreSQL, Redis + `arq` (optional background queues)
+- **Frontend**: Vue 3 (`<script setup lang="ts">`), TypeScript, Vite, Pinia, Vue Router, Tailwind CSS v4
+- **CLI & Automation**: `./autum` CLI (`init`, `make:module`, migrations, seeds, keygen) & `Makefile`
+- **Infrastructure**: Docker Compose (multi-profile), Nginx reverse proxy with security headers, Certbot SSL, GitHub Actions CI/CD, Google Cloud Platform (GCP)
+
+## Quickstart Commands
+
+```bash
+git clone https://github.com/hafael/autum-stack-py.git
+cd autum-stack-py && python3 ./autum init
+make up
+python3 ./autum make:module Note
+```
+
+## Documentation Sections
+
+- [Architecture & Project Structure](https://hafael.github.io/autum-stack-py/#architecture): Unidirectional layered pipeline (`Model → Migration → Schema → Repository → Service → Router → View → Tests`).
+- [Installation & Quickstart](https://hafael.github.io/autum-stack-py/#installation): Interactive setup wizard and Docker Compose startup.
+- [Environment Variables](https://hafael.github.io/autum-stack-py/#configuration): `.env` configuration for database, JWT, storage, Sentry, and Redis.
+- [Storage, Logs & Queues](https://hafael.github.io/autum-stack-py/#storage-observability): Pluggable `StorageService` (Local, S3, GCS), structured JSON logs with `X-Request-ID`, and `arq` workers.
+- [Internationalization (i18n)](https://hafael.github.io/autum-stack-py/#i18n): Native `en`, `pt-BR`, and `es` support via `Accept-Language` and `useI18n()`.
+- [CLI & Makefile](https://hafael.github.io/autum-stack-py/#cli-usage): Integrated `./autum` commands and developer shortcuts.
+- [Auth, API Keys & Admin](https://hafael.github.io/autum-stack-py/#auth-api): JWT with refresh token rotation/revocation, RBAC, rate limiting, and `X-API-Key` support.
+- [Extension (`make:module`)](https://hafael.github.io/autum-stack-py/#extension): Full-stack CRUD module scaffolding.
+- [Autum Nitro (AI Toolkit)](https://hafael.github.io/autum-stack-py/#nitro): AI-assisted development workflow and guides.
+- [Production Deploy](https://hafael.github.io/autum-stack-py/#production): Docker, Nginx, SSL, and GCP Compute Engine deployment.
+
+## Guides (Markdown)
+
+- [Infrastructure Guide](https://github.com/hafael/autum-stack-py/blob/main/docs/INFRASTRUCTURE.md)
+- [Module Generator Guide](https://github.com/hafael/autum-stack-py/blob/main/docs/MODULE_GUIDE.md)
+- [Autum Nitro Guide](https://github.com/hafael/autum-stack-py/blob/main/docs/NITRO_GUIDE.md)
+- [i18n Guide](https://github.com/hafael/autum-stack-py/blob/main/docs/I18N_GUIDE.md)
+- [GCP Setup Manual](https://github.com/hafael/autum-stack-py/blob/main/docs/GCP_SETUP_MANUAL.md)

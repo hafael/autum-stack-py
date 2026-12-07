@@ -3,8 +3,17 @@ import { SUPPORTED_LOCALES, TRANSLATIONS } from "./i18n.js";
 // Locale management (en, pt-BR, es)
 const langSelect = document.getElementById("lang-select");
 const metaDesc = document.querySelector('meta[name="description"]');
+const ogTitle = document.querySelector('meta[property="og:title"]');
+const ogDesc = document.querySelector('meta[property="og:description"]');
+const ogLocale = document.querySelector('meta[property="og:locale"]');
+const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+const twitterDesc = document.querySelector('meta[name="twitter:description"]');
+const OG_LOCALES = { en: "en_US", "pt-BR": "pt_BR", es: "es_ES" };
 
 function detectInitialLocale() {
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  if (urlLang && SUPPORTED_LOCALES.includes(urlLang)) return urlLang;
+
   try {
     const saved = localStorage.getItem("docs-locale");
     if (saved && SUPPORTED_LOCALES.includes(saved)) return saved;
@@ -27,8 +36,15 @@ function applyTranslations(locale) {
   document.documentElement.lang = currentLocale;
   if (langSelect) langSelect.value = currentLocale;
 
-  document.title = t("meta.title");
-  if (metaDesc) metaDesc.setAttribute("content", t("meta.description"));
+  const title = t("meta.title");
+  const desc = t("meta.description");
+  document.title = title;
+  if (metaDesc) metaDesc.setAttribute("content", desc);
+  if (ogTitle) ogTitle.setAttribute("content", title);
+  if (ogDesc) ogDesc.setAttribute("content", desc);
+  if (ogLocale) ogLocale.setAttribute("content", OG_LOCALES[currentLocale] || "en_US");
+  if (twitterTitle) twitterTitle.setAttribute("content", title);
+  if (twitterDesc) twitterDesc.setAttribute("content", desc);
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");

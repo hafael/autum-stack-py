@@ -14,11 +14,171 @@
   </script>
   <title data-i18n="meta.title">Autum Stack Py — Full-Stack SaaS Boilerplate in Python + Vue 3</title>
   <meta name="description" content="Production-ready, convention-over-configuration full-stack SaaS boilerplate with FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, integrated CLI, and Docker/GCP deploy.">
+  <meta name="keywords" content="Autum Stack Py, Python SaaS boilerplate, FastAPI boilerplate, Vue 3 TypeScript boilerplate, SQLAlchemy 2.0, Alembic, Tailwind CSS v4, Pinia, Docker Compose, GCP deploy, CRUD generator, full-stack boilerplate">
+  <meta name="author" content="hafael">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#d946ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+
+  <!-- Canonical & Multilingual Alternates -->
+  <link rel="canonical" href="https://hafael.github.io/autum-stack-py/">
+  <link rel="alternate" hreflang="en" href="https://hafael.github.io/autum-stack-py/?lang=en">
+  <link rel="alternate" hreflang="pt-BR" href="https://hafael.github.io/autum-stack-py/?lang=pt-BR">
+  <link rel="alternate" hreflang="es" href="https://hafael.github.io/autum-stack-py/?lang=es">
+  <link rel="alternate" hreflang="x-default" href="https://hafael.github.io/autum-stack-py/">
+  <link rel="alternate" type="text/plain" title="LLM-friendly documentation (llms.txt)" href="https://hafael.github.io/autum-stack-py/llms.txt">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Autum Stack Py">
+  <meta property="og:title" content="Autum Stack Py — Full-Stack SaaS Boilerplate in Python + Vue 3">
+  <meta property="og:description" content="Production-ready, convention-over-configuration full-stack SaaS boilerplate with FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, integrated CLI, and Docker/GCP deploy.">
+  <meta property="og:url" content="https://hafael.github.io/autum-stack-py/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:image" content="https://hafael.github.io/autum-stack-py/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Autum Stack Py — Full-Stack SaaS Boilerplate in Python + FastAPI + Vue 3">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Autum Stack Py — Full-Stack SaaS Boilerplate in Python + Vue 3">
+  <meta name="twitter:description" content="Production-ready, convention-over-configuration full-stack SaaS boilerplate with FastAPI, SQLAlchemy 2.0, Vue 3, TypeScript, Tailwind CSS v4, integrated CLI, and Docker/GCP deploy.">
+  <meta name="twitter:image" content="https://hafael.github.io/autum-stack-py/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Autum Stack Py — Full-Stack SaaS Boilerplate in Python + FastAPI + Vue 3">
+
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/styles.css">
+
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N73B89VF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Structured Data (SEO & GEO) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://hafael.github.io/autum-stack-py/#website",
+          "url": "https://hafael.github.io/autum-stack-py/",
+          "name": "Autum Stack Py",
+          "description": "Official developer documentation for Autum Stack Py, a production-ready Python + FastAPI + Vue 3 full-stack SaaS boilerplate.",
+          "inLanguage": ["en", "pt-BR", "es"]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://hafael.github.io/autum-stack-py/#software",
+          "name": "Autum Stack Py",
+          "softwareVersion": "1.0.0",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Linux, macOS, Windows (Docker)",
+          "url": "https://hafael.github.io/autum-stack-py/",
+          "downloadUrl": "https://github.com/hafael/autum-stack-py",
+          "codeRepository": "https://github.com/hafael/autum-stack-py",
+          "license": "https://opensource.org/licenses/MIT",
+          "image": "https://hafael.github.io/autum-stack-py/assets/og-image.png",
+          "programmingLanguage": ["Python", "TypeScript", "JavaScript", "SQL"],
+          "runtimePlatform": "Python 3.11+, FastAPI, SQLAlchemy 2.0, Vue 3, Node.js, Docker",
+          "author": {
+            "@type": "Person",
+            "name": "hafael",
+            "url": "https://github.com/hafael"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "Interactive CLI (./autum) with init wizard and key generation",
+            "Full-stack CRUD module generator (make:module)",
+            "Hardened JWT authentication with refresh token rotation, RBAC, and X-API-Key",
+            "Layered architecture: Model, Migration, Schema, Repository, Service, Router, View, Tests",
+            "Native full-stack i18n (en, pt-BR, es)",
+            "Pluggable StorageService (Local, AWS S3, Google Cloud Storage)",
+            "Structured JSON logging with X-Request-ID, Sentry, and optional Redis + arq queues",
+            "Multi-profile Docker Compose, Nginx with security headers, Certbot SSL, and GCP CI/CD"
+          ]
+        },
+        {
+          "@type": "HowTo",
+          "@id": "https://hafael.github.io/autum-stack-py/#quickstart",
+          "name": "How to start a SaaS project with Autum Stack Py",
+          "description": "Clone Autum Stack Py, initialize configuration, start Docker services, and scaffold a full-stack CRUD module in under 3 minutes.",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Clone and initialize",
+              "text": "Run git clone https://github.com/hafael/autum-stack-py.git && cd autum-stack-py && python3 ./autum init"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Start development stack",
+              "text": "Run make up to start PostgreSQL, FastAPI backend, and Vue 3 frontend containers."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Scaffold a full-stack CRUD module",
+              "text": "Run python3 ./autum make:module Note to generate the SQLAlchemy model, Alembic migration, Pydantic schema, repository, service, FastAPI router, Vue 3 view, and tests."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://hafael.github.io/autum-stack-py/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What tech stack does Autum Stack Py use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Autum Stack Py combines Python 3.11+, FastAPI, SQLAlchemy 2.0, Alembic, PostgreSQL, and optional Redis + arq on the backend with Vue 3, TypeScript, Pinia, Vite, and Tailwind CSS v4 on the frontend, packaged with Docker Compose and Nginx."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the CRUD module generator (make:module) work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Running python3 ./autum make:module Note scaffolds all backend and frontend layers following the convention-over-configuration pipeline: Model, Migration, Schema, Repository, Service, Router, Vue 3 View, and automated Tests."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How are authentication and security handled?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It ships with hardened JWT authentication featuring refresh token rotation and revocation, password policies, rate limiting, email verification, X-API-Key support, RBAC, and Nginx security headers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Autum Stack Py support internationalization (i18n) and cloud storage?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It includes native full-stack i18n for en, pt-BR, and es via Accept-Language and useI18n(), plus a pluggable StorageService supporting Local storage, AWS S3, and Google Cloud Storage (GCS)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip.link">Skip to main content</a>
@@ -210,6 +370,7 @@
           <p class="nav-group-title" data-i18n-html="side.group.ops">Operations &amp; Future</p>
           <a href="#production" data-i18n="side.prod">Production Deploy</a>
           <a href="#roadmap" data-i18n="side.roadmap">Roadmap</a>
+          <a href="#faq" data-i18n="side.faq">FAQ</a>
           <a href="#contributing" data-i18n-html="side.contrib">Contributing &amp; License</a>
         </div>
       </nav>
@@ -755,7 +916,30 @@ docker compose exec -T frontend npm run typecheck</code></pre>
         </div>
       </section>
 
-      <!-- 12. Contributing & License -->
+      <!-- 12. FAQ -->
+      <section id="faq" class="doc-section" tabindex="-1">
+        <h2 data-i18n="faq.title">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="faq.q1">What tech stack does Autum Stack Py use?</summary>
+            <p data-i18n-html="faq.a1">Autum Stack Py combines <strong>Python 3.11+</strong>, <strong>FastAPI</strong>, <strong>SQLAlchemy 2.0</strong>, <strong>Alembic</strong>, <strong>PostgreSQL</strong>, and optional <strong>Redis + arq</strong> on the backend with <strong>Vue 3</strong>, <strong>TypeScript</strong>, <strong>Pinia</strong>, <strong>Vite</strong>, and <strong>Tailwind CSS v4</strong> on the frontend, packaged with Docker Compose and Nginx.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n-html="faq.q2">How does the CRUD module generator (<code>make:module</code>) work?</summary>
+            <p data-i18n-html="faq.a2">Running <code>python3 ./autum make:module Note</code> scaffolds all backend and frontend layers following the convention-over-configuration pipeline: Model, Migration, Schema, Repository, Service, Router, Vue 3 View, and automated Tests.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">How are authentication and security handled?</summary>
+            <p data-i18n-html="faq.a3">It ships with hardened JWT authentication featuring refresh token rotation and revocation, password policies, rate limiting, email verification, <code>X-API-Key</code> support, RBAC, and Nginx security headers.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">Does Autum Stack Py support internationalization (i18n) and cloud storage?</summary>
+            <p data-i18n-html="faq.a4">Yes. It includes native full-stack i18n for <code>en</code>, <code>pt-BR</code>, and <code>es</code> via <code>Accept-Language</code> and <code>useI18n()</code>, plus a pluggable <code>StorageService</code> supporting Local storage, AWS S3, and Google Cloud Storage (GCS).</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- 13. Contributing & License -->
       <section id="contributing" class="doc-section" tabindex="-1">
         <h2 data-i18n-html="contrib.title">Contributing &amp; License</h2>
         <p data-i18n="contrib.intro">Contributions are very welcome! Follow the standard project workflow:</p>
