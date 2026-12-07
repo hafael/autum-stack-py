@@ -1,6 +1,6 @@
 {
   "name": "@autum/stack-py-vue",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Reusable Vue 3 UI components, API client, Pinia stores, and i18n helpers for Autum Stack Py",
   "license": "MIT",
   "type": "module",
